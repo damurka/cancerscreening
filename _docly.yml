@@ -3,6 +3,7 @@ siteUrl: https://cancerscreening.damurka.com
 customCss: docly/theme.css
 guides: docly/guides
 publicDir: docly/public
+lastUpdated: true
 
 articles:
   - title: Start here
