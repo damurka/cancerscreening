@@ -47,7 +47,25 @@ A tibble containing cervical cancer screening data with positive results with th
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-positive <- get_cervical_positive(start_date = '2023-02-01')
+# Download data from February to December 2023
+positive <- get_cervical_positive(start_date = '2023-02-01', end_date = '2023-12-31')
 positive
+```
+
+```output
+# A tibble: 406 × 11
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    11 Kenya   Suspicious… Initial… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 2    64 Kenya   VIA         Initial… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 3    27 Kenya   Suspicious… Initial… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4     3 Kenya   HPV         <NA>     2023-11-01 Nove…  2023 Q2      2023/2024  
+ 5    14 Kenya   Suspicious… Initial… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 6     7 Kenya   HPV         <NA>     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7    52 Kenya   VIA         Initial… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 8     1 Kenya   Pap Smear   <NA>     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 9    30 Kenya   VIA         Initial… 2023-12-01 Dece…  2023 Q2      2023/2024  
+10     1 Kenya   Pap Smear   <NA>     2023-11-01 Nove…  2023 Q2      2023/2024  
+# ℹ 396 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```

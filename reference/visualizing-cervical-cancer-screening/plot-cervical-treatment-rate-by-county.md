@@ -30,7 +30,16 @@ A ggplot object
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data)
 plot_cervical_treatment_rate_by_county(cervical_summary)
 ```
+
+```output
+Warning: Removed 6 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 6 rows containing missing values or values outside the scale range
+(`geom_text()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_treatment_rate_by_county-unnamed-chunk-2-1.png)

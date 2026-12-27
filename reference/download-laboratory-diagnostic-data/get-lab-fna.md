@@ -45,7 +45,25 @@ A tibble containing fine-needle aspiration lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_fna(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_fna(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 100 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    72 Kenya   Thyroid     Total E… 2023-04-01 April  2023 Q4      2022/2023  
+ 2    82 Kenya   Breast      Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 3   151 Kenya   Breast      Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4   118 Kenya   Thyroid     Total E… 2023-05-01 May    2023 Q4      2022/2023  
+ 5   121 Kenya   Breast      Total E… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 6   125 Kenya   Soft tissu… Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 7   168 Kenya   Thyroid     Total E… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 8   137 Kenya   Thyroid     Total E… 2023-06-01 June   2023 Q4      2022/2023  
+ 9    94 Kenya   Thyroid     Total E… 2023-07-01 July   2023 Q1      2023/2024  
+10   290 Kenya   Thyroid     Total E… 2023-09-01 Sept…  2023 Q1      2023/2024  
+# ℹ 90 more rows
+# ℹ 1 more variable: source <chr>
 ```

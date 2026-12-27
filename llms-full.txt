@@ -14,13 +14,13 @@ Get Kenya's cervical, breast and colorectal cancer screening data in R, and char
 - [Get started](https://cancerscreening.damurka.com/articles/cancerscreening.md)
 - [See the functions](https://cancerscreening.damurka.com/reference.md)
 
-![People to screen each year from 2021 to 2030, in millions. By 2030: 5.6 for breast, 3.7 for colorectal and 2.0 for cervical cancer](https://cancerscreening.damurka.com/images/targets.svg)
+![People to screen each year from 2021 to 2030, in millions. By 2030: 5.6 for breast, 3.8 for colorectal and 2.0 for cervical cancer](https://cancerscreening.damurka.com/images/targets.svg)
 
 ## How many people to screen in 2030
 
 - **2.0 million** women aged 25 to 49, for cervical cancer
 - **5.6 million** women aged 25 to 74, for a breast examination
-- **3.7 million** people aged 45 to 75, for colorectal cancer
+- **3.8 million** people aged 45 to 75, for colorectal cancer
 
 These come from the package's own target functions, which use Kenya's census projections with WHO and national screening goals. [How they're worked out](https://cancerscreening.damurka.com/articles/start-here/targets.md)
 
@@ -494,7 +494,7 @@ The numbers come from Kenya's census projections, in the [kpp2019](https://kpp20
 
 ## How they change
 
-![Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.7 million and mammogram from 0.2 to 2.6 million](</vignettes/articles/figure/targets/unnamed-chunk-3-1.png>)
+![Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.8 million and mammogram from 0.2 to 2.6 million](</vignettes/articles/figure/targets/unnamed-chunk-3-1.png>)
 
 #### Cervical
 
@@ -540,7 +540,7 @@ get_colorectal_target_population(2021)$target
 
 ```output
     2021 
-318101.4
+321352.8
 ```
 
 ``` r
@@ -549,7 +549,7 @@ get_colorectal_target_population(2030)$target
 
 ```output
    2030 
-3741566
+3773660
 ```
 
 > **Coverage can fall while screening grows**
@@ -618,6 +618,8 @@ get_filtered_population(2026, min_age = 30, max_age = 50, pop_sex = "female", mo
 > **Ages come in fives**
 >
 > The projections group people as 25 to 29, 30 to 34 and so on. Start and end on one of those, or you won't get the ages you expect.
+>
+> The colorectal target goes up to 75, which is inside a group. It counts a fifth of the people aged 75 to 79.
 
 ## Which years can I use?
 
@@ -1670,9 +1672,27 @@ A tibble containing cervical cancer screening data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-screened <- get_cervical_screened(start_date = '2023-02-01')
+# Download data from February to December 2023
+screened <- get_cervical_screened(start_date = '2023-02-01', end_date = '2023-12-31')
 screened
+```
+
+```output
+# A tibble: 360 × 11
+   value country element   category   period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>     <fct>      <date>     <ord> <dbl> <fct>   <fct>      
+ 1   971 Kenya   Pap Smear Initial S… 2023-04-01 April  2023 Q4      2022/2023  
+ 2    38 Kenya   HPV       <NA>       2023-08-01 Augu…  2023 Q1      2023/2024  
+ 3     4 Kenya   VIA       Post-trea… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 4  1060 Kenya   Pap Smear Initial S… 2023-05-01 May    2023 Q4      2022/2023  
+ 5  1068 Kenya   Pap Smear Initial S… 2023-03-01 March  2023 Q3      2022/2023  
+ 6 12974 Kenya   VIA       Routine S… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7    33 Kenya   HPV       <NA>       2023-06-01 June   2023 Q4      2022/2023  
+ 8    72 Kenya   VIA       Post-trea… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 9    98 Kenya   HPV       <NA>       2023-09-01 Sept…  2023 Q1      2023/2024  
+10    11 Kenya   HPV       <NA>       2023-05-01 May    2023 Q4      2022/2023  
+# ℹ 350 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```
 
 
@@ -1725,9 +1745,27 @@ A tibble containing cervical cancer screening data on HIV positive women with th
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-screened <- get_cervical_hiv_screened(start_date = '2023-02-01')
+# Download data from February to December 2023
+screened <- get_cervical_hiv_screened(start_date = '2023-02-01', end_date = '2023-12-31')
 screened
+```
+
+```output
+# A tibble: 221 × 11
+   value country element  category    period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>    <fct>       <date>     <ord> <dbl> <fct>   <fct>      
+ 1    35 Kenya   Screened <NA>        2023-06-01 June   2023 Q4      2022/2023  
+ 2    27 Kenya   Screened <NA>        2023-05-01 May    2023 Q4      2022/2023  
+ 3   510 Kenya   Screened <NA>        2023-07-01 July   2023 Q1      2023/2024  
+ 4   381 Kenya   Screened Routine Sc… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 5   567 Kenya   Screened Routine Sc… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 6    25 Kenya   Screened <NA>        2023-02-01 Febr…  2023 Q3      2022/2023  
+ 7   800 Kenya   Screened Routine Sc… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 8   650 Kenya   Screened <NA>        2023-09-01 Sept…  2023 Q1      2023/2024  
+ 9    28 Kenya   Positive Initial Sc… 2023-09-01 Sept…  2023 Q1      2023/2024  
+10    43 Kenya   Positive Routine Sc… 2023-10-01 Octo…  2023 Q2      2023/2024  
+# ℹ 211 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```
 
 
@@ -1780,9 +1818,27 @@ A tibble containing cervical cancer screening data with positive results with th
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-positive <- get_cervical_positive(start_date = '2023-02-01')
+# Download data from February to December 2023
+positive <- get_cervical_positive(start_date = '2023-02-01', end_date = '2023-12-31')
 positive
+```
+
+```output
+# A tibble: 406 × 11
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    11 Kenya   Suspicious… Initial… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 2    64 Kenya   VIA         Initial… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 3    27 Kenya   Suspicious… Initial… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4     3 Kenya   HPV         <NA>     2023-11-01 Nove…  2023 Q2      2023/2024  
+ 5    14 Kenya   Suspicious… Initial… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 6     7 Kenya   HPV         <NA>     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7    52 Kenya   VIA         Initial… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 8     1 Kenya   Pap Smear   <NA>     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 9    30 Kenya   VIA         Initial… 2023-12-01 Dece…  2023 Q2      2023/2024  
+10     1 Kenya   Pap Smear   <NA>     2023-11-01 Nove…  2023 Q2      2023/2024  
+# ℹ 396 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```
 
 
@@ -1835,9 +1891,27 @@ A tibble containing cervical cancer precancerous treatment data with the followi
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-treated <- get_cervical_treated(start_date = '2023-02-01')
+# Download data from February to December 2023
+treated <- get_cervical_treated(start_date = '2023-02-01', end_date = '2023-12-31')
 treated
+```
+
+```output
+# A tibble: 308 × 11
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    43 Kenya   Cryotherapy <NA>     2023-08-01 Augu…  2023 Q1      2023/2024  
+ 2    50 Kenya   Cryotherapy <NA>     2023-07-01 July   2023 Q1      2023/2024  
+ 3    28 Kenya   Cryotherapy <NA>     2023-09-01 Sept…  2023 Q1      2023/2024  
+ 4     1 Kenya   LEEP        Routine… 2023-06-01 June   2023 Q4      2022/2023  
+ 5     3 Kenya   LEEP        Routine… 2023-07-01 July   2023 Q1      2023/2024  
+ 6     5 Kenya   Thermoabla… Initial… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7     2 Kenya   Cryotherapy <NA>     2023-04-01 April  2023 Q4      2022/2023  
+ 8     5 Kenya   Cryotherapy Initial… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 9     3 Kenya   Cryotherapy <NA>     2023-05-01 May    2023 Q4      2022/2023  
+10     1 Kenya   LEEP        Routine… 2023-02-01 Febr…  2023 Q3      2022/2023  
+# ℹ 298 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```
 
 
@@ -1881,13 +1955,84 @@ If `organisations` is used to filter to a subset of facilities, `target` still r
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_cervical_screening(cervical_data)
-summarise_cervical_screening(cervical_data, .by = fiscal_year)
-summarise_cervical_screening(cervical_data, .by = month)
+```
 
+```output
+# A tibble: 47 × 28
+   country county    target months total_screened coverage via_screened via_prop
+   <chr>   <chr>      <dbl>  <int>          <dbl>    <dbl>        <dbl>    <dbl>
+ 1 Kenya   Mombasa   53179.     12          32974  0.620          30137    0.914
+ 2 Kenya   Kwale     26683.     12           7015  0.263           6560    0.935
+ 3 Kenya   Kilifi    49226.     12          23217  0.472          22842    0.984
+ 4 Kenya   Tana Riv…  9388.     12           1303  0.139           1235    0.948
+ 5 Kenya   Lamu       5170.     12           1004  0.194            987    0.983
+ 6 Kenya   Taita Ta… 11728.     12           6725  0.573           6695    0.996
+ 7 Kenya   Garissa   28986.     12           1678  0.0579          1661    0.990
+ 8 Kenya   Wajir     25231.     12            230  0.00912          219    0.952
+ 9 Kenya   Mandera   26940.     10            140  0.00624          136    0.971
+10 Kenya   Marsabit  14284.     12           1257  0.0880           824    0.656
+# ℹ 37 more rows
+# ℹ 20 more variables: hpv_screened <dbl>, hpv_prop <dbl>, pap_screened <dbl>,
+#   pap_prop <dbl>, via_positive <dbl>, via_positivity <dbl>,
+#   hpv_positive <dbl>, hpv_positivity <dbl>, pap_positive <dbl>,
+#   pap_positivity <dbl>, total_treated <dbl>, treatment_rate <dbl>,
+#   thermoablation <dbl>, thermoablation_prop <dbl>, cryotherapy <dbl>,
+#   cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>, …
+```
+
+``` r
+summarise_cervical_screening(cervical_data, .by = fiscal_year)
+```
+
+```output
+# A tibble: 2 × 28
+  country fiscal_year   target months total_screened coverage via_screened
+  <chr>   <fct>          <dbl>  <int>          <dbl>    <dbl>        <dbl>
+1 Kenya   2025/2026   1783453.      6        344503     0.386       303354
+2 Kenya   2024/2025   1783453.      6        328059.    0.368       286835
+# ℹ 21 more variables: via_prop <dbl>, hpv_screened <dbl>, hpv_prop <dbl>,
+#   pap_screened <dbl>, pap_prop <dbl>, via_positive <dbl>,
+#   via_positivity <dbl>, hpv_positive <dbl>, hpv_positivity <dbl>,
+#   pap_positive <dbl>, pap_positivity <dbl>, total_treated <dbl>,
+#   treatment_rate <dbl>, thermoablation <dbl>, thermoablation_prop <dbl>,
+#   cryotherapy <dbl>, cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>,
+#   other_treatment <dbl>, other_treatment_prop <dbl>
+```
+
+``` r
+summarise_cervical_screening(cervical_data, .by = month)
+```
+
+```output
+# A tibble: 12 × 28
+   country month     target months total_screened coverage via_screened via_prop
+   <chr>   <ord>      <dbl>  <int>          <dbl>    <dbl>        <dbl>    <dbl>
+ 1 Kenya   July      1.78e6      1         65570     0.441        55642    0.849
+ 2 Kenya   March     1.78e6      1         51650     0.348        43655    0.845
+ 3 Kenya   August    1.78e6      1         64532     0.434        54158    0.839
+ 4 Kenya   November  1.78e6      1         53448     0.360        48028    0.899
+ 5 Kenya   April     1.78e6      1         55467     0.373        47381    0.854
+ 6 Kenya   February  1.78e6      1         47894.    0.322        42540    0.888
+ 7 Kenya   September 1.78e6      1         58468     0.393        53943    0.923
+ 8 Kenya   May       1.78e6      1         55403     0.373        48675    0.879
+ 9 Kenya   January   1.78e6      1         60896     0.410        53627    0.881
+10 Kenya   December  1.78e6      1         37090     0.250        31618    0.852
+11 Kenya   June      1.78e6      1         56749     0.382        50957    0.898
+12 Kenya   October   1.78e6      1         65395     0.440        59965    0.917
+# ℹ 20 more variables: hpv_screened <dbl>, hpv_prop <dbl>, pap_screened <dbl>,
+#   pap_prop <dbl>, via_positive <dbl>, via_positivity <dbl>,
+#   hpv_positive <dbl>, hpv_positivity <dbl>, pap_positive <dbl>,
+#   pap_positivity <dbl>, total_treated <dbl>, treatment_rate <dbl>,
+#   thermoablation <dbl>, thermoablation_prop <dbl>, cryotherapy <dbl>,
+#   cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>, other_treatment <dbl>,
+#   other_treatment_prop <dbl>
+```
+
+``` r
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_cervical_screening(facility_data)
@@ -1934,9 +2079,26 @@ When `data` has no `target` but `.by` narrows the organisation unit grouping dow
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_cervical_screening(cervical_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 2 × 28
+  country fiscal_year   target months total_screened coverage via_screened
+  <chr>   <fct>          <dbl>  <int>          <dbl>    <dbl>        <dbl>
+1 Kenya   2025/2026   1783454.      6        344503     0.386       303354
+2 Kenya   2024/2025   1783454.      6        328059.    0.368       286835
+# ℹ 21 more variables: via_prop <dbl>, hpv_screened <dbl>, hpv_prop <dbl>,
+#   pap_screened <dbl>, pap_prop <dbl>, via_positive <dbl>,
+#   via_positivity <dbl>, hpv_positive <dbl>, hpv_positivity <dbl>,
+#   pap_positive <dbl>, pap_positivity <dbl>, total_treated <dbl>,
+#   treatment_rate <dbl>, thermoablation <dbl>, thermoablation_prop <dbl>,
+#   cryotherapy <dbl>, cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>,
+#   other_treatment <dbl>, other_treatment_prop <dbl>
+```
+
+``` r
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))
@@ -1999,10 +2161,12 @@ Volume (an absolute count) and coverage (a percentage of target) have no fixed r
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_trend(cervical_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_trend-unnamed-chunk-2-1.png)
 
 
 # Plot Cervical Cancer Screening Coverage by County
@@ -2032,10 +2196,12 @@ A ggplot object
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data)
 plot_cervical_county_coverage(cervical_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_county_coverage-unnamed-chunk-2-1.png)
 
 
 # Plot Cervical Cancer Screening Method Mix
@@ -2062,10 +2228,12 @@ A ggplot object
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_method_mix(cervical_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_method_mix-unnamed-chunk-2-1.png)
 
 
 # Plot Cervical Cancer Screening Positivity Rate
@@ -2092,10 +2260,12 @@ A ggplot object
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_positivity(cervical_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_positivity-unnamed-chunk-2-1.png)
 
 
 # Plot Cervical Precancer Treatment Volume and Rate Over Time
@@ -2124,10 +2294,12 @@ A ggplot object
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_treatment_rate(cervical_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_treatment_rate-unnamed-chunk-2-1.png)
 
 
 # Plot Cervical Precancer Treatment Rate by County
@@ -2162,10 +2334,19 @@ A ggplot object
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data)
 plot_cervical_treatment_rate_by_county(cervical_summary)
 ```
+
+```output
+Warning: Removed 6 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 6 rows containing missing values or values outside the scale range
+(`geom_text()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_treatment_rate_by_county-unnamed-chunk-2-1.png)
 
 
 # Breast cancer screening
@@ -2229,9 +2410,27 @@ A tibble containing data for CBE conducted with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-cbe_data <- get_breast_cbe(start_date = '2023-02-01')
+# Download data from February to December 2023
+cbe_data <- get_breast_cbe(start_date = '2023-02-01', end_date = '2023-12-31')
 cbe_data
+```
+
+```output
+# A tibble: 110 × 10
+   value country element  age_group period     month    year quarter fiscal_year
+   <dbl> <chr>   <fct>    <fct>     <date>     <ord>   <dbl> <fct>   <fct>      
+ 1   137 Kenya   Abnormal 35-39     2023-06-01 June     2023 Q4      2022/2023  
+ 2   156 Kenya   Abnormal 35-39     2023-05-01 May      2023 Q4      2022/2023  
+ 3   150 Kenya   Abnormal 35-39     2023-07-01 July     2023 Q1      2023/2024  
+ 4   119 Kenya   Abnormal 35-39     2023-04-01 April    2023 Q4      2022/2023  
+ 5   100 Kenya   Abnormal 35-39     2023-08-01 August   2023 Q1      2023/2024  
+ 6   116 Kenya   Abnormal 35-39     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 7 11438 Kenya   Normal   35-39     2023-12-01 Decemb…  2023 Q2      2023/2024  
+ 8 21763 Kenya   Normal   25-34     2023-09-01 Septem…  2023 Q1      2023/2024  
+ 9    56 Kenya   Abnormal 35-39     2023-09-01 Septem…  2023 Q1      2023/2024  
+10    97 Kenya   Abnormal 35-39     2023-03-01 March    2023 Q3      2022/2023  
+# ℹ 100 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -2283,9 +2482,27 @@ A tibble containing data for mammograms conducted with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-mammogram_data <- get_breast_mammogram(start_date = '2023-02-01')
+# Download data from February to December 2023
+mammogram_data <- get_breast_mammogram(start_date = '2023-02-01', end_date = '2023-12-31')
 mammogram_data
+```
+
+```output
+# A tibble: 113 × 11
+   value country element    age_group period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>      <fct>     <date>     <ord> <dbl> <fct>   <fct>      
+ 1     1 Kenya   BIRADS 6   40-55     2023-09-01 Sept…  2023 Q1      2023/2024  
+ 2     1 Kenya   BIRADS 6   40-55     2023-07-01 July   2023 Q1      2023/2024  
+ 3     1 Kenya   BIRADS 6   40-55     2023-05-01 May    2023 Q4      2022/2023  
+ 4     1 Kenya   BIRADS 6   40-55     2023-06-01 June   2023 Q4      2022/2023  
+ 5     3 Kenya   BIRADS 0-3 25-34     2023-02-01 Febr…  2023 Q3      2022/2023  
+ 6     6 Kenya   BIRADS 4   25-34     2023-12-01 Dece…  2023 Q2      2023/2024  
+ 7   101 Kenya   BIRADS 0-3 56-74     2023-05-01 May    2023 Q4      2022/2023  
+ 8     2 Kenya   BIRADS 0-3 56-74     2023-03-01 March  2023 Q3      2022/2023  
+ 9     8 Kenya   BIRADS 0-3 56-74     2023-04-01 April  2023 Q4      2022/2023  
+10     4 Kenya   BIRADS 5   40-55     2023-06-01 June   2023 Q4      2022/2023  
+# ℹ 103 more rows
+# ℹ 2 more variables: source <chr>, category <fct>
 ```
 
 
@@ -2337,9 +2554,27 @@ A tibble containing data for breast ultrasound conducted with the following colu
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-ultrasound_data <- get_breast_ultrasound(start_date = '2023-02-01')
+# Download data from February to December 2023
+ultrasound_data <- get_breast_ultrasound(start_date = '2023-02-01', end_date = '2023-12-31')
 ultrasound_data
+```
+
+```output
+# A tibble: 149 × 11
+   value country element    age_group period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>      <fct>     <date>     <ord> <dbl> <fct>   <fct>      
+ 1   259 Kenya   BIRADS 0-3 25-34     2023-12-01 Dece…  2023 Q2      2023/2024  
+ 2   368 Kenya   BIRADS 0-3 25-34     2023-11-01 Nove…  2023 Q2      2023/2024  
+ 3     9 Kenya   BIRADS 0-3 56-74     2023-03-01 March  2023 Q3      2022/2023  
+ 4    18 Kenya   BIRADS 0-3 56-74     2023-05-01 May    2023 Q4      2022/2023  
+ 5   296 Kenya   BIRADS 0-3 25-34     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 6    12 Kenya   BIRADS 0-3 56-74     2023-04-01 April  2023 Q4      2022/2023  
+ 7    23 Kenya   BIRADS 0-3 56-74     2023-08-01 Augu…  2023 Q1      2023/2024  
+ 8    81 Kenya   BIRADS 0-3 56-74     2023-07-01 July   2023 Q1      2023/2024  
+ 9    13 Kenya   BIRADS 0-3 56-74     2023-06-01 June   2023 Q4      2022/2023  
+10     7 Kenya   BIRADS 0-3 56-74     2023-09-01 Sept…  2023 Q1      2023/2024  
+# ℹ 139 more rows
+# ℹ 2 more variables: source <chr>, category <fct>
 ```
 
 
@@ -2385,12 +2620,54 @@ If `organisations` is used to filter to a subset of facilities, the targets stil
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_breast_screening(breast_data)
-summarise_breast_screening(breast_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 47 × 20
+   country county     cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+   <chr>   <chr>           <dbl>      <int>        <dbl>        <dbl>      <dbl>
+ 1 Kenya   Mombasa        65619.         12        26690      0.407        26407
+ 2 Kenya   Kwale          34200.         12         4668      0.136         4628
+ 3 Kenya   Kilifi         71885.         12        16807      0.234        16186
+ 4 Kenya   Tana River     11855.         12         1582      0.133         1563
+ 5 Kenya   Lamu            6856.         12          736      0.107          717
+ 6 Kenya   Taita Tav…     17998.         12         2861      0.159         2840
+ 7 Kenya   Garissa        36568.         12         3189      0.0872        3183
+ 8 Kenya   Wajir          29763.         12          573      0.0193         571
+ 9 Kenya   Mandera        30868.         10          100      0.00389        100
+10 Kenya   Marsabit       17298.         12          424      0.0245         397
+# ℹ 37 more rows
+# ℹ 13 more variables: cbe_abnormal <dbl>, cbe_abnormal_rate <dbl>,
+#   mammogram_target <dbl>, mammogram_months <int>, mammogram_screened <dbl>,
+#   mammogram_coverage <dbl>, mammogram_birads_0_3 <dbl>,
+#   mammogram_birads_4 <dbl>, mammogram_birads_5 <dbl>,
+#   mammogram_birads_6 <dbl>, mammogram_normal <dbl>, mammogram_abnormal <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+``` r
+summarise_breast_screening(breast_data, .by = fiscal_year)
+```
+
+```output
+# A tibble: 2 × 20
+  country fiscal_year cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+  <chr>   <fct>            <dbl>      <int>        <dbl>        <dbl>      <dbl>
+1 Kenya   2024/2025     2305626.          6      293799.        0.255    289375.
+2 Kenya   2025/2026     2305626.          6      323591         0.281    318533 
+# ℹ 13 more variables: cbe_abnormal <dbl>, cbe_abnormal_rate <dbl>,
+#   mammogram_target <dbl>, mammogram_months <int>, mammogram_screened <dbl>,
+#   mammogram_coverage <dbl>, mammogram_birads_0_3 <dbl>,
+#   mammogram_birads_4 <dbl>, mammogram_birads_5 <dbl>,
+#   mammogram_birads_6 <dbl>, mammogram_normal <dbl>, mammogram_abnormal <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+``` r
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data)
@@ -2433,9 +2710,25 @@ When `data` has no `cbe_target`/`mammogram_target` but `.by` narrows the organis
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_breast_screening(breast_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 2 × 20
+  country fiscal_year cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+  <chr>   <fct>            <dbl>      <int>        <dbl>        <dbl>      <dbl>
+1 Kenya   2025/2026     2305627.          6      323591         0.281    318533 
+2 Kenya   2024/2025     2305627.          6      293799.        0.255    289375.
+# ℹ 13 more variables: cbe_abnormal <dbl>, cbe_abnormal_rate <dbl>,
+#   mammogram_target <dbl>, mammogram_months <int>, mammogram_screened <dbl>,
+#   mammogram_coverage <dbl>, mammogram_birads_0_3 <dbl>,
+#   mammogram_birads_4 <dbl>, mammogram_birads_5 <dbl>,
+#   mammogram_birads_6 <dbl>, mammogram_normal <dbl>, mammogram_abnormal <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+``` r
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))
@@ -2497,10 +2790,12 @@ A ggplot object
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data, .by = year)
 plot_breast_cbe_trend(breast_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_breast_cbe_trend-unnamed-chunk-2-1.png)
 
 
 # Plot Breast Cancer CBE Screening Coverage by County
@@ -2530,10 +2825,12 @@ A ggplot object
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data)
 plot_breast_cbe_county_coverage(breast_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_breast_cbe_county_coverage-unnamed-chunk-2-1.png)
 
 
 # Plot Breast Cancer Mammogram Screening Volume and Coverage Over Time
@@ -2562,10 +2859,25 @@ A ggplot object
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data, .by = year)
 plot_breast_mammogram_trend(breast_summary)
 ```
+
+```output
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_text()`).
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_line()`).
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_point()`).
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_label()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_breast_mammogram_trend-unnamed-chunk-2-1.png)
 
 
 # Plot Breast Cancer Mammogram Screening Coverage by County
@@ -2600,10 +2912,19 @@ A ggplot object
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data)
 plot_breast_mammogram_county_coverage(breast_summary)
 ```
+
+```output
+Warning: Removed 28 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 28 rows containing missing values or values outside the scale range
+(`geom_text()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_breast_mammogram_county_coverage-unnamed-chunk-2-1.png)
 
 
 # Plot Breast Cancer Screening Abnormal Rate
@@ -2630,10 +2951,19 @@ A ggplot object
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data, .by = year)
 plot_breast_abnormal_rate(breast_summary)
 ```
+
+```output
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_line()`).
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_point()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_breast_abnormal_rate-unnamed-chunk-2-1.png)
 
 
 # Colorectal cancer screening
@@ -2696,9 +3026,27 @@ A tibble containing data for colorectal screening with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_colorectal_fobt(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_colorectal_fobt(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 66 × 10
+   value country element  age_group period     month    year quarter fiscal_year
+   <dbl> <chr>   <fct>    <fct>     <date>     <ord>   <dbl> <fct>   <fct>      
+ 1    21 Kenya   Negative 65-75     2023-03-01 March    2023 Q3      2022/2023  
+ 2     9 Kenya   Negative 65-75     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 3    18 Kenya   Negative 65-75     2023-06-01 June     2023 Q4      2022/2023  
+ 4    23 Kenya   Positive 55-64     2023-09-01 Septem…  2023 Q1      2023/2024  
+ 5    25 Kenya   Negative 55-64     2023-03-01 March    2023 Q3      2022/2023  
+ 6    14 Kenya   Negative 55-64     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 7    16 Kenya   Negative 65-75     2023-05-01 May      2023 Q4      2022/2023  
+ 8    32 Kenya   Positive 45-54     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 9    20 Kenya   Negative 65-75     2023-04-01 April    2023 Q4      2022/2023  
+10    25 Kenya   Positive 65-75     2023-09-01 Septem…  2023 Q1      2023/2024  
+# ℹ 56 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -2749,9 +3097,27 @@ A tibble containing data for colorectal screening with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_colorectal_colonoscopy(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_colorectal_colonoscopy(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 110 × 10
+   value country element    age_group period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>      <fct>     <date>     <ord> <dbl> <fct>   <fct>      
+ 1     1 Kenya   Other Abn… 55-64     2023-11-01 Nove…  2023 Q2      2023/2024  
+ 2     9 Kenya   Other Abn… 55-64     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 3    16 Kenya   Other Abn… 65-75     2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4     2 Kenya   Other Abn… 55-64     2023-12-01 Dece…  2023 Q2      2023/2024  
+ 5     3 Kenya   Other Abn… 45-54     2023-12-01 Dece…  2023 Q2      2023/2024  
+ 6     1 Kenya   Cancer     45-54     2023-09-01 Sept…  2023 Q1      2023/2024  
+ 7    18 Kenya   No Abnorm… 65-75     2023-05-01 May    2023 Q4      2022/2023  
+ 8    13 Kenya   Other Abn… 45-54     2023-05-01 May    2023 Q4      2022/2023  
+ 9     8 Kenya   Other Abn… 45-54     2023-04-01 April  2023 Q4      2022/2023  
+10    23 Kenya   No Abnorm… 65-75     2023-07-01 July   2023 Q1      2023/2024  
+# ℹ 100 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -2797,12 +3163,48 @@ If `organisations` is used to filter to a subset of facilities, `target` still r
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_colorectal_screening(colorectal_data)
-summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 47 × 15
+   country county       target months fobt_screened coverage fobt_positive
+   <chr>   <chr>         <dbl>  <int>         <dbl>    <dbl>         <dbl>
+ 1 Kenya   Mombasa      38308.     11           253  0.00720           123
+ 2 Kenya   Kwale        21338.     NA            NA NA                  NA
+ 3 Kenya   Kilifi       58806.     NA            NA NA                  NA
+ 4 Kenya   Tana River    6894.      1             5  0.00870             5
+ 5 Kenya   Lamu          4722.     NA            NA NA                  NA
+ 6 Kenya   Taita-Taveta 16216.     NA            NA NA                  NA
+ 7 Kenya   Garissa      22007.     NA            NA NA                  NA
+ 8 Kenya   Wajir        13556.     NA            NA NA                  NA
+ 9 Kenya   Mandera      12035.     NA            NA NA                  NA
+10 Kenya   Marsabit      8754.     NA            NA NA                  NA
+# ℹ 37 more rows
+# ℹ 8 more variables: fobt_negative <dbl>, fobt_positivity <dbl>,
+#   colonoscopy_total <dbl>, colonoscopy_follow_up_rate <dbl>,
+#   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
+```
+
+``` r
+summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+```
+
+```output
+# A tibble: 2 × 15
+  country fiscal_year   target months fobt_screened coverage fobt_positive
+  <chr>   <fct>          <dbl>  <int>         <dbl>    <dbl>         <dbl>
+1 Kenya   2024/2025   1484741.      6           834 0.00112            533
+2 Kenya   2025/2026   1484741.      6           739 0.000995           408
+# ℹ 8 more variables: fobt_negative <dbl>, fobt_positivity <dbl>,
+#   colonoscopy_total <dbl>, colonoscopy_follow_up_rate <dbl>,
+#   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
+```
+
+``` r
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_colorectal_screening(facility_data)
@@ -2846,9 +3248,22 @@ When `data` has no `target` but `.by` narrows the organisation unit grouping dow
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 2 × 15
+  country fiscal_year   target months fobt_screened coverage fobt_positive
+  <chr>   <fct>          <dbl>  <int>         <dbl>    <dbl>         <dbl>
+1 Kenya   2025/2026   1484743.      6           739 0.000995           408
+2 Kenya   2024/2025   1484743.      6           834 0.00112            533
+# ℹ 8 more variables: fobt_negative <dbl>, fobt_positivity <dbl>,
+#   colonoscopy_total <dbl>, colonoscopy_follow_up_rate <dbl>,
+#   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
+```
+
+``` r
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_colorectal_screening(facility_data, .by = c(county, subcounty, year, month))
@@ -2909,10 +3324,12 @@ A ggplot object
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31')
+colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 colorectal_summary <- summarise_colorectal_screening(colorectal_data, .by = year)
 plot_colorectal_fobt_trend(colorectal_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_colorectal_fobt_trend-unnamed-chunk-2-1.png)
 
 
 # Plot Colorectal Cancer FOBT Screening Coverage by County
@@ -2947,10 +3364,19 @@ A ggplot object
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 colorectal_summary <- summarise_colorectal_screening(colorectal_data)
 plot_colorectal_fobt_county_coverage(colorectal_summary)
 ```
+
+```output
+Warning: Removed 19 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 19 rows containing missing values or values outside the scale range
+(`geom_text()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_colorectal_fobt_county_coverage-unnamed-chunk-2-1.png)
 
 
 # Plot Colorectal Cancer Colonoscopy Follow-Up Rate Over Time
@@ -2979,10 +3405,12 @@ A ggplot object
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31')
+colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 colorectal_summary <- summarise_colorectal_screening(colorectal_data, .by = year)
 plot_colorectal_colonoscopy_rate(colorectal_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_colorectal_colonoscopy_rate-unnamed-chunk-2-1.png)
 
 
 # Plot Colorectal Cancer Colonoscopy Follow-Up Rate by County
@@ -3017,10 +3445,19 @@ A ggplot object
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 colorectal_summary <- summarise_colorectal_screening(colorectal_data)
 plot_colorectal_colonoscopy_rate_by_county(colorectal_summary)
 ```
+
+```output
+Warning: Removed 34 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 34 rows containing missing values or values outside the scale range
+(`geom_text()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_colorectal_colonoscopy_rate_by_county-unnamed-chunk-2-1.png)
 
 
 # Download laboratory diagnostic data
@@ -3084,9 +3521,27 @@ A tibble containing fluid cytology lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_fluid_cytology(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_fluid_cytology(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 76 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    43 Kenya   CSF         Total E… 2023-05-01 May    2023 Q4      2022/2023  
+ 2    43 Kenya   Pleural fl… Total E… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 3    39 Kenya   Urine       Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4     2 Kenya   Urine       Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 5    33 Kenya   CSF         Total E… 2023-07-01 July   2023 Q1      2023/2024  
+ 6    22 Kenya   CSF         Total E… 2023-03-01 March  2023 Q3      2022/2023  
+ 7    18 Kenya   CSF         Total E… 2023-04-01 April  2023 Q4      2022/2023  
+ 8    45 Kenya   CSF         Total E… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 9    81 Kenya   Pleural fl… Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+10    42 Kenya   CSF         Total E… 2023-06-01 June   2023 Q4      2022/2023  
+# ℹ 66 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -3137,9 +3592,27 @@ A tibble containing tissue histology lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_tissue_histology(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_tissue_histology(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 321 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    88 Kenya   Hepatobili… Total E… 2023-09-01 Sept…  2023 Q1      2023/2024  
+ 2     4 Kenya   Colorectal  Maligna… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 3    92 Kenya   Esophagus   Total E… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 4   101 Kenya   Esophagus   Total E… 2023-05-01 May    2023 Q4      2022/2023  
+ 5    31 Kenya   Hepatobili… Total E… 2023-06-01 June   2023 Q4      2022/2023  
+ 6    10 Kenya   Colorectal  Maligna… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 7    50 Kenya   Esophagus   Total E… 2023-03-01 March  2023 Q3      2022/2023  
+ 8    57 Kenya   Hepatobili… Total E… 2023-07-01 July   2023 Q1      2023/2024  
+ 9    61 Kenya   Hepatobili… Total E… 2023-08-01 Augu…  2023 Q1      2023/2024  
+10    78 Kenya   Esophagus   Total E… 2023-04-01 April  2023 Q4      2022/2023  
+# ℹ 311 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -3190,9 +3663,27 @@ A tibble containing bone marrow lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_bone_marrow(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_bone_marrow(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 35 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    22 Kenya   Trephine b… Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 2     2 Kenya   Bone marro… Maligna… 2023-05-01 May    2023 Q4      2022/2023  
+ 3     1 Kenya   Bone marro… Maligna… 2023-04-01 April  2023 Q4      2022/2023  
+ 4     2 Kenya   Bone marro… Maligna… 2023-03-01 March  2023 Q3      2022/2023  
+ 5     2 Kenya   Bone marro… Maligna… 2023-07-01 July   2023 Q1      2023/2024  
+ 6    15 Kenya   Trephine b… Total E… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 7     2 Kenya   Bone marro… Maligna… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 8     1 Kenya   Bone marro… Maligna… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 9    21 Kenya   Bone marro… Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+10    21 Kenya   Trephine b… Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+# ℹ 25 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -3243,9 +3734,27 @@ A tibble containing fine-needle aspiration lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_fna(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_fna(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 100 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    72 Kenya   Thyroid     Total E… 2023-04-01 April  2023 Q4      2022/2023  
+ 2    82 Kenya   Breast      Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 3   151 Kenya   Breast      Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4   118 Kenya   Thyroid     Total E… 2023-05-01 May    2023 Q4      2022/2023  
+ 5   121 Kenya   Breast      Total E… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 6   125 Kenya   Soft tissu… Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 7   168 Kenya   Thyroid     Total E… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 8   137 Kenya   Thyroid     Total E… 2023-06-01 June   2023 Q4      2022/2023  
+ 9    94 Kenya   Thyroid     Total E… 2023-07-01 July   2023 Q1      2023/2024  
+10   290 Kenya   Thyroid     Total E… 2023-09-01 Sept…  2023 Q1      2023/2024  
+# ℹ 90 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -3296,9 +3805,27 @@ A tibble containing cytology smears lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_smears(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_smears(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 51 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1     9 Kenya   Touch prep… Maligna… 2023-03-01 March  2023 Q3      2022/2023  
+ 2    20 Kenya   Tissue imp… Total E… 2023-09-01 Sept…  2023 Q1      2023/2024  
+ 3     7 Kenya   Touch prep… Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 4  1953 Kenya   PAP smear   Total E… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 5  1478 Kenya   PAP smear   Total E… 2023-03-01 March  2023 Q3      2022/2023  
+ 6  1041 Kenya   PAP smear   Total E… 2023-04-01 April  2023 Q4      2022/2023  
+ 7  1410 Kenya   PAP smear   Total E… 2023-06-01 June   2023 Q4      2022/2023  
+ 8    15 Kenya   Tissue imp… Maligna… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 9   981 Kenya   PAP smear   Total E… 2023-07-01 July   2023 Q1      2023/2024  
+10  1213 Kenya   PAP smear   Total E… 2023-05-01 May    2023 Q4      2022/2023  
+# ℹ 41 more rows
+# ℹ 1 more variable: source <chr>
 ```
 
 
@@ -3510,6 +4037,8 @@ Cervical cancer screening follows the WHO Cervical Cancer Elimination Strategy 2
 
 Breast and colorectal cancer targets ramp up over the years 2021-2030 as a proportion of the eligible population (5% in 2021 rising to 42% in 2030), reflecting the phased scale-up of these screening programmes; years outside 2021-2030 are clamped to the nearest bound.
 
+The projections group ages in fives, so people aged 75, the last age in the colorectal target, are estimated as a fifth of those aged 75-79.
+
 ## Examples
 
 ``` r
@@ -3594,7 +4123,7 @@ target_population
 # A tibble: 1 × 2
   country   target
   <chr>      <dbl>
-1 Kenya   1064810.
+1 Kenya   1076183.
 ```
 
 
@@ -3705,9 +4234,28 @@ A tibble with the reporting metrics.
 ## Examples
 
 ``` r
-# Download screening metric from February 2023 to current date
-data <- get_screening_reporting_analytics(start_date = '2023-02-01')
+# Download screening metric from February to December 2023
+data <- get_screening_reporting_analytics(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 11 × 12
+   country dataset  period     month  year reporting_rate reporting_rate_on_time
+   <chr>   <chr>    <date>     <ord> <dbl>          <dbl>                  <dbl>
+ 1 Kenya   MoH 745… 2023-03-01 March  2023           67.5                   60.3
+ 2 Kenya   MoH 745… 2023-02-01 Febr…  2023           68.2                   57.5
+ 3 Kenya   MoH 745… 2023-04-01 April  2023           63.7                   56.9
+ 4 Kenya   MoH 745… 2023-07-01 July   2023           69.0                   61.7
+ 5 Kenya   MoH 745… 2023-10-01 Octo…  2023           67.4                   63.6
+ 6 Kenya   MoH 745… 2023-06-01 June   2023           68.1                   63.7
+ 7 Kenya   MoH 745… 2023-08-01 Augu…  2023           68.5                   64.5
+ 8 Kenya   MoH 745… 2023-05-01 May    2023           66.0                   62.2
+ 9 Kenya   MoH 745… 2023-09-01 Sept…  2023           68.5                   63.8
+10 Kenya   MoH 745… 2023-11-01 Nove…  2023           64.9                   60.2
+11 Kenya   MoH 745… 2023-12-01 Dece…  2023           64.0                   60.7
+# ℹ 5 more variables: actual_reports <dbl>, actual_reports_on_time <dbl>,
+#   expected_reports <dbl>, quarter <fct>, fiscal_year <fct>
 ```
 
 
@@ -3764,10 +4312,27 @@ A tibble with detailed information, including:
 # cXe64Yk0QMY = CBE Normal
 element_id = c('cXe64Yk0QMY', 'XEX93uLsAm2')
 
-# Download data from February 2023 to current date
+# Download data from February to December 2023
 data <- get_analytics_formatted(element_ids = element_id,
-                                start_date = '2023-02-01')
+                                start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 110 × 9
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <chr>       <chr>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1   137 Kenya   CBE-Abnorm… 35-39 y… 2023-06-01 June   2023 Q4      2022/2023  
+ 2   156 Kenya   CBE-Abnorm… 35-39 y… 2023-05-01 May    2023 Q4      2022/2023  
+ 3   150 Kenya   CBE-Abnorm… 35-39 y… 2023-07-01 July   2023 Q1      2023/2024  
+ 4   119 Kenya   CBE-Abnorm… 35-39 y… 2023-04-01 April  2023 Q4      2022/2023  
+ 5   100 Kenya   CBE-Abnorm… 35-39 y… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 6   116 Kenya   CBE-Abnorm… 35-39 y… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 7 11438 Kenya   CBE-Normal  35-39 y… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 8 21763 Kenya   CBE-Normal  25-34 y… 2023-09-01 Sept…  2023 Q1      2023/2024  
+ 9    56 Kenya   CBE-Abnorm… 35-39 y… 2023-09-01 Sept…  2023 Q1      2023/2024  
+10    97 Kenya   CBE-Abnorm… 35-39 y… 2023-03-01 March  2023 Q3      2022/2023  
+# ℹ 100 more rows
 ```
 
 
@@ -4213,6 +4778,11 @@ The monthly form for laboratories.
   spaces, and "Nairobi" vs "Nairobi City"). County names are now aligned
   before joining, matched on letters only so punctuation/spacing
   differences don't matter.
+
+* [`get_colorectal_target_population()`](/reference/target-population/target-population) now includes people aged 75, as the
+  guidelines and the KHIS age groups do. It stopped at 74, so targets are
+  about 1% higher. The projections group ages in fives, so a fifth of the
+  people aged 75-79 are counted.
 
 ## cancerscreening 1.1.1
 

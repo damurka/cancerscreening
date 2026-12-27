@@ -40,12 +40,48 @@ If `organisations` is used to filter to a subset of facilities, `target` still r
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_colorectal_screening(colorectal_data)
-summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 47 × 15
+   country county       target months fobt_screened coverage fobt_positive
+   <chr>   <chr>         <dbl>  <int>         <dbl>    <dbl>         <dbl>
+ 1 Kenya   Mombasa      38308.     11           253  0.00720           123
+ 2 Kenya   Kwale        21338.     NA            NA NA                  NA
+ 3 Kenya   Kilifi       58806.     NA            NA NA                  NA
+ 4 Kenya   Tana River    6894.      1             5  0.00870             5
+ 5 Kenya   Lamu          4722.     NA            NA NA                  NA
+ 6 Kenya   Taita-Taveta 16216.     NA            NA NA                  NA
+ 7 Kenya   Garissa      22007.     NA            NA NA                  NA
+ 8 Kenya   Wajir        13556.     NA            NA NA                  NA
+ 9 Kenya   Mandera      12035.     NA            NA NA                  NA
+10 Kenya   Marsabit      8754.     NA            NA NA                  NA
+# ℹ 37 more rows
+# ℹ 8 more variables: fobt_negative <dbl>, fobt_positivity <dbl>,
+#   colonoscopy_total <dbl>, colonoscopy_follow_up_rate <dbl>,
+#   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
+```
+
+``` r
+summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+```
+
+```output
+# A tibble: 2 × 15
+  country fiscal_year   target months fobt_screened coverage fobt_positive
+  <chr>   <fct>          <dbl>  <int>         <dbl>    <dbl>         <dbl>
+1 Kenya   2024/2025   1484741.      6           834 0.00112            533
+2 Kenya   2025/2026   1484741.      6           739 0.000995           408
+# ℹ 8 more variables: fobt_negative <dbl>, fobt_positivity <dbl>,
+#   colonoscopy_total <dbl>, colonoscopy_follow_up_rate <dbl>,
+#   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
+```
+
+``` r
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_colorectal_screening(facility_data)

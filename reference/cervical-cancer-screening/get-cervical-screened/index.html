@@ -191,9 +191,23 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy ><span class="tok-com"># Download data from February 2023 to current date</span>
-screened &lt;- get_cervical_screened(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>)
-screened</pre></div></div></div>
+3</div><pre class="code-body" data-copy ><span class="tok-com"># Download data from February to December 2023</span>
+screened &lt;- get_cervical_screened(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>, end_date = <span class="tok-str">&#39;2023-12-31&#39;</span>)
+screened</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 360 × 11
+   value country element   category   period     month  year quarter fiscal_year
+   &lt;dbl&gt; &lt;chr&gt;   &lt;fct&gt;     &lt;fct&gt;      &lt;date&gt;     &lt;ord&gt; &lt;dbl&gt; &lt;fct&gt;   &lt;fct&gt;      
+ 1   971 Kenya   Pap Smear Initial S… 2023-04-01 April  2023 Q4      2022/2023  
+ 2    38 Kenya   HPV       &lt;NA&gt;       2023-08-01 Augu…  2023 Q1      2023/2024  
+ 3     4 Kenya   VIA       Post-trea… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 4  1060 Kenya   Pap Smear Initial S… 2023-05-01 May    2023 Q4      2022/2023  
+ 5  1068 Kenya   Pap Smear Initial S… 2023-03-01 March  2023 Q3      2022/2023  
+ 6 12974 Kenya   VIA       Routine S… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7    33 Kenya   HPV       &lt;NA&gt;       2023-06-01 June   2023 Q4      2022/2023  
+ 8    72 Kenya   VIA       Post-trea… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 9    98 Kenya   HPV       &lt;NA&gt;       2023-09-01 Sept…  2023 Q1      2023/2024  
+10    11 Kenya   HPV       &lt;NA&gt;       2023-05-01 May    2023 Q4      2022/2023  
+# ℹ 350 more rows
+# ℹ 2 more variables: age_group &lt;fct&gt;, source &lt;fct&gt;</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/cervical-cancer-screening/"><span>Previous</span>Cervical cancer screening</a><a class="pager-link next" href="/reference/cervical-cancer-screening/get-cervical-hiv-screened/"><span>Next</span>Retrieves Cervical Cancer Screening Data on HIV Positive Women</a></nav>

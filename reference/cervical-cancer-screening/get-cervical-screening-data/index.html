@@ -179,20 +179,63 @@
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4
-5
-6
-7
-8
-9
-10</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>)
+4</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>, timeout = <span class="tok-num">300</span>)
 
 <span class="tok-com"># Re-summarise the same fetch different ways, with no further KHIS calls</span>
-summarise_cervical_screening(cervical_data)
-summarise_cervical_screening(cervical_data, .by = fiscal_year)
-summarise_cervical_screening(cervical_data, .by = month)
-
-<span class="tok-com"># Facility-level data has no target population or coverage, only volumes</span>
+summarise_cervical_screening(cervical_data)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 28
+   country county    target months total_screened coverage via_screened via_prop
+   &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;    &lt;dbl&gt;
+ 1 Kenya   Mombasa   53179.     12          32974  0.620          30137    0.914
+ 2 Kenya   Kwale     26683.     12           7015  0.263           6560    0.935
+ 3 Kenya   Kilifi    49226.     12          23217  0.472          22842    0.984
+ 4 Kenya   Tana Riv…  9388.     12           1303  0.139           1235    0.948
+ 5 Kenya   Lamu       5170.     12           1004  0.194            987    0.983
+ 6 Kenya   Taita Ta… 11728.     12           6725  0.573           6695    0.996
+ 7 Kenya   Garissa   28986.     12           1678  0.0579          1661    0.990
+ 8 Kenya   Wajir     25231.     12            230  0.00912          219    0.952
+ 9 Kenya   Mandera   26940.     10            140  0.00624          136    0.971
+10 Kenya   Marsabit  14284.     12           1257  0.0880           824    0.656
+# ℹ 37 more rows
+# ℹ 20 more variables: hpv_screened &lt;dbl&gt;, hpv_prop &lt;dbl&gt;, pap_screened &lt;dbl&gt;,
+#   pap_prop &lt;dbl&gt;, via_positive &lt;dbl&gt;, via_positivity &lt;dbl&gt;,
+#   hpv_positive &lt;dbl&gt;, hpv_positivity &lt;dbl&gt;, pap_positive &lt;dbl&gt;,
+#   pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;, treatment_rate &lt;dbl&gt;,
+#   thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;, cryotherapy &lt;dbl&gt;,
+#   cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;, …</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 28
+  country fiscal_year   target months total_screened coverage via_screened
+  &lt;chr&gt;   &lt;fct&gt;          &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;
+1 Kenya   2025/2026   1783453.      6        344503     0.386       303354
+2 Kenya   2024/2025   1783453.      6        328059.    0.368       286835
+# ℹ 21 more variables: via_prop &lt;dbl&gt;, hpv_screened &lt;dbl&gt;, hpv_prop &lt;dbl&gt;,
+#   pap_screened &lt;dbl&gt;, pap_prop &lt;dbl&gt;, via_positive &lt;dbl&gt;,
+#   via_positivity &lt;dbl&gt;, hpv_positive &lt;dbl&gt;, hpv_positivity &lt;dbl&gt;,
+#   pap_positive &lt;dbl&gt;, pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;,
+#   treatment_rate &lt;dbl&gt;, thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;,
+#   cryotherapy &lt;dbl&gt;, cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;,
+#   other_treatment &lt;dbl&gt;, other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical_data, .by = month)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 12 × 28
+   country month     target months total_screened coverage via_screened via_prop
+   &lt;chr&gt;   &lt;ord&gt;      &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;    &lt;dbl&gt;
+ 1 Kenya   July      1.78e6      1         65570     0.441        55642    0.849
+ 2 Kenya   March     1.78e6      1         51650     0.348        43655    0.845
+ 3 Kenya   August    1.78e6      1         64532     0.434        54158    0.839
+ 4 Kenya   November  1.78e6      1         53448     0.360        48028    0.899
+ 5 Kenya   April     1.78e6      1         55467     0.373        47381    0.854
+ 6 Kenya   February  1.78e6      1         47894.    0.322        42540    0.888
+ 7 Kenya   September 1.78e6      1         58468     0.393        53943    0.923
+ 8 Kenya   May       1.78e6      1         55403     0.373        48675    0.879
+ 9 Kenya   January   1.78e6      1         60896     0.410        53627    0.881
+10 Kenya   December  1.78e6      1         37090     0.250        31618    0.852
+11 Kenya   June      1.78e6      1         56749     0.382        50957    0.898
+12 Kenya   October   1.78e6      1         65395     0.440        59965    0.917
+# ℹ 20 more variables: hpv_screened &lt;dbl&gt;, hpv_prop &lt;dbl&gt;, pap_screened &lt;dbl&gt;,
+#   pap_prop &lt;dbl&gt;, via_positive &lt;dbl&gt;, via_positivity &lt;dbl&gt;,
+#   hpv_positive &lt;dbl&gt;, hpv_positivity &lt;dbl&gt;, pap_positive &lt;dbl&gt;,
+#   pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;, treatment_rate &lt;dbl&gt;,
+#   thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;, cryotherapy &lt;dbl&gt;,
+#   cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;, other_treatment &lt;dbl&gt;,
+#   other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3</div><pre class="code-body" data-copy ><span class="tok-com"># Facility-level data has no target population or coverage, only volumes</span>
 facility_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_cervical_screening(facility_data)</pre></div></div></div>
           

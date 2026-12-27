@@ -205,10 +205,23 @@
 <span class="tok-com"># cXe64Yk0QMY = CBE Normal</span>
 element_id = c(<span class="tok-str">&#39;cXe64Yk0QMY&#39;</span>, <span class="tok-str">&#39;XEX93uLsAm2&#39;</span>)
 
-<span class="tok-com"># Download data from February 2023 to current date</span>
+<span class="tok-com"># Download data from February to December 2023</span>
 data &lt;- get_analytics_formatted(element_ids = element_id,
-                                start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>)
-data</pre></div></div></div>
+                                start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>, end_date = <span class="tok-str">&#39;2023-12-31&#39;</span>)
+data</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 110 × 9
+   value country element     category period     month  year quarter fiscal_year
+   &lt;dbl&gt; &lt;chr&gt;   &lt;chr&gt;       &lt;chr&gt;    &lt;date&gt;     &lt;ord&gt; &lt;dbl&gt; &lt;fct&gt;   &lt;fct&gt;      
+ 1   137 Kenya   CBE-Abnorm… 35-39 y… 2023-06-01 June   2023 Q4      2022/2023  
+ 2   156 Kenya   CBE-Abnorm… 35-39 y… 2023-05-01 May    2023 Q4      2022/2023  
+ 3   150 Kenya   CBE-Abnorm… 35-39 y… 2023-07-01 July   2023 Q1      2023/2024  
+ 4   119 Kenya   CBE-Abnorm… 35-39 y… 2023-04-01 April  2023 Q4      2022/2023  
+ 5   100 Kenya   CBE-Abnorm… 35-39 y… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 6   116 Kenya   CBE-Abnorm… 35-39 y… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 7 11438 Kenya   CBE-Normal  35-39 y… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 8 21763 Kenya   CBE-Normal  25-34 y… 2023-09-01 Sept…  2023 Q1      2023/2024  
+ 9    56 Kenya   CBE-Abnorm… 35-39 y… 2023-09-01 Sept…  2023 Q1      2023/2024  
+10    97 Kenya   CBE-Abnorm… 35-39 y… 2023-03-01 March  2023 Q3      2022/2023  
+# ℹ 100 more rows</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/analytics-table-data/get-screening-reporting-analytics/"><span>Previous</span>Retrieves Reporting Metrics for Screening Tool</a><a class="pager-link next" href="/about/"><span>Next</span>About</a></nav>

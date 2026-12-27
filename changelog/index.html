@@ -261,12 +261,20 @@ data element and dataset ids they use are specific to KHIS.</li>
 </ul>
 <h3 id="bug-fixes"><a class="anchor" href="#bug-fixes" aria-hidden="true">#</a>Bug fixes</h3>
 <ul>
-<li>Fixed a bug where five counties' target population went silently
+<li>
+<p>Fixed a bug where five counties' target population went silently
 missing (<code>NA</code> target, <code>NA</code> coverage) at <code>level = &#39;county&#39;</code>, because
 kpp2019 and KHIS spell some county names differently (hyphens vs
 spaces, and &quot;Nairobi&quot; vs &quot;Nairobi City&quot;). County names are now aligned
 before joining, matched on letters only so punctuation/spacing
-differences don't matter.</li>
+differences don't matter.</p>
+</li>
+<li>
+<p><a href="/reference/target-population/target-population/"><code>get_colorectal_target_population()</code></a> now includes people aged 75, as the
+guidelines and the KHIS age groups do. It stopped at 74, so targets are
+about 1% higher. The projections group ages in fives, so a fifth of the
+people aged 75-79 are counted.</p>
+</li>
 </ul>
 <h2 id="cancerscreening-111"><a class="anchor" href="#cancerscreening-111" aria-hidden="true">#</a>cancerscreening 1.1.1</h2>
 <ul>

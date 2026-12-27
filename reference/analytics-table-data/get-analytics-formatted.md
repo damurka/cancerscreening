@@ -51,8 +51,25 @@ A tibble with detailed information, including:
 # cXe64Yk0QMY = CBE Normal
 element_id = c('cXe64Yk0QMY', 'XEX93uLsAm2')
 
-# Download data from February 2023 to current date
+# Download data from February to December 2023
 data <- get_analytics_formatted(element_ids = element_id,
-                                start_date = '2023-02-01')
+                                start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 110 × 9
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <chr>       <chr>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1   137 Kenya   CBE-Abnorm… 35-39 y… 2023-06-01 June   2023 Q4      2022/2023  
+ 2   156 Kenya   CBE-Abnorm… 35-39 y… 2023-05-01 May    2023 Q4      2022/2023  
+ 3   150 Kenya   CBE-Abnorm… 35-39 y… 2023-07-01 July   2023 Q1      2023/2024  
+ 4   119 Kenya   CBE-Abnorm… 35-39 y… 2023-04-01 April  2023 Q4      2022/2023  
+ 5   100 Kenya   CBE-Abnorm… 35-39 y… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 6   116 Kenya   CBE-Abnorm… 35-39 y… 2023-02-01 Febr…  2023 Q3      2022/2023  
+ 7 11438 Kenya   CBE-Normal  35-39 y… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 8 21763 Kenya   CBE-Normal  25-34 y… 2023-09-01 Sept…  2023 Q1      2023/2024  
+ 9    56 Kenya   CBE-Abnorm… 35-39 y… 2023-09-01 Sept…  2023 Q1      2023/2024  
+10    97 Kenya   CBE-Abnorm… 35-39 y… 2023-03-01 March  2023 Q3      2022/2023  
+# ℹ 100 more rows
 ```

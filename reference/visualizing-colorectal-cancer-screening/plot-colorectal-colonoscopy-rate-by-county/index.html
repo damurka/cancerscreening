@@ -169,9 +169,13 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>)
+3</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>, timeout = <span class="tok-num">300</span>)
 colorectal_summary &lt;- summarise_colorectal_screening(colorectal_data)
-plot_colorectal_colonoscopy_rate_by_county(colorectal_summary)</pre></div></div></div>
+plot_colorectal_colonoscopy_rate_by_county(colorectal_summary)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body">Warning: Removed 34 rows containing missing values or values outside the scale range
+(`geom_col()`).
+Warning: Removed 34 rows containing missing values or values outside the scale range
+(`geom_text()`).</pre></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/man/examples/plot_colorectal_colonoscopy_rate_by_county-unnamed-chunk-2-1.png" alt="plot of chunk unnamed-chunk-2" loading="lazy"></p>
+</div></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate/"><span>Previous</span>Plot Colorectal Cancer Colonoscopy Follow-Up Rate Over Time</a><a class="pager-link next" href="/reference/download-laboratory-diagnostic-data/"><span>Next</span>Download laboratory diagnostic data</a></nav>

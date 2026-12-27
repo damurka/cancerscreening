@@ -190,9 +190,23 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy ><span class="tok-com"># Download data from February 2023 to current date</span>
-mammogram_data &lt;- get_breast_mammogram(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>)
-mammogram_data</pre></div></div></div>
+3</div><pre class="code-body" data-copy ><span class="tok-com"># Download data from February to December 2023</span>
+mammogram_data &lt;- get_breast_mammogram(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>, end_date = <span class="tok-str">&#39;2023-12-31&#39;</span>)
+mammogram_data</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 113 × 11
+   value country element    age_group period     month  year quarter fiscal_year
+   &lt;dbl&gt; &lt;chr&gt;   &lt;fct&gt;      &lt;fct&gt;     &lt;date&gt;     &lt;ord&gt; &lt;dbl&gt; &lt;fct&gt;   &lt;fct&gt;      
+ 1     1 Kenya   BIRADS 6   40-55     2023-09-01 Sept…  2023 Q1      2023/2024  
+ 2     1 Kenya   BIRADS 6   40-55     2023-07-01 July   2023 Q1      2023/2024  
+ 3     1 Kenya   BIRADS 6   40-55     2023-05-01 May    2023 Q4      2022/2023  
+ 4     1 Kenya   BIRADS 6   40-55     2023-06-01 June   2023 Q4      2022/2023  
+ 5     3 Kenya   BIRADS 0-3 25-34     2023-02-01 Febr…  2023 Q3      2022/2023  
+ 6     6 Kenya   BIRADS 4   25-34     2023-12-01 Dece…  2023 Q2      2023/2024  
+ 7   101 Kenya   BIRADS 0-3 56-74     2023-05-01 May    2023 Q4      2022/2023  
+ 8     2 Kenya   BIRADS 0-3 56-74     2023-03-01 March  2023 Q3      2022/2023  
+ 9     8 Kenya   BIRADS 0-3 56-74     2023-04-01 April  2023 Q4      2022/2023  
+10     4 Kenya   BIRADS 5   40-55     2023-06-01 June   2023 Q4      2022/2023  
+# ℹ 103 more rows
+# ℹ 2 more variables: source &lt;chr&gt;, category &lt;fct&gt;</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/breast-cancer-screening/get-breast-cbe/"><span>Previous</span>Retrieves Data for Clinical Breast Examinations (CBE) Conducted</a><a class="pager-link next" href="/reference/breast-cancer-screening/get-breast-ultrasound/"><span>Next</span>Retrieves Data for Breast Ultrasound Conducted</a></nav>

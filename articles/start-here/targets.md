@@ -29,7 +29,7 @@ The numbers come from Kenya's census projections, in the [kpp2019](https://kpp20
 
 ## How they change
 
-![Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.7 million and mammogram from 0.2 to 2.6 million](</vignettes/articles/figure/targets/unnamed-chunk-3-1.png>)
+![Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.8 million and mammogram from 0.2 to 2.6 million](</vignettes/articles/figure/targets/unnamed-chunk-3-1.png>)
 
 #### Cervical
 
@@ -75,7 +75,7 @@ get_colorectal_target_population(2021)$target
 
 ```output
     2021 
-318101.4
+321352.8
 ```
 
 ``` r
@@ -84,7 +84,7 @@ get_colorectal_target_population(2030)$target
 
 ```output
    2030 
-3741566
+3773660
 ```
 
 > **Coverage can fall while screening grows**
@@ -153,6 +153,8 @@ get_filtered_population(2026, min_age = 30, max_age = 50, pop_sex = "female", mo
 > **Ages come in fives**
 >
 > The projections group people as 25 to 29, 30 to 34 and so on. Start and end on one of those, or you won't get the ages you expect.
+>
+> The colorectal target goes up to 75, which is inside a group. It counts a fifth of the people aged 75 to 79.
 
 ## Which years can I use?
 

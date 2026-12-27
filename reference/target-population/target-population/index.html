@@ -176,6 +176,7 @@ get_colorectal_target_population(year, level = c(<span class="tok-str">&quot;cou
 <p>These target populations are guided by the <a href="https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf" target="_blank" rel="noopener">Kenya National Cancer Screening and Early Diagnosis Guidelines 2024</a>. The population projections for the country and counties are sourced from the <a href="https://cran.r-project.org/package=kpp2019" target="_blank" rel="noopener">kpp2019</a> package, which provides the Kenya National Bureau of Statistics' 2019 census-based population projections by county, age and sex. Projections are available for the years 2020 to 2035; years outside this range are clamped to the nearest bound.</p>
 <p>Cervical cancer screening follows the WHO Cervical Cancer Elimination Strategy 2030 target: every eligible woman screened once every 5 years, so the annual target is the female population aged 25-49 divided by 5. The population snapshot used steps in two bands rather than growing smoothly year by year: requests for 2025 and earlier use the population projected for 2025, and requests for 2026 and later use the population projected for 2030 -- so, for example, <code>year = 2021</code> and <code>year = 2025</code> return the same target, as do <code>year = 2026</code> and <code>year = 2030</code>.</p>
 <p>Breast and colorectal cancer targets ramp up over the years 2021-2030 as a proportion of the eligible population (5% in 2021 rising to 42% in 2030), reflecting the phased scale-up of these screening programmes; years outside 2021-2030 are clamped to the nearest bound.</p>
+<p>The projections group ages in fives, so people aged 75, the last age in the colorectal target, are estimated as a fifth of those aged 75-79.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
@@ -232,7 +233,7 @@ target_population &lt;- get_colorectal_target_population(<span class="tok-num">2
 target_population</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 1 × 2
   country   target
   &lt;chr&gt;      &lt;dbl&gt;
-1 Kenya   1064810.</pre></div></div>
+1 Kenya   1076183.</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/target-population/"><span>Previous</span>Target population</a><a class="pager-link next" href="/reference/target-population/get-filtered-population/"><span>Next</span>Filters the Population</a></nav>

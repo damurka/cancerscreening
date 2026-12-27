@@ -28,7 +28,9 @@ Volume (an absolute count) and coverage (a percentage of target) have no fixed r
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_trend(cervical_summary)
 ```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_trend-unnamed-chunk-2-1.png)

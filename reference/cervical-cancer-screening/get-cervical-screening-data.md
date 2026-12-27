@@ -38,13 +38,84 @@ If `organisations` is used to filter to a subset of facilities, `target` still r
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_cervical_screening(cervical_data)
-summarise_cervical_screening(cervical_data, .by = fiscal_year)
-summarise_cervical_screening(cervical_data, .by = month)
+```
 
+```output
+# A tibble: 47 × 28
+   country county    target months total_screened coverage via_screened via_prop
+   <chr>   <chr>      <dbl>  <int>          <dbl>    <dbl>        <dbl>    <dbl>
+ 1 Kenya   Mombasa   53179.     12          32974  0.620          30137    0.914
+ 2 Kenya   Kwale     26683.     12           7015  0.263           6560    0.935
+ 3 Kenya   Kilifi    49226.     12          23217  0.472          22842    0.984
+ 4 Kenya   Tana Riv…  9388.     12           1303  0.139           1235    0.948
+ 5 Kenya   Lamu       5170.     12           1004  0.194            987    0.983
+ 6 Kenya   Taita Ta… 11728.     12           6725  0.573           6695    0.996
+ 7 Kenya   Garissa   28986.     12           1678  0.0579          1661    0.990
+ 8 Kenya   Wajir     25231.     12            230  0.00912          219    0.952
+ 9 Kenya   Mandera   26940.     10            140  0.00624          136    0.971
+10 Kenya   Marsabit  14284.     12           1257  0.0880           824    0.656
+# ℹ 37 more rows
+# ℹ 20 more variables: hpv_screened <dbl>, hpv_prop <dbl>, pap_screened <dbl>,
+#   pap_prop <dbl>, via_positive <dbl>, via_positivity <dbl>,
+#   hpv_positive <dbl>, hpv_positivity <dbl>, pap_positive <dbl>,
+#   pap_positivity <dbl>, total_treated <dbl>, treatment_rate <dbl>,
+#   thermoablation <dbl>, thermoablation_prop <dbl>, cryotherapy <dbl>,
+#   cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>, …
+```
+
+``` r
+summarise_cervical_screening(cervical_data, .by = fiscal_year)
+```
+
+```output
+# A tibble: 2 × 28
+  country fiscal_year   target months total_screened coverage via_screened
+  <chr>   <fct>          <dbl>  <int>          <dbl>    <dbl>        <dbl>
+1 Kenya   2025/2026   1783453.      6        344503     0.386       303354
+2 Kenya   2024/2025   1783453.      6        328059.    0.368       286835
+# ℹ 21 more variables: via_prop <dbl>, hpv_screened <dbl>, hpv_prop <dbl>,
+#   pap_screened <dbl>, pap_prop <dbl>, via_positive <dbl>,
+#   via_positivity <dbl>, hpv_positive <dbl>, hpv_positivity <dbl>,
+#   pap_positive <dbl>, pap_positivity <dbl>, total_treated <dbl>,
+#   treatment_rate <dbl>, thermoablation <dbl>, thermoablation_prop <dbl>,
+#   cryotherapy <dbl>, cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>,
+#   other_treatment <dbl>, other_treatment_prop <dbl>
+```
+
+``` r
+summarise_cervical_screening(cervical_data, .by = month)
+```
+
+```output
+# A tibble: 12 × 28
+   country month     target months total_screened coverage via_screened via_prop
+   <chr>   <ord>      <dbl>  <int>          <dbl>    <dbl>        <dbl>    <dbl>
+ 1 Kenya   July      1.78e6      1         65570     0.441        55642    0.849
+ 2 Kenya   March     1.78e6      1         51650     0.348        43655    0.845
+ 3 Kenya   August    1.78e6      1         64532     0.434        54158    0.839
+ 4 Kenya   November  1.78e6      1         53448     0.360        48028    0.899
+ 5 Kenya   April     1.78e6      1         55467     0.373        47381    0.854
+ 6 Kenya   February  1.78e6      1         47894.    0.322        42540    0.888
+ 7 Kenya   September 1.78e6      1         58468     0.393        53943    0.923
+ 8 Kenya   May       1.78e6      1         55403     0.373        48675    0.879
+ 9 Kenya   January   1.78e6      1         60896     0.410        53627    0.881
+10 Kenya   December  1.78e6      1         37090     0.250        31618    0.852
+11 Kenya   June      1.78e6      1         56749     0.382        50957    0.898
+12 Kenya   October   1.78e6      1         65395     0.440        59965    0.917
+# ℹ 20 more variables: hpv_screened <dbl>, hpv_prop <dbl>, pap_screened <dbl>,
+#   pap_prop <dbl>, via_positive <dbl>, via_positivity <dbl>,
+#   hpv_positive <dbl>, hpv_positivity <dbl>, pap_positive <dbl>,
+#   pap_positivity <dbl>, total_treated <dbl>, treatment_rate <dbl>,
+#   thermoablation <dbl>, thermoablation_prop <dbl>, cryotherapy <dbl>,
+#   cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>, other_treatment <dbl>,
+#   other_treatment_prop <dbl>
+```
+
+``` r
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_cervical_screening(facility_data)

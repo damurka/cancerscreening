@@ -46,7 +46,25 @@ A tibble containing data for mammograms conducted with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-mammogram_data <- get_breast_mammogram(start_date = '2023-02-01')
+# Download data from February to December 2023
+mammogram_data <- get_breast_mammogram(start_date = '2023-02-01', end_date = '2023-12-31')
 mammogram_data
+```
+
+```output
+# A tibble: 113 × 11
+   value country element    age_group period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>      <fct>     <date>     <ord> <dbl> <fct>   <fct>      
+ 1     1 Kenya   BIRADS 6   40-55     2023-09-01 Sept…  2023 Q1      2023/2024  
+ 2     1 Kenya   BIRADS 6   40-55     2023-07-01 July   2023 Q1      2023/2024  
+ 3     1 Kenya   BIRADS 6   40-55     2023-05-01 May    2023 Q4      2022/2023  
+ 4     1 Kenya   BIRADS 6   40-55     2023-06-01 June   2023 Q4      2022/2023  
+ 5     3 Kenya   BIRADS 0-3 25-34     2023-02-01 Febr…  2023 Q3      2022/2023  
+ 6     6 Kenya   BIRADS 4   25-34     2023-12-01 Dece…  2023 Q2      2023/2024  
+ 7   101 Kenya   BIRADS 0-3 56-74     2023-05-01 May    2023 Q4      2022/2023  
+ 8     2 Kenya   BIRADS 0-3 56-74     2023-03-01 March  2023 Q3      2022/2023  
+ 9     8 Kenya   BIRADS 0-3 56-74     2023-04-01 April  2023 Q4      2022/2023  
+10     4 Kenya   BIRADS 5   40-55     2023-06-01 June   2023 Q4      2022/2023  
+# ℹ 103 more rows
+# ℹ 2 more variables: source <chr>, category <fct>
 ```

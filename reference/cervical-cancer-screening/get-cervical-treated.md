@@ -47,7 +47,25 @@ A tibble containing cervical cancer precancerous treatment data with the followi
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-treated <- get_cervical_treated(start_date = '2023-02-01')
+# Download data from February to December 2023
+treated <- get_cervical_treated(start_date = '2023-02-01', end_date = '2023-12-31')
 treated
+```
+
+```output
+# A tibble: 308 × 11
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    43 Kenya   Cryotherapy <NA>     2023-08-01 Augu…  2023 Q1      2023/2024  
+ 2    50 Kenya   Cryotherapy <NA>     2023-07-01 July   2023 Q1      2023/2024  
+ 3    28 Kenya   Cryotherapy <NA>     2023-09-01 Sept…  2023 Q1      2023/2024  
+ 4     1 Kenya   LEEP        Routine… 2023-06-01 June   2023 Q4      2022/2023  
+ 5     3 Kenya   LEEP        Routine… 2023-07-01 July   2023 Q1      2023/2024  
+ 6     5 Kenya   Thermoabla… Initial… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7     2 Kenya   Cryotherapy <NA>     2023-04-01 April  2023 Q4      2022/2023  
+ 8     5 Kenya   Cryotherapy Initial… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 9     3 Kenya   Cryotherapy <NA>     2023-05-01 May    2023 Q4      2022/2023  
+10     1 Kenya   LEEP        Routine… 2023-02-01 Febr…  2023 Q3      2022/2023  
+# ℹ 298 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```

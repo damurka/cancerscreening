@@ -35,9 +35,22 @@ When `data` has no `target` but `.by` narrows the organisation unit grouping dow
 ## Examples
 
 ``` r
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 2 × 15
+  country fiscal_year   target months fobt_screened coverage fobt_positive
+  <chr>   <fct>          <dbl>  <int>         <dbl>    <dbl>         <dbl>
+1 Kenya   2025/2026   1484743.      6           739 0.000995           408
+2 Kenya   2024/2025   1484743.      6           834 0.00112            533
+# ℹ 8 more variables: fobt_negative <dbl>, fobt_positivity <dbl>,
+#   colonoscopy_total <dbl>, colonoscopy_follow_up_rate <dbl>,
+#   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
+```
+
+``` r
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_colorectal_screening(facility_data, .by = c(county, subcounty, year, month))

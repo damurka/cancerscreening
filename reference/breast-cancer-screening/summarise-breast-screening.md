@@ -34,9 +34,25 @@ When `data` has no `cbe_target`/`mammogram_target` but `.by` narrows the organis
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_breast_screening(breast_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 2 × 20
+  country fiscal_year cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+  <chr>   <fct>            <dbl>      <int>        <dbl>        <dbl>      <dbl>
+1 Kenya   2025/2026     2305627.          6      323591         0.281    318533 
+2 Kenya   2024/2025     2305627.          6      293799.        0.255    289375.
+# ℹ 13 more variables: cbe_abnormal <dbl>, cbe_abnormal_rate <dbl>,
+#   mammogram_target <dbl>, mammogram_months <int>, mammogram_screened <dbl>,
+#   mammogram_coverage <dbl>, mammogram_birads_0_3 <dbl>,
+#   mammogram_birads_4 <dbl>, mammogram_birads_5 <dbl>,
+#   mammogram_birads_6 <dbl>, mammogram_normal <dbl>, mammogram_abnormal <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+``` r
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))

@@ -180,18 +180,35 @@
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4
-5
-6
-7
-8
-9</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>)
+4</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>, timeout = <span class="tok-num">300</span>)
 
 <span class="tok-com"># Re-summarise the same fetch different ways, with no further KHIS calls</span>
-summarise_colorectal_screening(colorectal_data)
-summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
-
-<span class="tok-com"># Facility-level data has no target population or coverage, only volumes</span>
+summarise_colorectal_screening(colorectal_data)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 15
+   country county       target months fobt_screened coverage fobt_positive
+   &lt;chr&gt;   &lt;chr&gt;         &lt;dbl&gt;  &lt;int&gt;         &lt;dbl&gt;    &lt;dbl&gt;         &lt;dbl&gt;
+ 1 Kenya   Mombasa      38308.     11           253  0.00720           123
+ 2 Kenya   Kwale        21338.     NA            NA NA                  NA
+ 3 Kenya   Kilifi       58806.     NA            NA NA                  NA
+ 4 Kenya   Tana River    6894.      1             5  0.00870             5
+ 5 Kenya   Lamu          4722.     NA            NA NA                  NA
+ 6 Kenya   Taita-Taveta 16216.     NA            NA NA                  NA
+ 7 Kenya   Garissa      22007.     NA            NA NA                  NA
+ 8 Kenya   Wajir        13556.     NA            NA NA                  NA
+ 9 Kenya   Mandera      12035.     NA            NA NA                  NA
+10 Kenya   Marsabit      8754.     NA            NA NA                  NA
+# ℹ 37 more rows
+# ℹ 8 more variables: fobt_negative &lt;dbl&gt;, fobt_positivity &lt;dbl&gt;,
+#   colonoscopy_total &lt;dbl&gt;, colonoscopy_follow_up_rate &lt;dbl&gt;,
+#   no_abnormality &lt;dbl&gt;, polyps &lt;dbl&gt;, cancer &lt;dbl&gt;, other_abnormalities &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >summarise_colorectal_screening(colorectal_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 15
+  country fiscal_year   target months fobt_screened coverage fobt_positive
+  &lt;chr&gt;   &lt;fct&gt;          &lt;dbl&gt;  &lt;int&gt;         &lt;dbl&gt;    &lt;dbl&gt;         &lt;dbl&gt;
+1 Kenya   2024/2025   1484741.      6           834 0.00112            533
+2 Kenya   2025/2026   1484741.      6           739 0.000995           408
+# ℹ 8 more variables: fobt_negative &lt;dbl&gt;, fobt_positivity &lt;dbl&gt;,
+#   colonoscopy_total &lt;dbl&gt;, colonoscopy_follow_up_rate &lt;dbl&gt;,
+#   no_abnormality &lt;dbl&gt;, polyps &lt;dbl&gt;, cancer &lt;dbl&gt;, other_abnormalities &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3</div><pre class="code-body" data-copy ><span class="tok-com"># Facility-level data has no target population or coverage, only volumes</span>
 facility_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_colorectal_screening(facility_data)</pre></div></div></div>
           

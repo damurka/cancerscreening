@@ -47,7 +47,25 @@ A tibble containing cervical cancer screening data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-screened <- get_cervical_screened(start_date = '2023-02-01')
+# Download data from February to December 2023
+screened <- get_cervical_screened(start_date = '2023-02-01', end_date = '2023-12-31')
 screened
+```
+
+```output
+# A tibble: 360 × 11
+   value country element   category   period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>     <fct>      <date>     <ord> <dbl> <fct>   <fct>      
+ 1   971 Kenya   Pap Smear Initial S… 2023-04-01 April  2023 Q4      2022/2023  
+ 2    38 Kenya   HPV       <NA>       2023-08-01 Augu…  2023 Q1      2023/2024  
+ 3     4 Kenya   VIA       Post-trea… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 4  1060 Kenya   Pap Smear Initial S… 2023-05-01 May    2023 Q4      2022/2023  
+ 5  1068 Kenya   Pap Smear Initial S… 2023-03-01 March  2023 Q3      2022/2023  
+ 6 12974 Kenya   VIA       Routine S… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 7    33 Kenya   HPV       <NA>       2023-06-01 June   2023 Q4      2022/2023  
+ 8    72 Kenya   VIA       Post-trea… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 9    98 Kenya   HPV       <NA>       2023-09-01 Sept…  2023 Q1      2023/2024  
+10    11 Kenya   HPV       <NA>       2023-05-01 May    2023 Q4      2022/2023  
+# ℹ 350 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```

@@ -154,6 +154,19 @@
 <p>When <code>data</code> has no <code>target</code> but <code>.by</code> narrows the organisation unit grouping down to <code>country</code> or <code>county</code> (see <code>.by</code>), the target population is fetched lazily via <a href="/reference/target-population/target-population/"><code>get_cervical_target_population()</code></a>: a single target, anchored to the earliest year present in <code>data</code>, unless <code>year</code> is itself one of the columns named in <code>.by</code> -- in which case a separate target is derived for each year present (since the target <a href="https://rdrr.io/cran/kpp2019/man/pop1.html" target="_blank" rel="noopener">kpp2019</a> gives differs by year), joined in alongside it.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+summarise_cervical_screening(cervical_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 28
+  country fiscal_year   target months total_screened coverage via_screened
+  &lt;chr&gt;   &lt;fct&gt;          &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;
+1 Kenya   2025/2026   1783454.      6        344503     0.386       303354
+2 Kenya   2024/2025   1783454.      6        328059.    0.368       286835
+# ℹ 21 more variables: via_prop &lt;dbl&gt;, hpv_screened &lt;dbl&gt;, hpv_prop &lt;dbl&gt;,
+#   pap_screened &lt;dbl&gt;, pap_prop &lt;dbl&gt;, via_positive &lt;dbl&gt;,
+#   via_positivity &lt;dbl&gt;, hpv_positive &lt;dbl&gt;, hpv_positivity &lt;dbl&gt;,
+#   pap_positive &lt;dbl&gt;, pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;,
+#   treatment_rate &lt;dbl&gt;, thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;,
+#   cryotherapy &lt;dbl&gt;, cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;,
+#   other_treatment &lt;dbl&gt;, other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -166,13 +179,7 @@
 11
 12
 13
-14
-15
-16
-17</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>)
-summarise_cervical_screening(cervical_data, .by = fiscal_year)
-
-<span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
+14</div><pre class="code-body" data-copy ><span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
 facility_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))
 

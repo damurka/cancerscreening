@@ -149,6 +149,18 @@
 <p>When <code>data</code> has no <code>cbe_target</code>/<code>mammogram_target</code> but <code>.by</code> narrows the organisation unit grouping down to <code>country</code> or <code>county</code> (see <code>.by</code>), they are fetched lazily via <a href="/reference/target-population/target-population/"><code>get_breast_cbe_target_population()</code></a> and <a href="/reference/target-population/target-population/"><code>get_breast_mammogram_target_population()</code></a>: a single target each, anchored to the earliest year present in <code>data</code>, unless <code>year</code> is itself one of the columns named in <code>.by</code> -- in which case a separate target is derived for each year present.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2</div><pre class="code-body" data-copy >breast_data &lt;- get_breast_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+summarise_breast_screening(breast_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 20
+  country fiscal_year cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+  &lt;chr&gt;   &lt;fct&gt;            &lt;dbl&gt;      &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;
+1 Kenya   2025/2026     2305627.          6      323591         0.281    318533 
+2 Kenya   2024/2025     2305627.          6      293799.        0.255    289375.
+# ℹ 13 more variables: cbe_abnormal &lt;dbl&gt;, cbe_abnormal_rate &lt;dbl&gt;,
+#   mammogram_target &lt;dbl&gt;, mammogram_months &lt;int&gt;, mammogram_screened &lt;dbl&gt;,
+#   mammogram_coverage &lt;dbl&gt;, mammogram_birads_0_3 &lt;dbl&gt;,
+#   mammogram_birads_4 &lt;dbl&gt;, mammogram_birads_5 &lt;dbl&gt;,
+#   mammogram_birads_6 &lt;dbl&gt;, mammogram_normal &lt;dbl&gt;, mammogram_abnormal &lt;dbl&gt;,
+#   mammogram_abnormal_rate &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -161,13 +173,7 @@
 11
 12
 13
-14
-15
-16
-17</div><pre class="code-body" data-copy >breast_data &lt;- get_breast_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>)
-summarise_breast_screening(breast_data, .by = fiscal_year)
-
-<span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
+14</div><pre class="code-body" data-copy ><span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
 facility_data &lt;- get_breast_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))
 

@@ -47,7 +47,25 @@ A tibble containing cervical cancer screening data on HIV positive women with th
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-screened <- get_cervical_hiv_screened(start_date = '2023-02-01')
+# Download data from February to December 2023
+screened <- get_cervical_hiv_screened(start_date = '2023-02-01', end_date = '2023-12-31')
 screened
+```
+
+```output
+# A tibble: 221 × 11
+   value country element  category    period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>    <fct>       <date>     <ord> <dbl> <fct>   <fct>      
+ 1    35 Kenya   Screened <NA>        2023-06-01 June   2023 Q4      2022/2023  
+ 2    27 Kenya   Screened <NA>        2023-05-01 May    2023 Q4      2022/2023  
+ 3   510 Kenya   Screened <NA>        2023-07-01 July   2023 Q1      2023/2024  
+ 4   381 Kenya   Screened Routine Sc… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 5   567 Kenya   Screened Routine Sc… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 6    25 Kenya   Screened <NA>        2023-02-01 Febr…  2023 Q3      2022/2023  
+ 7   800 Kenya   Screened Routine Sc… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 8   650 Kenya   Screened <NA>        2023-09-01 Sept…  2023 Q1      2023/2024  
+ 9    28 Kenya   Positive Initial Sc… 2023-09-01 Sept…  2023 Q1      2023/2024  
+10    43 Kenya   Positive Routine Sc… 2023-10-01 Octo…  2023 Q2      2023/2024  
+# ℹ 211 more rows
+# ℹ 2 more variables: age_group <fct>, source <fct>
 ```

@@ -155,9 +155,10 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2019-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>)
+3</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2019-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
 cervical_summary &lt;- summarise_cervical_screening(cervical_data, .by = year)
-plot_cervical_treatment_rate(cervical_summary)</pre></div></div></div>
+plot_cervical_treatment_rate(cervical_summary)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/man/examples/plot_cervical_treatment_rate-unnamed-chunk-2-1.png" alt="plot of chunk unnamed-chunk-2" loading="lazy"></p>
+</div></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-positivity/"><span>Previous</span>Plot Cervical Cancer Screening Positivity Rate</a><a class="pager-link next" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county/"><span>Next</span>Plot Cervical Precancer Treatment Rate by County</a></nav>

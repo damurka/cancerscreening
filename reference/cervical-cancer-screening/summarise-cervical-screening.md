@@ -38,9 +38,26 @@ When `data` has no `target` but `.by` narrows the organisation unit grouping dow
 ## Examples
 
 ``` r
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_cervical_screening(cervical_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 2 × 28
+  country fiscal_year   target months total_screened coverage via_screened
+  <chr>   <fct>          <dbl>  <int>          <dbl>    <dbl>        <dbl>
+1 Kenya   2025/2026   1783454.      6        344503     0.386       303354
+2 Kenya   2024/2025   1783454.      6        328059.    0.368       286835
+# ℹ 21 more variables: via_prop <dbl>, hpv_screened <dbl>, hpv_prop <dbl>,
+#   pap_screened <dbl>, pap_prop <dbl>, via_positive <dbl>,
+#   via_positivity <dbl>, hpv_positive <dbl>, hpv_positivity <dbl>,
+#   pap_positive <dbl>, pap_positivity <dbl>, total_treated <dbl>,
+#   treatment_rate <dbl>, thermoablation <dbl>, thermoablation_prop <dbl>,
+#   cryotherapy <dbl>, cryotherapy_prop <dbl>, leep <dbl>, leep_prop <dbl>,
+#   other_treatment <dbl>, other_treatment_prop <dbl>
+```
+
+``` r
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))

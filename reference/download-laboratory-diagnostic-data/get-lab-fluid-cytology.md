@@ -45,7 +45,25 @@ A tibble containing fluid cytology lab data with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_lab_fluid_cytology(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_lab_fluid_cytology(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 76 × 10
+   value country element     category period     month  year quarter fiscal_year
+   <dbl> <chr>   <fct>       <fct>    <date>     <ord> <dbl> <fct>   <fct>      
+ 1    43 Kenya   CSF         Total E… 2023-05-01 May    2023 Q4      2022/2023  
+ 2    43 Kenya   Pleural fl… Total E… 2023-11-01 Nove…  2023 Q2      2023/2024  
+ 3    39 Kenya   Urine       Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+ 4     2 Kenya   Urine       Total E… 2023-12-01 Dece…  2023 Q2      2023/2024  
+ 5    33 Kenya   CSF         Total E… 2023-07-01 July   2023 Q1      2023/2024  
+ 6    22 Kenya   CSF         Total E… 2023-03-01 March  2023 Q3      2022/2023  
+ 7    18 Kenya   CSF         Total E… 2023-04-01 April  2023 Q4      2022/2023  
+ 8    45 Kenya   CSF         Total E… 2023-08-01 Augu…  2023 Q1      2023/2024  
+ 9    81 Kenya   Pleural fl… Total E… 2023-10-01 Octo…  2023 Q2      2023/2024  
+10    42 Kenya   CSF         Total E… 2023-06-01 June   2023 Q4      2022/2023  
+# ℹ 66 more rows
+# ℹ 1 more variable: source <chr>
 ```

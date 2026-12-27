@@ -40,12 +40,54 @@ If `organisations` is used to filter to a subset of facilities, the targets stil
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_breast_screening(breast_data)
-summarise_breast_screening(breast_data, .by = fiscal_year)
+```
 
+```output
+# A tibble: 47 × 20
+   country county     cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+   <chr>   <chr>           <dbl>      <int>        <dbl>        <dbl>      <dbl>
+ 1 Kenya   Mombasa        65619.         12        26690      0.407        26407
+ 2 Kenya   Kwale          34200.         12         4668      0.136         4628
+ 3 Kenya   Kilifi         71885.         12        16807      0.234        16186
+ 4 Kenya   Tana River     11855.         12         1582      0.133         1563
+ 5 Kenya   Lamu            6856.         12          736      0.107          717
+ 6 Kenya   Taita Tav…     17998.         12         2861      0.159         2840
+ 7 Kenya   Garissa        36568.         12         3189      0.0872        3183
+ 8 Kenya   Wajir          29763.         12          573      0.0193         571
+ 9 Kenya   Mandera        30868.         10          100      0.00389        100
+10 Kenya   Marsabit       17298.         12          424      0.0245         397
+# ℹ 37 more rows
+# ℹ 13 more variables: cbe_abnormal <dbl>, cbe_abnormal_rate <dbl>,
+#   mammogram_target <dbl>, mammogram_months <int>, mammogram_screened <dbl>,
+#   mammogram_coverage <dbl>, mammogram_birads_0_3 <dbl>,
+#   mammogram_birads_4 <dbl>, mammogram_birads_5 <dbl>,
+#   mammogram_birads_6 <dbl>, mammogram_normal <dbl>, mammogram_abnormal <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+``` r
+summarise_breast_screening(breast_data, .by = fiscal_year)
+```
+
+```output
+# A tibble: 2 × 20
+  country fiscal_year cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
+  <chr>   <fct>            <dbl>      <int>        <dbl>        <dbl>      <dbl>
+1 Kenya   2024/2025     2305626.          6      293799.        0.255    289375.
+2 Kenya   2025/2026     2305626.          6      323591         0.281    318533 
+# ℹ 13 more variables: cbe_abnormal <dbl>, cbe_abnormal_rate <dbl>,
+#   mammogram_target <dbl>, mammogram_months <int>, mammogram_screened <dbl>,
+#   mammogram_coverage <dbl>, mammogram_birads_0_3 <dbl>,
+#   mammogram_birads_4 <dbl>, mammogram_birads_5 <dbl>,
+#   mammogram_birads_6 <dbl>, mammogram_normal <dbl>, mammogram_abnormal <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+``` r
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data)

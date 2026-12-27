@@ -152,6 +152,15 @@
 <p>When <code>data</code> has no <code>target</code> but <code>.by</code> narrows the organisation unit grouping down to <code>country</code> or <code>county</code> (see <code>.by</code>), the target population is fetched lazily via <a href="/reference/target-population/target-population/"><code>get_colorectal_target_population()</code></a>: a single target, anchored to the earliest year present in <code>data</code>, unless <code>year</code> is itself one of the columns named in <code>.by</code> -- in which case a separate target is derived for each year present.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+summarise_colorectal_screening(colorectal_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 15
+  country fiscal_year   target months fobt_screened coverage fobt_positive
+  &lt;chr&gt;   &lt;fct&gt;          &lt;dbl&gt;  &lt;int&gt;         &lt;dbl&gt;    &lt;dbl&gt;         &lt;dbl&gt;
+1 Kenya   2025/2026   1484743.      6           739 0.000995           408
+2 Kenya   2024/2025   1484743.      6           834 0.00112            533
+# ℹ 8 more variables: fobt_negative &lt;dbl&gt;, fobt_positivity &lt;dbl&gt;,
+#   colonoscopy_total &lt;dbl&gt;, colonoscopy_follow_up_rate &lt;dbl&gt;,
+#   no_abnormality &lt;dbl&gt;, polyps &lt;dbl&gt;, cancer &lt;dbl&gt;, other_abnormalities &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -164,13 +173,7 @@
 11
 12
 13
-14
-15
-16
-17</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>)
-summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
-
-<span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
+14</div><pre class="code-body" data-copy ><span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
 facility_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_colorectal_screening(facility_data, .by = c(county, subcounty, year, month))
 

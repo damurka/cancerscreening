@@ -45,7 +45,25 @@ A tibble containing data for colorectal screening with the following columns:
 ## Examples
 
 ``` r
-# Download data from February 2023 to current date
-data <- get_colorectal_fobt(start_date = '2023-02-01')
+# Download data from February to December 2023
+data <- get_colorectal_fobt(start_date = '2023-02-01', end_date = '2023-12-31')
 data
+```
+
+```output
+# A tibble: 66 × 10
+   value country element  age_group period     month    year quarter fiscal_year
+   <dbl> <chr>   <fct>    <fct>     <date>     <ord>   <dbl> <fct>   <fct>      
+ 1    21 Kenya   Negative 65-75     2023-03-01 March    2023 Q3      2022/2023  
+ 2     9 Kenya   Negative 65-75     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 3    18 Kenya   Negative 65-75     2023-06-01 June     2023 Q4      2022/2023  
+ 4    23 Kenya   Positive 55-64     2023-09-01 Septem…  2023 Q1      2023/2024  
+ 5    25 Kenya   Negative 55-64     2023-03-01 March    2023 Q3      2022/2023  
+ 6    14 Kenya   Negative 55-64     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 7    16 Kenya   Negative 65-75     2023-05-01 May      2023 Q4      2022/2023  
+ 8    32 Kenya   Positive 45-54     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 9    20 Kenya   Negative 65-75     2023-04-01 April    2023 Q4      2022/2023  
+10    25 Kenya   Positive 65-75     2023-09-01 Septem…  2023 Q1      2023/2024  
+# ℹ 56 more rows
+# ℹ 1 more variable: source <chr>
 ```

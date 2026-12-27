@@ -189,9 +189,23 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy ><span class="tok-com"># Download data from February 2023 to current date</span>
-cbe_data &lt;- get_breast_cbe(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>)
-cbe_data</pre></div></div></div>
+3</div><pre class="code-body" data-copy ><span class="tok-com"># Download data from February to December 2023</span>
+cbe_data &lt;- get_breast_cbe(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>, end_date = <span class="tok-str">&#39;2023-12-31&#39;</span>)
+cbe_data</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 110 × 10
+   value country element  age_group period     month    year quarter fiscal_year
+   &lt;dbl&gt; &lt;chr&gt;   &lt;fct&gt;    &lt;fct&gt;     &lt;date&gt;     &lt;ord&gt;   &lt;dbl&gt; &lt;fct&gt;   &lt;fct&gt;      
+ 1   137 Kenya   Abnormal 35-39     2023-06-01 June     2023 Q4      2022/2023  
+ 2   156 Kenya   Abnormal 35-39     2023-05-01 May      2023 Q4      2022/2023  
+ 3   150 Kenya   Abnormal 35-39     2023-07-01 July     2023 Q1      2023/2024  
+ 4   119 Kenya   Abnormal 35-39     2023-04-01 April    2023 Q4      2022/2023  
+ 5   100 Kenya   Abnormal 35-39     2023-08-01 August   2023 Q1      2023/2024  
+ 6   116 Kenya   Abnormal 35-39     2023-02-01 Februa…  2023 Q3      2022/2023  
+ 7 11438 Kenya   Normal   35-39     2023-12-01 Decemb…  2023 Q2      2023/2024  
+ 8 21763 Kenya   Normal   25-34     2023-09-01 Septem…  2023 Q1      2023/2024  
+ 9    56 Kenya   Abnormal 35-39     2023-09-01 Septem…  2023 Q1      2023/2024  
+10    97 Kenya   Abnormal 35-39     2023-03-01 March    2023 Q3      2022/2023  
+# ℹ 100 more rows
+# ℹ 1 more variable: source &lt;chr&gt;</pre></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/breast-cancer-screening/"><span>Previous</span>Breast cancer screening</a><a class="pager-link next" href="/reference/breast-cancer-screening/get-breast-mammogram/"><span>Next</span>Retrieves Data for Mammograms Conducted</a></nav>

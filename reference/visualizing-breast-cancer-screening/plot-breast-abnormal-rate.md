@@ -22,7 +22,16 @@ A ggplot object
 ## Examples
 
 ``` r
-breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data, .by = year)
 plot_breast_abnormal_rate(breast_summary)
 ```
+
+```output
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_line()`).
+Warning: Removed 2 rows containing missing values or values outside the scale range
+(`geom_point()`).
+```
+
+![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_breast_abnormal_rate-unnamed-chunk-2-1.png)
