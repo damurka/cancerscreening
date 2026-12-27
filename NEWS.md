@@ -133,6 +133,11 @@
   before joining, matched on letters only so punctuation/spacing
   differences don't matter.
 
+* `get_colorectal_target_population()` now includes people aged 75, as the
+  guidelines and the KHIS age groups do. It stopped at 74, so targets are
+  about 1% higher. The projections group ages in fives, so a fifth of the
+  people aged 75-79 are counted.
+
 # cancerscreening 1.1.1
 
 * This release streamlines the `khisr` package by focusing on its core functionality: 

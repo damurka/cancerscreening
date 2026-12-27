@@ -30,7 +30,7 @@ The numbers come from Kenya's census projections, in the [kpp2019](https://kpp20
 
 ## How they change
 
-```{r, echo = FALSE, fig.alt = "Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.7 million and mammogram from 0.2 to 2.6 million"}
+```{r, echo = FALSE, fig.alt = "Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.8 million and mammogram from 0.2 to 2.6 million"}
 tests <- list(
   "Cervical" = get_cervical_target_population,
   "Breast examination" = get_breast_cbe_target_population,
@@ -112,6 +112,8 @@ get_filtered_population(2026, min_age = 30, max_age = 50, pop_sex = "female", mo
 
 :::note Ages come in fives
 The projections group people as 25 to 29, 30 to 34 and so on. Start and end on one of those, or you won't get the ages you expect.
+
+The colorectal target goes up to 75, which is inside a group. It counts a fifth of the people aged 75 to 79.
 :::
 
 ## Which years can I use?

@@ -12,7 +12,7 @@ Get Kenya's cervical, breast and colorectal cancer screening data in R, and char
 - [See the functions](reference/index.md)
 :::
 
-![People to screen each year from 2021 to 2030, in millions. By 2030: 5.6 for breast, 3.7 for colorectal and 2.0 for cervical cancer](/images/targets.svg)
+![People to screen each year from 2021 to 2030, in millions. By 2030: 5.6 for breast, 3.8 for colorectal and 2.0 for cervical cancer](/images/targets.svg)
 :::
 
 ## How many people to screen in 2030
@@ -20,7 +20,7 @@ Get Kenya's cervical, breast and colorectal cancer screening data in R, and char
 :::facts
 - **2.0 million** women aged 25 to 49, for cervical cancer
 - **5.6 million** women aged 25 to 74, for a breast examination
-- **3.7 million** people aged 45 to 75, for colorectal cancer
+- **3.8 million** people aged 45 to 75, for colorectal cancer
 :::
 
 These come from the package's own target functions, which use Kenya's census projections with WHO and national screening goals. [How they're worked out](articles/start-here/targets.md)
