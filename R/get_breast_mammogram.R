@@ -25,8 +25,8 @@
 #'
 #' @examplesIf khis_has_cred()
 #'
-#' # Download data from February 2023 to current date
-#' mammogram_data <- get_breast_mammogram(start_date = '2023-02-01')
+#' # Download data from February to December 2023
+#' mammogram_data <- get_breast_mammogram(start_date = '2023-02-01', end_date = '2023-12-31')
 #' mammogram_data
 
 get_breast_mammogram <- function(start_date,

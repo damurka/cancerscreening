@@ -50,7 +50,7 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+#' breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' breast_summary <- summarise_breast_screening(breast_data, .by = year)
 #' plot_breast_cbe_trend(breast_summary)
 
@@ -125,7 +125,7 @@ plot_breast_cbe_trend <- function(data, target = 1, bar_height = 0.4) {
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #' breast_summary <- summarise_breast_screening(breast_data)
 #' plot_breast_cbe_county_coverage(breast_summary)
 
@@ -204,7 +204,7 @@ plot_breast_cbe_county_coverage <- function(data, green = 1, yellow = 0.5, year 
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+#' breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' breast_summary <- summarise_breast_screening(breast_data, .by = year)
 #' plot_breast_mammogram_trend(breast_summary)
 
@@ -270,7 +270,7 @@ plot_breast_mammogram_trend <- function(data, target = 1, bar_height = 0.4) {
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #' breast_summary <- summarise_breast_screening(breast_data)
 #' plot_breast_mammogram_county_coverage(breast_summary)
 
@@ -348,7 +348,7 @@ plot_breast_mammogram_county_coverage <- function(data, green = 1, yellow = 0.5,
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+#' breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' breast_summary <- summarise_breast_screening(breast_data, .by = year)
 #' plot_breast_abnormal_rate(breast_summary)
 

@@ -28,7 +28,7 @@ in \code{data}.
 }
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
-cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_positivity(cervical_summary)
 \dontshow{\}) # examplesIf}

@@ -73,6 +73,9 @@ Breast and colorectal cancer targets ramp up over the years 2021-2030 as a
 proportion of the eligible population (5\% in 2021 rising to 42\% in 2030),
 reflecting the phased scale-up of these screening programmes; years
 outside 2021-2030 are clamped to the nearest bound.
+
+The projections group ages in fives, so people aged 75, the last age in the
+colorectal target, are estimated as a fifth of those aged 75-79.
 }
 \examples{
 # Get the country projection for cervical cancer screening for the year 2024

@@ -37,6 +37,9 @@
 #' reflecting the phased scale-up of these screening programmes; years
 #' outside 2021-2030 are clamped to the nearest bound.
 #'
+#' The projections group ages in fives, so people aged 75, the last age in the
+#' colorectal target, are estimated as a fifth of those aged 75-79.
+#'
 #' @param year Year for which to estimate population.
 #' @param level The desired level of the organization unit hierarchy to retrieve
 #'   data for: `"country"` (default) or `"county"`.
@@ -107,6 +110,14 @@ get_breast_mammogram_target_population <- function(year, level = c('country', 'c
 #' @export
 get_colorectal_target_population <- function(year, level = c('country', 'county')) {
   population <- .get_ramped_target_population(year, min_age = 45, max_age = 75, pop_sex = 'both', level = level)
+
+  # The guidelines include people aged 75, but the projections only have them
+  # in the 75-79 band, so a fifth of that band stands in for them
+  band_75_79 <- .get_ramped_target_population(year, min_age = 75, max_age = 80, pop_sex = 'both', level = level)
+  by <- setdiff(names(population), 'target')
+  matching <- match(do.call(paste, population[by]), do.call(paste, band_75_79[by]))
+  population$target <- population$target + band_75_79$target[matching] / 5
+
   return(population)
 }
 

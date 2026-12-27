@@ -294,7 +294,7 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 #' plot_cervical_trend(cervical_summary)
 
@@ -423,7 +423,7 @@ plot_cervical_trend <- function(data, target = 0.70, bar_height = 0.4) {
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #' cervical_summary <- summarise_cervical_screening(cervical_data)
 #' plot_cervical_county_coverage(cervical_summary)
 
@@ -498,7 +498,7 @@ plot_cervical_county_coverage <- function(data, green = 0.70, yellow = 0.40, yea
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 #' plot_cervical_method_mix(cervical_summary)
 
@@ -551,7 +551,7 @@ plot_cervical_method_mix <- function(data) {
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 #' plot_cervical_positivity(cervical_summary)
 
@@ -615,7 +615,7 @@ plot_cervical_positivity <- function(data) {
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+#' cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 #' plot_cervical_treatment_rate(cervical_summary)
 
@@ -690,7 +690,7 @@ plot_cervical_treatment_rate <- function(data, target = 0.90, bar_height = 0.4) 
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #' cervical_summary <- summarise_cervical_screening(cervical_data)
 #' plot_cervical_treatment_rate_by_county(cervical_summary)
 

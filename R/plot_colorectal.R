@@ -50,7 +50,7 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31')
+#' colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' colorectal_summary <- summarise_colorectal_screening(colorectal_data, .by = year)
 #' plot_colorectal_fobt_trend(colorectal_summary)
 
@@ -126,7 +126,7 @@ plot_colorectal_fobt_trend <- function(data, target = 1, bar_height = 0.4) {
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #' colorectal_summary <- summarise_colorectal_screening(colorectal_data)
 #' plot_colorectal_fobt_county_coverage(colorectal_summary)
 
@@ -219,7 +219,7 @@ plot_colorectal_fobt_county_coverage <- function(data, green = 1, yellow = 0.5, 
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31')
+#' colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 #' colorectal_summary <- summarise_colorectal_screening(colorectal_data, .by = year)
 #' plot_colorectal_colonoscopy_rate(colorectal_summary)
 
@@ -295,7 +295,7 @@ plot_colorectal_colonoscopy_rate <- function(data, target = 0.90, bar_height = 0
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #' colorectal_summary <- summarise_colorectal_screening(colorectal_data)
 #' plot_colorectal_colonoscopy_rate_by_county(colorectal_summary)
 

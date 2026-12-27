@@ -85,9 +85,10 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31')
+#' colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 #' summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
 #'
+#' \dontrun{
 #' # Fetched at facility level, then re-aggregated up to county/subcounty
 #' facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 #' summarise_colorectal_screening(facility_data, .by = c(county, subcounty, year, month))
@@ -102,6 +103,7 @@
 #'   .by = c(county, subcounty, year, month),
 #'   .filter = subcounty == 'Hamisi'
 #' )
+#' }
 
 summarise_colorectal_screening <- function(data, .by = NULL, .filter = NULL) {
 
@@ -131,7 +133,7 @@ summarise_colorectal_screening <- function(data, .by = NULL, .filter = NULL) {
   by_keys <- c(group_keys, by_cols)
 
   # Reported age_group bands for colorectal are 45-54, 55-64 and 65-75,
-  # matching the 45-74 target population range
+  # matching the 45-75 target population range
   fobt <- data$fobt %>%
     filter(age_group %in% c('45-54', '55-64', '65-75')) %>%
     summarise(
