@@ -553,11 +553,19 @@ input[type="file"].input, input[type="file"].wb-input { padding: 6px 8px; font-s
 .breadcrumbs a { color: var(--text-muted); }
 .guide h1 { margin: 0 0 10px; font-size: var(--h1-size); font-weight: var(--heading-weight); line-height: 1.2; letter-spacing: -.02em; }
 .guide .lead { margin: 0 0 28px; font-size: var(--size-xl); color: var(--text-muted); }
+.byline { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 24px; font-size: var(--size-m); color: var(--text-muted); }
+.guide .lead + .byline { margin-top: -14px; }
+.byline > span + span::before { content: "·"; margin: 0 8px; color: var(--text-faint); }
+.byline code { font-size: .95em; }
+.code-link { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--text-faint); text-underline-offset: 3px; }
+.code-link:hover { color: var(--link); text-decoration-style: solid; text-decoration-color: currentColor; }
 .page-actions { justify-content: flex-start; gap: 0; margin: 4px 0 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
 .page-actions .sec-act { padding: 2px 12px; border-radius: 0; }
 .page-actions .sec-act:first-child { padding-left: 0; }
 .page-actions .sec-act + .sec-act { border-left: 1px solid var(--border); }
 .page-actions .sec-act:hover { background: none; color: var(--link); }
+.guide-layout.side-toc { grid-template-columns: minmax(0, 780px); }
+.guide-layout.side-toc .toc:not(.open) { display: none; }
 .toc .sticky { gap: 12px; padding-top: 8px; }
 .toc-title { font-size: var(--size-s); font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
 .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }

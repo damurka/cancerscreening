@@ -1,7 +1,7 @@
 # Log in to the Kenya Health Information System
 
 
-`khis_login()` sets the credentials for accessing the Kenya Health Information System (KHIS), the only DHIS2 instance cancerscreening works with. It wraps [`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html), which does all of the actual credential handling and storage, and is the recommended way to authenticate with cancerscreening.
+`khis_login()` sets the credentials for accessing the Kenya Health Information System (KHIS), the only DHIS2 instance cancerscreening works with. It wraps [`khisr::khis_cred()`](https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred), which does all of the actual credential handling and storage, and is the recommended way to authenticate with cancerscreening.
 
 ## Usage
 
@@ -33,17 +33,17 @@ Auth object, invisibly. Called for side effects.
 
 ## Details
 
-Unlike [`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html), `server` defaults to the current KHIS server, `"https://hiskenya.dha.go.ke"`, so you do not need to pass it yourself. This also future-proofs your code: khisr currently falls back to a deprecated default server if `server` is omitted, but that fallback (and the older `base_url` argument it replaced) will eventually be removed, at which point `server` becomes mandatory for [`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html). Code using `khis_login()` is unaffected either way.
+Unlike [`khisr::khis_cred()`](https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred), `server` defaults to the current KHIS server, `"https://hiskenya.dha.go.ke"`, so you do not need to pass it yourself. This also future-proofs your code: khisr currently falls back to a deprecated default server if `server` is omitted, but that fallback (and the older `base_url` argument it replaced) will eventually be removed, at which point `server` becomes mandatory for [`khisr::khis_cred()`](https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred). Code using `khis_login()` is unaffected either way.
 
-[`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html) is still re-exported and works exactly as documented there; use it directly only if you have a specific reason to point cancerscreening at a different DHIS2 instance. The data-retrieval functions in this package rely on data element and dataset ids specific to KHIS, so results retrieved from another instance may come back empty or incorrect; they will warn you if the configured server does not look like KHIS, regardless of which of the two functions set the credentials.
+[`khisr::khis_cred()`](https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred) is still re-exported and works exactly as documented there; use it directly only if you have a specific reason to point cancerscreening at a different DHIS2 instance. The data-retrieval functions in this package rely on data element and dataset ids specific to KHIS, so results retrieved from another instance may come back empty or incorrect; they will warn you if the configured server does not look like KHIS, regardless of which of the two functions set the credentials.
 
 ## See also
 
-[`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html), which this wraps.
+[`khisr::khis_cred()`](https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred), which this wraps.
 
 ## Examples
 
-```r
+```r title="Not run"
 # Uses https://hiskenya.dha.go.ke by default
 khis_login(username = 'KHIS username', password = 'KHIS password')
 

@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Work out coverage</h1>
           <p class="lead">Turn screening counts into coverage by county, year or quarter, and understand every number in the summary.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/vignettes/articles/screening-coverage.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/screening-coverage.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/start-here/screening-coverage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -130,13 +131,13 @@
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >cervical &lt;- get_cervical_screening_data(
+4</div><pre class="code-body" data-copy >cervical &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/get-cervical-screening-data/">get_cervical_screening_data</a>(
   <span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>,
   level = <span class="tok-str">&quot;county&quot;</span>
 )</pre></div></div></li><li class="step"><h3 id="sum-it-up"><a class="anchor" href="#sum-it-up" aria-hidden="true">#</a>Sum it up</h3>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >by_county &lt;- summarise_cervical_screening(cervical)
+3</div><pre class="code-body" data-copy >by_county &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical)
 
 select(by_county, county, target, total_screened, coverage)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 3 × 4
   county target total_screened coverage
@@ -149,7 +150,7 @@ select(by_county, county, target, total_screened, coverage)</pre></div></div><di
 <p><code>.by</code> says how to split it. You don't get the data again:</p>
 <div class="tabs" data-tabs><div class="tab-list" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="By quarter">By quarter</button><button class="tab" role="tab" aria-selected="false" tabindex="-1" data-action="tab" data-tab="By financial year">By financial year</button><button class="tab" role="tab" aria-selected="false" tabindex="-1" data-action="tab" data-tab="One county">One county</button></div><div class="tab-panel" role="tabpanel" aria-label="By quarter" data-panel="By quarter"><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical, .by = c(county, quarter)) |&gt;
+3</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical, .by = c(county, quarter)) |&gt;
   select(county, quarter, months, total_screened, coverage) |&gt;
   head(<span class="tok-num">4</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 4 × 5
   county quarter months total_screened coverage
@@ -160,7 +161,7 @@ select(by_county, county, target, total_screened, coverage)</pre></div></div><di
 4 Nyeri  Q2           3           3418    0.449</pre></div><p><code>Q1</code> is July to September, the start of Kenya's financial year.</p>
 </div><div class="tab-panel" role="tabpanel" aria-label="By financial year" data-panel="By financial year" hidden><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical, .by = c(county, fiscal_year)) |&gt;
+3</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical, .by = c(county, fiscal_year)) |&gt;
   select(county, fiscal_year, months, total_screened, coverage) |&gt;
   head(<span class="tok-num">4</span>)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 4 × 5
   county fiscal_year months total_screened coverage
@@ -169,7 +170,7 @@ select(by_county, county, target, total_screened, coverage)</pre></div></div><di
 2 Nyeri  2024/2025        6           6563    0.431
 3 Nakuru 2023/2024        6          14595    0.341
 4 Nakuru 2024/2025        6          17499    0.409</pre></div></div><div class="tab-panel" role="tabpanel" aria-label="One county" data-panel="One county" hidden><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
-2</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical, .filter = county == <span class="tok-str">&quot;Nyeri&quot;</span>, .by = c(county, year)) |&gt;
+2</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical, .filter = county == <span class="tok-str">&quot;Nyeri&quot;</span>, .by = c(county, year)) |&gt;
   select(county, year, total_screened, coverage)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 1 × 4
   county  year total_screened coverage
   &lt;chr&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;
@@ -210,11 +211,11 @@ select(by_county, county, target, total_screened, coverage)</pre></div></div><di
 <h2 id="breast-and-colorectal"><a class="anchor" href="#breast-and-colorectal" aria-hidden="true">#</a>Breast and colorectal</h2>
 <p>They work the same way.</p>
 <div class="tabs" data-tabs><div class="tab-list" role="tablist"><button class="tab active" role="tab" aria-selected="true" data-action="tab" data-tab="Breast">Breast</button><button class="tab" role="tab" aria-selected="false" tabindex="-1" data-action="tab" data-tab="Colorectal">Colorectal</button></div><div class="tab-panel" role="tabpanel" aria-label="Breast" data-panel="Breast"><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
-2</div><pre class="code-body" data-copy >breast &lt;- get_breast_screening_data(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>)
-summarise_breast_screening(breast)</pre></div></div><p>Examinations and mammograms are for different ages, so each has its own target and its own coverage.</p>
+2</div><pre class="code-body" data-copy >breast &lt;- <a class="code-link" href="/reference/breast-cancer-screening/get-breast-screening-data/">get_breast_screening_data</a>(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>)
+<a class="code-link" href="/reference/breast-cancer-screening/summarise-breast-screening/">summarise_breast_screening</a>(breast)</pre></div></div><p>Examinations and mammograms are for different ages, so each has its own target and its own coverage.</p>
 </div><div class="tab-panel" role="tabpanel" aria-label="Colorectal" data-panel="Colorectal" hidden><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
-2</div><pre class="code-body" data-copy >colorectal &lt;- get_colorectal_screening_data(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>)
-summarise_colorectal_screening(colorectal)</pre></div></div><p>Coverage is for stool tests. A colonoscopy comes after a positive one, so it's shown as a share of those.</p>
+2</div><pre class="code-body" data-copy >colorectal &lt;- <a class="code-link" href="/reference/colorectal-cancer-screening/get-colorectal-screening-data/">get_colorectal_screening_data</a>(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>)
+<a class="code-link" href="/reference/colorectal-cancer-screening/summarise-colorectal-screening/">summarise_colorectal_screening</a>(colorectal)</pre></div></div><p>Coverage is for stool tests. A colonoscopy comes after a positive one, so it's shown as a share of those.</p>
 </div></div><h2 id="do-it-by-hand"><a class="anchor" href="#do-it-by-hand" aria-hidden="true">#</a>Do it by hand</h2>
 <p>When you need a different age group or target:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
@@ -229,9 +230,9 @@ summarise_colorectal_screening(colorectal)</pre></div></div><p>Coverage is for s
 10
 11</div><pre class="code-body" data-copy ><span class="tok-kw">library</span>(dplyr)
 
-target &lt;- get_cervical_target_population(<span class="tok-num">2024</span>, level = <span class="tok-str">&quot;county&quot;</span>)
+target &lt;- <a class="code-link" href="/reference/target-population/target-population/">get_cervical_target_population</a>(<span class="tok-num">2024</span>, level = <span class="tok-str">&quot;county&quot;</span>)
 
-screened &lt;- get_cervical_screened(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>) |&gt;
+screened &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/get-cervical-screened/">get_cervical_screened</a>(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>) |&gt;
   filter(age_group == <span class="tok-str">&quot;25-49&quot;</span>) |&gt;
   summarise(screened = sum(value, na.rm = <span class="tok-kw">TRUE</span>), .by = county)
 
@@ -239,7 +240,7 @@ target |&gt;
   left_join(screened, by = <span class="tok-str">&quot;county&quot;</span>) |&gt;
   mutate(coverage = screened / target)</pre></div></div><p>KHIS and the census don't always write a county the same way. After joining, look for counties with no number. The summary functions match them for you.</p>
 <h2 id="draw-it"><a class="anchor" href="#draw-it" aria-hidden="true">#</a>Draw it</h2>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >plot_cervical_county_coverage(by_county)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/vignettes/articles/figure/screening-coverage/unnamed-chunk-6-1.png" alt="Bars of coverage for three example counties, sorted from low to high" loading="lazy"></p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage/">plot_cervical_county_coverage</a>(by_county)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/vignettes/articles/figure/screening-coverage/unnamed-chunk-6-1.png" alt="Bars of coverage for three example counties, sorted from low to high" loading="lazy"></p>
 </div></div><p><a href="/articles/charts/cervical-charts/">Every cervical chart</a> · <a href="/articles/charts/breast-charts/">Breast</a> · <a href="/articles/charts/colorectal-charts/">Colorectal</a></p>
 </div>
           
@@ -252,8 +253,8 @@ target |&gt;
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l3"><a href="#get-the-data-once" data-toc="get-the-data-once">Get the data once</a></li><li class="l3"><a href="#sum-it-up" data-toc="sum-it-up">Sum it up</a></li><li class="l2"><a href="#ask-in-other-ways" data-toc="ask-in-other-ways">Ask in other ways</a></li><li class="l2"><a href="#what-else-is-in-the-summary" data-toc="what-else-is-in-the-summary">What else is in the summary?</a></li><li class="l2"><a href="#breast-and-colorectal" data-toc="breast-and-colorectal">Breast and colorectal</a></li><li class="l2"><a href="#do-it-by-hand" data-toc="do-it-by-hand">Do it by hand</a></li><li class="l2"><a href="#draw-it" data-toc="draw-it">Draw it</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

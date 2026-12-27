@@ -101,12 +101,12 @@
   it was fetched with, so without this it would otherwise silently
   understate or overstate coverage for every year but that one. A new
   `.filter` argument on each `summarise_*_screening()` -- an unquoted
-  logical expression, like `dplyr::filter()`'s condition -- restricts the
+  logical expression, like [`dplyr::filter()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+filter)'s condition -- restricts the
   raw data before aggregating rather than the aggregated result
   afterwards, e.g. `.filter = subcounty == 'Hamisi'`.
 
 * New [`khis_login()`](/reference/authorization-credentials/khis-login), now the recommended way to authenticate. It wraps
-  `khisr::khis_cred()` and defaults `server` to the current KHIS server,
+  [`khisr::khis_cred()`](https://cran.r-project.org/web/packages/khisr/refman/khisr.html#topic+khis_cred) and defaults `server` to the current KHIS server,
   so you no longer need to pass it yourself. [`khis_cred()`](/reference/authorization-credentials/reexports) is still
   re-exported, unmodified, for pointing cancerscreening at a different
   DHIS2 instance.

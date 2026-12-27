@@ -33,7 +33,7 @@ A list with four tibbles -- `cbe_target` (from [`get_breast_cbe_target_populatio
 
 Per the [Kenya National Cancer Screening and Early Diagnosis Guidelines 2024](<https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf>), mammography is "the recommended method of screening for women in the average risk population," while breast ultrasound "is not recommended for routine screening" (used only as an adjunct for women under 40 or to complement mammography for dense breasts). Accordingly this fetches [`get_breast_cbe()`](./get-breast-cbe.md) and [`get_breast_mammogram()`](./get-breast-mammogram.md) -- the two tests with a corresponding target population function -- and does not include [`get_breast_ultrasound()`](./get-breast-ultrasound.md), which has no population-level target.
 
-CBE/mammogram data can be fetched at any `level`, but [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `cbe_target` and `mammogram_target` are `NULL`, and [`summarise_breast_screening()`](./summarise-breast-screening.md) omits the `*_target`, `*_months` and `*_coverage` columns from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_breast_screening()`](./summarise-breast-screening.md) knows whether to include them.
+CBE/mammogram data can be fetched at any `level`, but [kpp2019](https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `cbe_target` and `mammogram_target` are `NULL`, and [`summarise_breast_screening()`](./summarise-breast-screening.md) omits the `*_target`, `*_months` and `*_coverage` columns from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_breast_screening()`](./summarise-breast-screening.md) knows whether to include them.
 
 If `organisations` is used to filter to a subset of facilities, the targets still represent the full country/county population -- they are not reduced to match the filtered organisations -- so `*_coverage` is only meaningful when `organisations` covers (or is left as) the whole area being summarised.
 
@@ -87,7 +87,7 @@ summarise_breast_screening(breast_data, .by = fiscal_year)
 #   mammogram_abnormal_rate <dbl>
 ```
 
-``` r
+```r title="Not run"
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data)

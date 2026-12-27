@@ -40,7 +40,7 @@ set `cancerscreening_quiet` to `TRUE` to suppress message, by one of these means
 
 ## Examples
 
-```r
+```r title="Not run"
   # message: "The credentials have been set."
   khis_cred(username = 'username', password = 'password')
 

@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Plot Colorectal Cancer FOBT Screening Volume and Coverage Over Time</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/R/plot_colorectal.R" target="_blank" rel="noopener"><code>R/plot_colorectal.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -157,8 +158,8 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >colorectal_data &lt;- get_colorectal_screening_data(<span class="tok-str">&#39;2019-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
-colorectal_summary &lt;- summarise_colorectal_screening(colorectal_data, .by = year)
+3</div><pre class="code-body" data-copy >colorectal_data &lt;- <a class="code-link" href="/reference/colorectal-cancer-screening/get-colorectal-screening-data/">get_colorectal_screening_data</a>(<span class="tok-str">&#39;2019-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+colorectal_summary &lt;- <a class="code-link" href="/reference/colorectal-cancer-screening/summarise-colorectal-screening/">summarise_colorectal_screening</a>(colorectal_data, .by = year)
 plot_colorectal_fobt_trend(colorectal_summary)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/man/examples/plot_colorectal_fobt_trend-unnamed-chunk-2-1.png" alt="plot of chunk unnamed-chunk-2" loading="lazy"></p>
 </div></div></div>
           
@@ -171,8 +172,8 @@ plot_colorectal_fobt_trend(colorectal_summary)</pre></div></div><div class="code
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#details" data-toc="details">Details</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

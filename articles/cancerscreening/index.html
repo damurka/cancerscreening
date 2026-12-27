@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Get started with cancerscreening</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/vignettes/cancerscreening.Rmd" target="_blank" rel="noopener"><code>vignettes/cancerscreening.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/cancerscreening"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -134,7 +135,7 @@
 4
 5
 6</div><pre class="code-body" data-copy ><span class="tok-kw">library</span>(cancerscreening)
-get_cervical_target_population(<span class="tok-num">2026</span>)
+<a class="code-link" href="/reference/target-population/target-population/">get_cervical_target_population</a>(<span class="tok-num">2026</span>)
 <span class="tok-com">#&gt; # A tibble: 1 × 2</span>
 <span class="tok-com">#&gt;   country   target</span>
 <span class="tok-com">#&gt;   &lt;chr&gt;      &lt;dbl&gt;</span>
@@ -153,7 +154,7 @@ get_cervical_target_population(<span class="tok-num">2026</span>)
 12
 13
 14
-15</div><pre class="code-body" data-copy >get_cervical_target_population(<span class="tok-num">2026</span>, level = <span class="tok-str">&quot;county&quot;</span>)
+15</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/target-population/target-population/">get_cervical_target_population</a>(<span class="tok-num">2026</span>, level = <span class="tok-str">&quot;county&quot;</span>)
 <span class="tok-com">#&gt; # A tibble: 47 × 3</span>
 <span class="tok-com">#&gt;    country county       target</span>
 <span class="tok-com">#&gt;    &lt;chr&gt;   &lt;fct&gt;         &lt;dbl&gt;</span>
@@ -181,11 +182,11 @@ get_cervical_target_population(<span class="tok-num">2026</span>)
     <span class="tok-key">&quot;password&quot;</span>: <span class="tok-str">&quot;your-password&quot;</span>
   }
 }</pre></div></div><p>Then:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >khis_login(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</span>)</pre></div></div><h2 id="3-get-the-data"><a class="anchor" href="#3-get-the-data" aria-hidden="true">#</a>3. Get the data</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/authorization-credentials/khis-login/">khis_login</a>(config_path = <span class="tok-str">&quot;path/to/secret.json&quot;</span>)</pre></div></div><h2 id="3-get-the-data"><a class="anchor" href="#3-get-the-data" aria-hidden="true">#</a>3. Get the data</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >cervical &lt;- get_cervical_screening_data(
+4</div><pre class="code-body" data-copy >cervical &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/get-cervical-screening-data/">get_cervical_screening_data</a>(
   <span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>,
   level = <span class="tok-str">&quot;county&quot;</span>
 )</pre></div></div><p>This has the women screened, those with a positive result, those treated, and the target.</p>
@@ -193,11 +194,11 @@ get_cervical_target_population(<span class="tok-num">2026</span>)
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >by_county &lt;- summarise_cervical_screening(cervical)
+4</div><pre class="code-body" data-copy >by_county &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical)
 by_county
 
-plot_cervical_county_coverage(by_county)</pre></div></div><p>You can sum it up again without asking KHIS:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical, .by = c(county, fiscal_year))</pre></div></div><h2 id="the-other-cancers"><a class="anchor" href="#the-other-cancers" aria-hidden="true">#</a>The other cancers</h2>
+<a class="code-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage/">plot_cervical_county_coverage</a>(by_county)</pre></div></div><p>You can sum it up again without asking KHIS:</p>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical, .by = c(county, fiscal_year))</pre></div></div><h2 id="the-other-cancers"><a class="anchor" href="#the-other-cancers" aria-hidden="true">#</a>The other cancers</h2>
 <p>They work the same way:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -241,8 +242,8 @@ plot_cervical_county_coverage(by_county)</pre></div></div><p>You can sum it up a
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#1-see-the-targets" data-toc="1-see-the-targets">1. See the targets</a></li><li class="l2"><a href="#2-sign-in" data-toc="2-sign-in">2. Sign in</a></li><li class="l2"><a href="#3-get-the-data" data-toc="3-get-the-data">3. Get the data</a></li><li class="l2"><a href="#4-sum-it-up-and-draw-it" data-toc="4-sum-it-up-and-draw-it">4. Sum it up, and draw it</a></li><li class="l2"><a href="#the-other-cancers" data-toc="the-other-cancers">The other cancers</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

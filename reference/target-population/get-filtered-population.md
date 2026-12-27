@@ -1,7 +1,7 @@
 # Filters the Population
 
 
-`get_filtered_population()` filters the [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) county population projections based on age and level for the given year
+`get_filtered_population()` filters the [kpp2019](https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1) county population projections based on age and level for the given year
 
 ## Usage
 

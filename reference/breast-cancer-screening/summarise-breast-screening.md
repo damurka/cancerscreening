@@ -19,7 +19,7 @@ summarise_breast_screening(data, .by = NULL, .filter = NULL)
   Naming `.by` at all but leaving out every organisation unit column -- e.g. `.by = year` alone -- rolls `data` all the way up to a single national total per period, regardless of the level it was fetched at; this is different from leaving `.by` as `NULL`, which keeps the full fetched granularity.
 
   If `data` already has `cbe_target`/`mammogram_target` (fetched at `level = "country"` or `"county"`), `.by` can still go coarser than that -- e.g. `.by = year` alone, or `.by = country` explicitly, on data fetched at `level = "county"` -- and the target is summed down to match, rather than staying at county granularity. It cannot go finer, since kpp2019 has no population data below county level. If `data` has no targets (fetched at `level = "subcounty"`, `"ward"` or `.by` re-aggregates it back up to `country` or `county` level, they are derived on the fly instead -- see Details.
-- `.filter`: Optional, an unquoted logical expression used to filter `cbe` and `mammogram` (not `cbe_target`/`mammogram_target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'`. Works like [`dplyr::filter()`](https://rdrr.io/cran/dplyr/man/filter.html)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group`, `element` or `category` column). The targets are left as-is, matching how the `organisations` argument of [`get_breast_screening_data()`](./get-breast-screening-data.md) does not reduce them either -- see its Details.
+- `.filter`: Optional, an unquoted logical expression used to filter `cbe` and `mammogram` (not `cbe_target`/`mammogram_target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'`. Works like [`dplyr::filter()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#rdfile+filter)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group`, `element` or `category` column). The targets are left as-is, matching how the `organisations` argument of [`get_breast_screening_data()`](./get-breast-screening-data.md) does not reduce them either -- see its Details.
 
 ## Value
 
@@ -52,7 +52,7 @@ summarise_breast_screening(breast_data, .by = fiscal_year)
 #   mammogram_abnormal_rate <dbl>
 ```
 
-``` r
+```r title="Not run"
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))

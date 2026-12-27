@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Summarise Breast Cancer Screening Data Already Fetched</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/R/summarise_breast_screening.R" target="_blank" rel="noopener"><code>R/summarise_breast_screening.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/breast-cancer-screening/summarise-breast-screening"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -139,7 +140,7 @@
 <p>If <code>data</code> already has <code>cbe_target</code>/<code>mammogram_target</code> (fetched at <code>level = &quot;country&quot;</code> or <code>&quot;county&quot;</code>), <code>.by</code> can still go coarser than that -- e.g. <code>.by = year</code> alone, or <code>.by = country</code> explicitly, on data fetched at <code>level = &quot;county&quot;</code> -- and the target is summed down to match, rather than staying at county granularity. It cannot go finer, since kpp2019 has no population data below county level. If <code>data</code> has no targets (fetched at <code>level = &quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>.by</code> re-aggregates it back up to <code>country</code> or <code>county</code> level, they are derived on the fly instead -- see Details.</p>
 </li>
 <li>
-<p><code>.filter</code>: Optional, an unquoted logical expression used to filter <code>cbe</code> and <code>mammogram</code> (not <code>cbe_target</code>/<code>mammogram_target</code>) before aggregating, e.g. <code>.filter = subcounty == &#39;Hamisi&#39;</code>. Works like <a href="https://rdrr.io/cran/dplyr/man/filter.html" target="_blank" rel="noopener"><code>dplyr::filter()</code></a>'s condition, evaluated with <code>data</code>'s columns in scope (any organisation unit, period, <code>age_group</code>, <code>element</code> or <code>category</code> column). The targets are left as-is, matching how the <code>organisations</code> argument of <a href="/reference/breast-cancer-screening/get-breast-screening-data/"><code>get_breast_screening_data()</code></a> does not reduce them either -- see its Details.</p>
+<p><code>.filter</code>: Optional, an unquoted logical expression used to filter <code>cbe</code> and <code>mammogram</code> (not <code>cbe_target</code>/<code>mammogram_target</code>) before aggregating, e.g. <code>.filter = subcounty == &#39;Hamisi&#39;</code>. Works like <a href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#rdfile+filter" target="_blank" rel="noopener"><code>dplyr::filter()</code></a>'s condition, evaluated with <code>data</code>'s columns in scope (any organisation unit, period, <code>age_group</code>, <code>element</code> or <code>category</code> column). The targets are left as-is, matching how the <code>organisations</code> argument of <a href="/reference/breast-cancer-screening/get-breast-screening-data/"><code>get_breast_screening_data()</code></a> does not reduce them either -- see its Details.</p>
 </li>
 </ul>
 <h2 id="value"><a class="anchor" href="#value" aria-hidden="true">#</a>Value</h2>
@@ -149,7 +150,7 @@
 <p>When <code>data</code> has no <code>cbe_target</code>/<code>mammogram_target</code> but <code>.by</code> narrows the organisation unit grouping down to <code>country</code> or <code>county</code> (see <code>.by</code>), they are fetched lazily via <a href="/reference/target-population/target-population/"><code>get_breast_cbe_target_population()</code></a> and <a href="/reference/target-population/target-population/"><code>get_breast_mammogram_target_population()</code></a>: a single target each, anchored to the earliest year present in <code>data</code>, unless <code>year</code> is itself one of the columns named in <code>.by</code> -- in which case a separate target is derived for each year present.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
-2</div><pre class="code-body" data-copy >breast_data &lt;- get_breast_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+2</div><pre class="code-body" data-copy >breast_data &lt;- <a class="code-link" href="/reference/breast-cancer-screening/get-breast-screening-data/">get_breast_screening_data</a>(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
 summarise_breast_screening(breast_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 20
   country fiscal_year cbe_target cbe_months cbe_screened cbe_coverage cbe_normal
   &lt;chr&gt;   &lt;fct&gt;            &lt;dbl&gt;      &lt;int&gt;        &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;
@@ -160,7 +161,7 @@ summarise_breast_screening(breast_data, .by = fiscal_year)</pre></div></div><div
 #   mammogram_coverage &lt;dbl&gt;, mammogram_birads_0_3 &lt;dbl&gt;,
 #   mammogram_birads_4 &lt;dbl&gt;, mammogram_birads_5 &lt;dbl&gt;,
 #   mammogram_birads_6 &lt;dbl&gt;, mammogram_normal &lt;dbl&gt;, mammogram_abnormal &lt;dbl&gt;,
-#   mammogram_abnormal_rate &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+#   mammogram_abnormal_rate &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title"><span class="file-name">Not run</span></div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -174,7 +175,7 @@ summarise_breast_screening(breast_data, .by = fiscal_year)</pre></div></div><div
 12
 13
 14</div><pre class="code-body" data-copy ><span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
-facility_data &lt;- get_breast_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
+facility_data &lt;- <a class="code-link" href="/reference/breast-cancer-screening/get-breast-screening-data/">get_breast_screening_data</a>(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))
 
 <span class="tok-com"># Re-aggregated up to county instead -- targets/coverage are derived on</span>
@@ -197,8 +198,8 @@ summarise_breast_screening(
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#details" data-toc="details">Details</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

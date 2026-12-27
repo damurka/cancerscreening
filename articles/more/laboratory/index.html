@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Laboratory results</h1>
           <p class="lead">Get Kenya's pathology laboratory data for fluids, tissue, fine-needle samples, smears and bone marrow, and sum it up.</p>
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/vignettes/articles/laboratory.Rmd" target="_blank" rel="noopener"><code>vignettes/articles/laboratory.Rmd</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:articles/more/laboratory"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -130,21 +131,21 @@
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
-4</div><pre class="code-body" data-copy >tissue &lt;- get_lab_tissue_histology(
+4</div><pre class="code-body" data-copy >tissue &lt;- <a class="code-link" href="/reference/download-laboratory-diagnostic-data/get-lab-tissue-histology/">get_lab_tissue_histology</a>(
   <span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>,
   level = <span class="tok-str">&quot;county&quot;</span>
 )</pre></div></div><h2 id="see-whats-in-it"><a class="anchor" href="#see-whats-in-it" aria-hidden="true">#</a>See what's in it</h2>
 <p><code>element</code> says what was tested, and <code>category</code> how the number is split. Look at both first, because each kind of sample has its own:</p>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >dplyr::count(tissue, element, category)</pre></div></div><h2 id="sum-it-up"><a class="anchor" href="#sum-it-up" aria-hidden="true">#</a>Sum it up</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >dplyr::<a class="code-link" href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+count">count</a>(tissue, element, category)</pre></div></div><h2 id="sum-it-up"><a class="anchor" href="#sum-it-up" aria-hidden="true">#</a>Sum it up</h2>
 <p>For each thing tested:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2</div><pre class="code-body" data-copy >tissue |&gt;
-  dplyr::summarise(samples = sum(value), .by = c(element, category))</pre></div></div><p>For one of them, month by month. Take the name from the list you just made:</p>
+  dplyr::<a class="code-link" href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+summarise">summarise</a>(samples = sum(value), .by = c(element, category))</pre></div></div><p>For one of them, month by month. Take the name from the list you just made:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3</div><pre class="code-body" data-copy >tissue |&gt;
-  dplyr::filter(element == <span class="tok-str">&quot;the name you chose&quot;</span>) |&gt;
-  dplyr::summarise(samples = sum(value), .by = c(period, category))</pre></div></div><h2 id="put-them-all-together"><a class="anchor" href="#put-them-all-together" aria-hidden="true">#</a>Put them all together</h2>
+  dplyr::<a class="code-link" href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+filter">filter</a>(element == <span class="tok-str">&quot;the name you chose&quot;</span>) |&gt;
+  dplyr::<a class="code-link" href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+summarise">summarise</a>(samples = sum(value), .by = c(period, category))</pre></div></div><h2 id="put-them-all-together"><a class="anchor" href="#put-them-all-together" aria-hidden="true">#</a>Put them all together</h2>
 <p>The columns are the same, so you can join them:</p>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
@@ -156,7 +157,7 @@
 8
 9</div><pre class="code-body" data-copy >year &lt;- <span class="tok-kw">function</span>(get) get(<span class="tok-str">&quot;2024-01-01&quot;</span>, <span class="tok-str">&quot;2024-12-31&quot;</span>, level = <span class="tok-str">&quot;county&quot;</span>)
 
-everything &lt;- dplyr::bind_rows(
+everything &lt;- dplyr::<a class="code-link" href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#topic+bind_rows">bind_rows</a>(
   Fluid = year(get_lab_fluid_cytology),
   Tissue = year(get_lab_tissue_histology),
   Needle = year(get_lab_fna),
@@ -175,8 +176,8 @@ everything &lt;- dplyr::bind_rows(
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#get-it" data-toc="get-it">Get it</a></li><li class="l2"><a href="#see-whats-in-it" data-toc="see-whats-in-it">See what&#39;s in it</a></li><li class="l2"><a href="#sum-it-up" data-toc="sum-it-up">Sum it up</a></li><li class="l2"><a href="#put-them-all-together" data-toc="put-them-all-together">Put them all together</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

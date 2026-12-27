@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Fetch the Raw Data Behind a Cervical Cancer Screening Summary</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/R/get_cervical_screening_data.R" target="_blank" rel="noopener"><code>R/get_cervical_screening_data.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/cervical-cancer-screening/get-cervical-screening-data"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -173,7 +174,7 @@
 <h2 id="value"><a class="anchor" href="#value" aria-hidden="true">#</a>Value</h2>
 <p>A list with four tibbles -- <code>target</code> (from <a href="/reference/target-population/target-population/"><code>get_cervical_target_population()</code></a>, or <code>NULL</code> at <code>level = &quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>&quot;facility&quot;</code>), <code>screened</code> (from <a href="/reference/cervical-cancer-screening/get-cervical-screened/"><code>get_cervical_screened()</code></a>), <code>positive</code> (from <a href="/reference/cervical-cancer-screening/get-cervical-positive/"><code>get_cervical_positive()</code></a>) and <code>treated</code> (from <a href="/reference/cervical-cancer-screening/get-cervical-treated/"><code>get_cervical_treated()</code></a>) -- with the requested <code>level</code> recorded in a <code>&quot;level&quot;</code> attribute.</p>
 <h2 id="details"><a class="anchor" href="#details" aria-hidden="true">#</a>Details</h2>
-<p>Screening data (<code>screened</code>, <code>positive</code>, <code>treated</code>) can be fetched at any <code>level</code>, but <a href="https://rdrr.io/cran/kpp2019/man/pop1.html" target="_blank" rel="noopener">kpp2019</a> only provides population projections at <code>&quot;country&quot;</code> and <code>&quot;county&quot;</code> granularity. So at <code>level = &quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>&quot;facility&quot;</code>, <code>target</code> is <code>NULL</code> -- there is no population to compute a target or coverage against -- and <a href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><code>summarise_cervical_screening()</code></a> omits <code>target</code>, <code>months</code> and <code>coverage</code> from its output rather than erroring. The <code>level</code> the data was fetched at is recorded in a <code>&quot;level&quot;</code> attribute on the returned list, which is how <a href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><code>summarise_cervical_screening()</code></a> knows whether to include them.</p>
+<p>Screening data (<code>screened</code>, <code>positive</code>, <code>treated</code>) can be fetched at any <code>level</code>, but <a href="https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1" target="_blank" rel="noopener">kpp2019</a> only provides population projections at <code>&quot;country&quot;</code> and <code>&quot;county&quot;</code> granularity. So at <code>level = &quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>&quot;facility&quot;</code>, <code>target</code> is <code>NULL</code> -- there is no population to compute a target or coverage against -- and <a href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><code>summarise_cervical_screening()</code></a> omits <code>target</code>, <code>months</code> and <code>coverage</code> from its output rather than erroring. The <code>level</code> the data was fetched at is recorded in a <code>&quot;level&quot;</code> attribute on the returned list, which is how <a href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><code>summarise_cervical_screening()</code></a> knows whether to include them.</p>
 <p>If <code>organisations</code> is used to filter to a subset of facilities, <code>target</code> still represents the full country/county population from <a href="/reference/target-population/target-population/"><code>get_cervical_target_population()</code></a> -- it is not reduced to match the filtered organisations -- so <code>coverage</code> is only meaningful when <code>organisations</code> covers (or is left as) the whole area being summarised.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
@@ -182,7 +183,7 @@
 4</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;county&#39;</span>, timeout = <span class="tok-num">300</span>)
 
 <span class="tok-com"># Re-summarise the same fetch different ways, with no further KHIS calls</span>
-summarise_cervical_screening(cervical_data)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 28
+<a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical_data)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 47 × 28
    country county    target months total_screened coverage via_screened via_prop
    &lt;chr&gt;   &lt;chr&gt;      &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;    &lt;dbl&gt;
  1 Kenya   Mombasa   53179.     12          32974  0.620          30137    0.914
@@ -201,7 +202,7 @@ summarise_cervical_screening(cervical_data)</pre></div></div><div class="code-ca
 #   hpv_positive &lt;dbl&gt;, hpv_positivity &lt;dbl&gt;, pap_positive &lt;dbl&gt;,
 #   pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;, treatment_rate &lt;dbl&gt;,
 #   thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;, cryotherapy &lt;dbl&gt;,
-#   cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;, …</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 28
+#   cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;, …</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 28
   country fiscal_year   target months total_screened coverage via_screened
   &lt;chr&gt;   &lt;fct&gt;          &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;
 1 Kenya   2025/2026   1783453.      6        344503     0.386       303354
@@ -212,7 +213,7 @@ summarise_cervical_screening(cervical_data)</pre></div></div><div class="code-ca
 #   pap_positive &lt;dbl&gt;, pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;,
 #   treatment_rate &lt;dbl&gt;, thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;,
 #   cryotherapy &lt;dbl&gt;, cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;,
-#   other_treatment &lt;dbl&gt;, other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy >summarise_cervical_screening(cervical_data, .by = month)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 12 × 28
+#   other_treatment &lt;dbl&gt;, other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1</div><pre class="code-body" data-copy ><a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical_data, .by = month)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 12 × 28
    country month     target months total_screened coverage via_screened via_prop
    &lt;chr&gt;   &lt;ord&gt;      &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;    &lt;dbl&gt;
  1 Kenya   July      1.78e6      1         65570     0.441        55642    0.849
@@ -233,11 +234,11 @@ summarise_cervical_screening(cervical_data)</pre></div></div><div class="code-ca
 #   pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;, treatment_rate &lt;dbl&gt;,
 #   thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;, cryotherapy &lt;dbl&gt;,
 #   cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;, other_treatment &lt;dbl&gt;,
-#   other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+#   other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title"><span class="file-name">Not run</span></div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3</div><pre class="code-body" data-copy ><span class="tok-com"># Facility-level data has no target population or coverage, only volumes</span>
 facility_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
-summarise_cervical_screening(facility_data)</pre></div></div></div>
+<a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(facility_data)</pre></div></div></div>
           
           
           <nav class="pager"><a class="pager-link prev" href="/reference/cervical-cancer-screening/get-cervical-treated/"><span>Previous</span>Retrieves Cervical Cancer Precancerous Treatment Data</a><a class="pager-link next" href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><span>Next</span>Summarise Cervical Cancer Screening Data Already Fetched</a></nav>
@@ -248,8 +249,8 @@ summarise_cervical_screening(facility_data)</pre></div></div></div>
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#details" data-toc="details">Details</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

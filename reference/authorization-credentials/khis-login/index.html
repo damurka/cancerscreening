@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Log in to the Kenya Health Information System</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/R/khis_login.R" target="_blank" rel="noopener"><code>R/khis_login.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/authorization-credentials/khis-login"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -125,7 +126,7 @@
         <button class="sec-act" data-action="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>Download PDF</span></button>
         
       </div>
-          <div class="md guide-body"><p><code>khis_login()</code> sets the credentials for accessing the Kenya Health Information System (KHIS), the only DHIS2 instance cancerscreening works with. It wraps <a href="https://rdrr.io/cran/khisr/man/khis_cred.html" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>, which does all of the actual credential handling and storage, and is the recommended way to authenticate with cancerscreening.</p>
+          <div class="md guide-body"><p><code>khis_login()</code> sets the credentials for accessing the Kenya Health Information System (KHIS), the only DHIS2 instance cancerscreening works with. It wraps <a href="https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>, which does all of the actual credential handling and storage, and is the recommended way to authenticate with cancerscreening.</p>
 <h2 id="usage"><a class="anchor" href="#usage" aria-hidden="true">#</a>Usage</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
@@ -179,12 +180,12 @@
 <h2 id="value"><a class="anchor" href="#value" aria-hidden="true">#</a>Value</h2>
 <p>Auth object, invisibly. Called for side effects.</p>
 <h2 id="details"><a class="anchor" href="#details" aria-hidden="true">#</a>Details</h2>
-<p>Unlike <a href="https://rdrr.io/cran/khisr/man/khis_cred.html" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>, <code>server</code> defaults to the current KHIS server, <code>&quot;https://hiskenya.dha.go.ke&quot;</code>, so you do not need to pass it yourself. This also future-proofs your code: khisr currently falls back to a deprecated default server if <code>server</code> is omitted, but that fallback (and the older <code>base_url</code> argument it replaced) will eventually be removed, at which point <code>server</code> becomes mandatory for <a href="https://rdrr.io/cran/khisr/man/khis_cred.html" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>. Code using <code>khis_login()</code> is unaffected either way.</p>
-<p><a href="https://rdrr.io/cran/khisr/man/khis_cred.html" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a> is still re-exported and works exactly as documented there; use it directly only if you have a specific reason to point cancerscreening at a different DHIS2 instance. The data-retrieval functions in this package rely on data element and dataset ids specific to KHIS, so results retrieved from another instance may come back empty or incorrect; they will warn you if the configured server does not look like KHIS, regardless of which of the two functions set the credentials.</p>
+<p>Unlike <a href="https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>, <code>server</code> defaults to the current KHIS server, <code>&quot;https://hiskenya.dha.go.ke&quot;</code>, so you do not need to pass it yourself. This also future-proofs your code: khisr currently falls back to a deprecated default server if <code>server</code> is omitted, but that fallback (and the older <code>base_url</code> argument it replaced) will eventually be removed, at which point <code>server</code> becomes mandatory for <a href="https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>. Code using <code>khis_login()</code> is unaffected either way.</p>
+<p><a href="https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a> is still re-exported and works exactly as documented there; use it directly only if you have a specific reason to point cancerscreening at a different DHIS2 instance. The data-retrieval functions in this package rely on data element and dataset ids specific to KHIS, so results retrieved from another instance may come back empty or incorrect; they will warn you if the configured server does not look like KHIS, regardless of which of the two functions set the credentials.</p>
 <h2 id="see-also"><a class="anchor" href="#see-also" aria-hidden="true">#</a>See also</h2>
-<p><a href="https://rdrr.io/cran/khisr/man/khis_cred.html" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>, which this wraps.</p>
+<p><a href="https://cran.r-project.org/web/packages/khisr/refman/khisr.html#rdfile+khis_cred" target="_blank" rel="noopener"><code>khisr::khis_cred()</code></a>, which this wraps.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
-<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+<div class="code-card code-inline"><div class="code-head"><div class="title"><span class="file-name">Not run</span></div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -209,8 +210,8 @@ khis_login(config_path = <span class="tok-str">&#39;path/to/secret.json&#39;</sp
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#details" data-toc="details">Details</a></li><li class="l2"><a href="#see-also" data-toc="see-also">See also</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

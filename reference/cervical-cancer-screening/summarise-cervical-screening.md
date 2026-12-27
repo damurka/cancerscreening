@@ -21,7 +21,7 @@ summarise_cervical_screening(data, .by = NULL, .filter = NULL)
   If `data` already has a `target` (fetched at `level = "country"` or `"county"`), `.by` can still go coarser than that -- e.g. `.by = year` alone, or `.by = country` explicitly, on `data` fetched at `level = "county"` -- and sums the county-level `target` down to a single national total instead of staying at county granularity. It cannot go finer, since kpp2019 has no population data below county level.
 
   If `data` has no `target` (fetched at `level = "subcounty"`, `"ward"` or `"facility"`) but `.by` re-aggregates it back up to `country` or `county` level, `target` (and `coverage`) is derived on the fly at that point instead of staying unavailable -- see Details.
-- `.filter`: Optional, an unquoted logical expression used to filter `screened`, `positive` and `treated` (not `target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'` or `.filter = ward %in% c('Ward A', 'Ward B')`. Works like [`dplyr::filter()`](https://rdrr.io/cran/dplyr/man/filter.html)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group` or `element` column). `target` is left as-is, matching how the `organisations` argument of [`get_cervical_screening_data()`](./get-cervical-screening-data.md) does not reduce it either -- see its Details.
+- `.filter`: Optional, an unquoted logical expression used to filter `screened`, `positive` and `treated` (not `target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'` or `.filter = ward %in% c('Ward A', 'Ward B')`. Works like [`dplyr::filter()`](https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#rdfile+filter)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group` or `element` column). `target` is left as-is, matching how the `organisations` argument of [`get_cervical_screening_data()`](./get-cervical-screening-data.md) does not reduce it either -- see its Details.
 
 ## Value
 
@@ -33,7 +33,7 @@ A tibble with one row per organisation unit grouping (see `.by`), and the follow
 - `via_positivity`, `hpv_positivity`, `pap_positivity` = positive results divided by the number screened by that method. Expected ranges are roughly 5-10% for VIA, 5-25% for HPV and 1-5% for Pap Smear.
 - `treatment_rate` = `total_treated / via_positive`, since VIA is used for triage even for HPV-positive clients, so VIA positives approximate the population requiring treatment.
 
-When `data` has no `target` but `.by` narrows the organisation unit grouping down to `country` or `county` (see `.by`), the target population is fetched lazily via [`get_cervical_target_population()`](../target-population/target-population.md): a single target, anchored to the earliest year present in `data`, unless `year` is itself one of the columns named in `.by` -- in which case a separate target is derived for each year present (since the target [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) gives differs by year), joined in alongside it.
+When `data` has no `target` but `.by` narrows the organisation unit grouping down to `country` or `county` (see `.by`), the target population is fetched lazily via [`get_cervical_target_population()`](../target-population/target-population.md): a single target, anchored to the earliest year present in `data`, unless `year` is itself one of the columns named in `.by` -- in which case a separate target is derived for each year present (since the target [kpp2019](https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1) gives differs by year), joined in alongside it.
 
 ## Examples
 
@@ -57,7 +57,7 @@ summarise_cervical_screening(cervical_data, .by = fiscal_year)
 #   other_treatment <dbl>, other_treatment_prop <dbl>
 ```
 
-``` r
+```r title="Not run"
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))

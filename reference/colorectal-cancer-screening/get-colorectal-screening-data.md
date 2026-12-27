@@ -33,7 +33,7 @@ A list with three tibbles -- `target` (from [`get_colorectal_target_population()
 
 Per the [Kenya National Cancer Screening and Early Diagnosis Guidelines 2024](<https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf>), FOBT and colonoscopy are not two independent, additive screening options: average-risk clients are "offered an annual FOBT," and a positive FOBT is to be followed by colonoscopy (colonoscopy is also the primary test offered directly to increased/high-risk clients). This fetches both, so [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) can follow that structure rather than simply adding the two together.
 
-FOBT/colonoscopy data can be fetched at any `level`, but [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `target` is `NULL`, and [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) omits `target`, `months` and `coverage` from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) knows whether to include them.
+FOBT/colonoscopy data can be fetched at any `level`, but [kpp2019](https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `target` is `NULL`, and [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) omits `target`, `months` and `coverage` from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) knows whether to include them.
 
 If `organisations` is used to filter to a subset of facilities, `target` still represents the full country/county population -- it is not reduced to match the filtered organisations -- so `coverage` is only meaningful when `organisations` covers (or is left as) the whole area being summarised.
 
@@ -81,7 +81,7 @@ summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
 #   no_abnormality <dbl>, polyps <dbl>, cancer <dbl>, other_abnormalities <dbl>
 ```
 
-``` r
+```r title="Not run"
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_colorectal_screening(facility_data)

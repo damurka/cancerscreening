@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Plot Cervical Cancer Screening Method Mix</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/R/plot_cervical.R" target="_blank" rel="noopener"><code>R/plot_cervical.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/visualizing-cervical-cancer-screening/plot-cervical-method-mix"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -138,7 +139,7 @@
 <tbody>
 <tr>
 <td><code>data</code></td>
-<td>A tibble from <a href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><code>summarise_cervical_screening()</code></a>, called with <code>.by</code> set to a period column and aggregated to a single <code>level</code> (no <code>county</code> breakdown; summarise across counties first if needed). If <code>.by</code> included more than one period column (e.g. <code>.by = c(year, month)</code>, so <code>month</code> isn't ambiguous across years), the finest one present is used. Must have a <code>coverage</code> column, so <code>data</code> needs to have come from <code>level = &quot;country&quot;</code> or <code>&quot;county&quot;</code> -- <a href="https://rdrr.io/cran/kpp2019/man/pop1.html" target="_blank" rel="noopener">kpp2019</a> has no population below county level, so <code>coverage</code> isn't available at <code>&quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>&quot;facility&quot;</code>; use <a href="/reference/visualizing-cervical-cancer-screening/plot-cervical-positivity/"><code>plot_cervical_positivity()</code></a>, <code>plot_cervical_method_mix()</code> or <a href="/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate/"><code>plot_cervical_treatment_rate()</code></a> for those instead.</td>
+<td>A tibble from <a href="/reference/cervical-cancer-screening/summarise-cervical-screening/"><code>summarise_cervical_screening()</code></a>, called with <code>.by</code> set to a period column and aggregated to a single <code>level</code> (no <code>county</code> breakdown; summarise across counties first if needed). If <code>.by</code> included more than one period column (e.g. <code>.by = c(year, month)</code>, so <code>month</code> isn't ambiguous across years), the finest one present is used. Must have a <code>coverage</code> column, so <code>data</code> needs to have come from <code>level = &quot;country&quot;</code> or <code>&quot;county&quot;</code> -- <a href="https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1" target="_blank" rel="noopener">kpp2019</a> has no population below county level, so <code>coverage</code> isn't available at <code>&quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>&quot;facility&quot;</code>; use <a href="/reference/visualizing-cervical-cancer-screening/plot-cervical-positivity/"><code>plot_cervical_positivity()</code></a>, <code>plot_cervical_method_mix()</code> or <a href="/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate/"><code>plot_cervical_treatment_rate()</code></a> for those instead.</td>
 </tr>
 </tbody>
 </table></div>
@@ -147,8 +148,8 @@
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
-3</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2019-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
-cervical_summary &lt;- summarise_cervical_screening(cervical_data, .by = year)
+3</div><pre class="code-body" data-copy >cervical_data &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/get-cervical-screening-data/">get_cervical_screening_data</a>(<span class="tok-str">&#39;2019-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+cervical_summary &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/">summarise_cervical_screening</a>(cervical_data, .by = year)
 plot_cervical_method_mix(cervical_summary)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><div class="output-body"><p><img src="/man/examples/plot_cervical_method_mix-unnamed-chunk-2-1.png" alt="plot of chunk unnamed-chunk-2" loading="lazy"></p>
 </div></div></div>
           
@@ -161,8 +162,8 @@ plot_cervical_method_mix(cervical_summary)</pre></div></div><div class="code-car
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
       if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
     })();
   </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
   <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
    Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
 :root {
@@ -118,6 +118,7 @@
           
           <h1>Summarise Cervical Cancer Screening Data Already Fetched</h1>
           
+          <p class="byline"><span>Source: <a href="https://github.com/damurka/cancerscreening/blob/HEAD/R/summarise_cervical_screening.R" target="_blank" rel="noopener"><code>R/summarise_cervical_screening.R</code></a></span></p>
           <div class="sec-actions page-actions">
         
         <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/cervical-cancer-screening/summarise-cervical-screening"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
@@ -140,7 +141,7 @@
 <p>If <code>data</code> has no <code>target</code> (fetched at <code>level = &quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code> or <code>&quot;facility&quot;</code>) but <code>.by</code> re-aggregates it back up to <code>country</code> or <code>county</code> level, <code>target</code> (and <code>coverage</code>) is derived on the fly at that point instead of staying unavailable -- see Details.</p>
 </li>
 <li>
-<p><code>.filter</code>: Optional, an unquoted logical expression used to filter <code>screened</code>, <code>positive</code> and <code>treated</code> (not <code>target</code>) before aggregating, e.g. <code>.filter = subcounty == &#39;Hamisi&#39;</code> or <code>.filter = ward %in% c(&#39;Ward A&#39;, &#39;Ward B&#39;)</code>. Works like <a href="https://rdrr.io/cran/dplyr/man/filter.html" target="_blank" rel="noopener"><code>dplyr::filter()</code></a>'s condition, evaluated with <code>data</code>'s columns in scope (any organisation unit, period, <code>age_group</code> or <code>element</code> column). <code>target</code> is left as-is, matching how the <code>organisations</code> argument of <a href="/reference/cervical-cancer-screening/get-cervical-screening-data/"><code>get_cervical_screening_data()</code></a> does not reduce it either -- see its Details.</p>
+<p><code>.filter</code>: Optional, an unquoted logical expression used to filter <code>screened</code>, <code>positive</code> and <code>treated</code> (not <code>target</code>) before aggregating, e.g. <code>.filter = subcounty == &#39;Hamisi&#39;</code> or <code>.filter = ward %in% c(&#39;Ward A&#39;, &#39;Ward B&#39;)</code>. Works like <a href="https://cran.r-project.org/web/packages/dplyr/refman/dplyr.html#rdfile+filter" target="_blank" rel="noopener"><code>dplyr::filter()</code></a>'s condition, evaluated with <code>data</code>'s columns in scope (any organisation unit, period, <code>age_group</code> or <code>element</code> column). <code>target</code> is left as-is, matching how the <code>organisations</code> argument of <a href="/reference/cervical-cancer-screening/get-cervical-screening-data/"><code>get_cervical_screening_data()</code></a> does not reduce it either -- see its Details.</p>
 </li>
 </ul>
 <h2 id="value"><a class="anchor" href="#value" aria-hidden="true">#</a>Value</h2>
@@ -151,10 +152,10 @@
 <li><code>via_positivity</code>, <code>hpv_positivity</code>, <code>pap_positivity</code> = positive results divided by the number screened by that method. Expected ranges are roughly 5-10% for VIA, 5-25% for HPV and 1-5% for Pap Smear.</li>
 <li><code>treatment_rate</code> = <code>total_treated / via_positive</code>, since VIA is used for triage even for HPV-positive clients, so VIA positives approximate the population requiring treatment.</li>
 </ul>
-<p>When <code>data</code> has no <code>target</code> but <code>.by</code> narrows the organisation unit grouping down to <code>country</code> or <code>county</code> (see <code>.by</code>), the target population is fetched lazily via <a href="/reference/target-population/target-population/"><code>get_cervical_target_population()</code></a>: a single target, anchored to the earliest year present in <code>data</code>, unless <code>year</code> is itself one of the columns named in <code>.by</code> -- in which case a separate target is derived for each year present (since the target <a href="https://rdrr.io/cran/kpp2019/man/pop1.html" target="_blank" rel="noopener">kpp2019</a> gives differs by year), joined in alongside it.</p>
+<p>When <code>data</code> has no <code>target</code> but <code>.by</code> narrows the organisation unit grouping down to <code>country</code> or <code>county</code> (see <code>.by</code>), the target population is fetched lazily via <a href="/reference/target-population/target-population/"><code>get_cervical_target_population()</code></a>: a single target, anchored to the earliest year present in <code>data</code>, unless <code>year</code> is itself one of the columns named in <code>.by</code> -- in which case a separate target is derived for each year present (since the target <a href="https://cran.r-project.org/web/packages/kpp2019/refman/kpp2019.html#rdfile+pop1" target="_blank" rel="noopener">kpp2019</a> gives differs by year), joined in alongside it.</p>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
 <div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
-2</div><pre class="code-body" data-copy >cervical_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
+2</div><pre class="code-body" data-copy >cervical_data &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/get-cervical-screening-data/">get_cervical_screening_data</a>(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, timeout = <span class="tok-num">300</span>)
 summarise_cervical_screening(cervical_data, .by = fiscal_year)</pre></div></div><div class="code-card code-inline code-output"><div class="output-label">Output</div><pre class="code-body"># A tibble: 2 × 28
   country fiscal_year   target months total_screened coverage via_screened
   &lt;chr&gt;   &lt;fct&gt;          &lt;dbl&gt;  &lt;int&gt;          &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt;
@@ -166,7 +167,7 @@ summarise_cervical_screening(cervical_data, .by = fiscal_year)</pre></div></div>
 #   pap_positive &lt;dbl&gt;, pap_positivity &lt;dbl&gt;, total_treated &lt;dbl&gt;,
 #   treatment_rate &lt;dbl&gt;, thermoablation &lt;dbl&gt;, thermoablation_prop &lt;dbl&gt;,
 #   cryotherapy &lt;dbl&gt;, cryotherapy_prop &lt;dbl&gt;, leep &lt;dbl&gt;, leep_prop &lt;dbl&gt;,
-#   other_treatment &lt;dbl&gt;, other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+#   other_treatment &lt;dbl&gt;, other_treatment_prop &lt;dbl&gt;</pre></div><div class="code-card code-inline"><div class="code-head"><div class="title"><span class="file-name">Not run</span></div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
 2
 3
 4
@@ -180,7 +181,7 @@ summarise_cervical_screening(cervical_data, .by = fiscal_year)</pre></div></div>
 12
 13
 14</div><pre class="code-body" data-copy ><span class="tok-com"># Fetched at facility level, then re-aggregated up to county/subcounty</span>
-facility_data &lt;- get_cervical_screening_data(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
+facility_data &lt;- <a class="code-link" href="/reference/cervical-cancer-screening/get-cervical-screening-data/">get_cervical_screening_data</a>(<span class="tok-str">&#39;2025-01-01&#39;</span>, <span class="tok-str">&#39;2025-12-31&#39;</span>, level = <span class="tok-str">&#39;facility&#39;</span>)
 summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))
 
 <span class="tok-com"># Re-aggregated up to county instead -- target/coverage are derived on</span>
@@ -203,8 +204,8 @@ summarise_cervical_screening(
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#details" data-toc="details">Details</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0F1B2C3206992AA3"></script>
-  <script src="/_assets/core.js?v=C87B696A19E127E0"></script>
-  <script src="/_assets/app.js?v=CCF76C5F651F991D"></script>
+  <script src="/_assets/core-text.js?v=BDDE697263AFC6A3"></script>
+  <script src="/_assets/core.js?v=26D113B238C60F1E"></script>
+  <script src="/_assets/app.js?v=E57CB63C5DE53915"></script>
 </body>
 </html>
