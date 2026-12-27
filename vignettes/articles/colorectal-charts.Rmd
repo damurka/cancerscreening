@@ -1,0 +1,188 @@
+---
+title: Colorectal charts
+description: Every chart for colorectal cancer screening, with the line of code that draws it.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  error = TRUE,
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 110
+)
+library(cancerscreening)
+```
+
+cancerscreening has four `plot_colorectal_*()` functions, all built on the
+output of `summarise_colorectal_screening()`, for tracking Kenya's
+progress on FOBT screening and the colonoscopy follow-up it should trigger
+when positive.
+
+```{r, include = FALSE}
+# Example data with the shape summarise_colorectal_screening() returns,
+# used to render the charts below without a live KHIS connection at build
+# time.
+national <- tibble::tibble(
+  year = 2021:2025,
+  # target ramps with the eligible population, per
+  # get_colorectal_target_population() -- it is not flat from one year to
+  # the next.
+  target = c(318000, 529000, 685000, 1065000, 1469000),
+  fobt_screened = c(111300, 290950, 479500, 958500, 1542450),
+  coverage = c(0.35, 0.55, 0.70, 0.90, 1.05),
+  colonoscopy_total = c(7800, 20400, 33600, 67100, 108000),
+  colonoscopy_follow_up_rate = c(0.50, 0.60, 0.70, 0.80, 0.92)
+)
+
+by_county <- tibble::tibble(
+  county = c(
+    "Migori", "Kisumu", "Nyeri", "Siaya", "Kericho", "Nakuru",
+    "Kisii", "Mombasa", "Kirinyaga", "Vihiga", "Kakamega", "Nairobi",
+    "Kitui", "Laikipia", "Kwale", "Bungoma", "Machakos", "Kilifi"
+  ),
+  coverage = c(
+    1.15, 1.02, 0.94, 0.88, 0.80, 0.73, 0.66, 0.60, 0.55, 0.50, 0.45,
+    0.40, 0.35, 0.30, 0.26, 0.22, 0.17, 0.12
+  ),
+  colonoscopy_follow_up_rate = c(
+    0.95, 0.90, 0.84, 0.78, 0.72, 0.66, 0.60, 0.55, 0.50, 0.45, 0.40,
+    0.36, 0.32, 0.28, 0.24, 0.20, 0.16, 0.10
+  )
+)
+```
+
+:::note Example data
+The charts here show example data, so this page can be built without signing in. Don't quote them as Kenya's figures.
+:::
+
+## Get the data
+
+Log in once per session, then fetch once with
+`get_colorectal_screening_data()` and shape it with
+`summarise_colorectal_screening()` -- over time for one place, or across
+counties for one year. Because the fetch and the shaping are separate
+steps, you can reshape the same fetch as many ways as you like (a
+different `.by`, say) without re-downloading from KHIS:
+
+```{r eval=FALSE}
+khis_login(config_path = "path/to/credentials.json")
+
+# fetch once, 2021-2025
+colorectal_data <- get_colorectal_screening_data("2021-01-01", "2025-12-31")
+
+# national, one row per year
+national <- summarise_colorectal_screening(colorectal_data, .by = year)
+
+# every county, one row each, for the whole range fetched
+by_county_data <- get_colorectal_screening_data("2025-01-01", "2025-12-31", level = "county")
+by_county <- summarise_colorectal_screening(by_county_data)
+```
+
+`national` comes back with one row per year -- FOBT volume and coverage,
+plus colonoscopy volume and its follow-up rate against FOBT positives:
+
+```{r echo=FALSE}
+national
+```
+
+## FOBT coverage over time
+
+`plot_colorectal_fobt_trend()` draws FOBT coverage as a line against
+`target`, with screening volume as bars kept in a low band underneath.
+`coverage` is already a ratio against that year's *phased* target (not a
+fixed percentage of the whole eligible population), so `target = 1` --
+the default -- means "reached the phased target for that year."
+
+```{r}
+plot_colorectal_fobt_trend(national)
+```
+
+## FOBT coverage by county
+
+`plot_colorectal_fobt_county_coverage()` shows every county's FOBT
+coverage for one year, sorted low to high and colour-coded by performance
+tier against `green` (default `1`, i.e. 100% of that year's phased
+target).
+
+```{r}
+plot_colorectal_fobt_county_coverage(by_county)
+```
+
+`year` picks which year to plot (defaulting to the most recent present),
+and `green`/`yellow` move the tier cut-offs:
+
+```{r eval=FALSE}
+plot_colorectal_fobt_county_coverage(by_county, year = 2024, green = 0.9, yellow = 0.4)
+```
+
+## Colonoscopy follow-up rate over time
+
+`plot_colorectal_colonoscopy_rate()` is built the same way as
+`plot_cervical_treatment_rate()`: colonoscopy follow-up rate (colonoscopies
+/ FOBT-positive) as a line against a target, with the number of
+colonoscopies performed as bars underneath. Unlike the FOBT charts, it
+needs no target population, so it works at any `level`, as long as `data`
+is aggregated to a single place over time.
+
+```{r}
+plot_colorectal_colonoscopy_rate(national)
+```
+
+The national guidelines call for a positive FOBT to be followed by
+colonoscopy but don't specify a target percentage, so the default
+`target = 0.90` is a reasonable aspiration, not an official figure --
+adjust it to whatever your programme targets:
+
+```{r eval=FALSE}
+plot_colorectal_colonoscopy_rate(national, target = 0.80)
+```
+
+## Colonoscopy follow-up rate by county
+
+`plot_colorectal_colonoscopy_rate_by_county()` is the by-county
+counterpart, mirroring `plot_cervical_treatment_rate_by_county()`. Because
+it needs no target population, it works even on data fetched below county
+level, as long as a `county` column is present.
+
+```{r}
+plot_colorectal_colonoscopy_rate_by_county(by_county)
+```
+
+## Good to know
+
+**Single place only.** The two over-time charts expect one row per
+period -- the whole country, or one county, subcounty, ward or facility.
+Pass data covering several counties and the function stops with an error,
+rather than silently stacking their bars on top of each other:
+
+```{r error=TRUE}
+mixed_up <- dplyr::mutate(national, county = c("Bomet", "Kisumu", "Nakuru", "Bomet", "Kisumu"))
+plot_colorectal_fobt_trend(mixed_up)
+```
+
+**Title says the scope.** When the data resolves to a single place or a
+single year, the chart says so in its title automatically -- e.g.
+`"... -- Hamisi (2025)"` for a single subcounty's monthly data.
+
+**Coverage needs a population.** `coverage` (FOBT) is only available at
+`level = "country"` or `"county"`, since the population data it's built on
+has no subcounty breakdown. Colonoscopy follow-up rate has no such limit.
+
+**Colonoscopy is a follow-up rate, not independent coverage.** The
+national guidelines call for a positive FOBT to be followed by
+colonoscopy rather than treating the two as independent, additive
+screening volumes -- `colonoscopy_total` also includes colonoscopies for
+increased/high-risk clients screened directly (not preceded by an FOBT),
+so `colonoscopy_follow_up_rate` can exceed 100%.
+
+**Re-aggregating still works.** Fetch once at facility level, then reshape
+with `summarise_colorectal_screening(data, .by = c(county, year))` --
+target/coverage is derived on the fly for the counties actually present,
+so you don't need to refetch KHIS to get a coverage view:
+
+```{r eval=FALSE}
+facility_data <- get_colorectal_screening_data("2025-01-01", "2025-12-31", level = "facility")
+summarise_colorectal_screening(facility_data, .by = c(county, year))
+```

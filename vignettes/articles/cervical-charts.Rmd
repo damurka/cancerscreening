@@ -1,0 +1,203 @@
+---
+title: Cervical charts
+description: Every chart for cervical cancer screening, with the line of code that draws it.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  error = TRUE,
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 110
+)
+library(cancerscreening)
+```
+
+cancerscreening has six `plot_cervical_*()` functions, all built on the
+output of `summarise_cervical_screening()`, for tracking Kenya's progress
+against the WHO 90-70-90 cervical cancer elimination targets: 70% of
+eligible women screened, 90% of screen-positive women treated. This
+article shows each chart alongside the code that produces it.
+
+```{r, include = FALSE}
+# Example data with the shape summarise_cervical_screening() returns, used
+# to render the charts below without a live KHIS connection at build time.
+national <- tibble::tibble(
+  year = 2020:2025,
+  target = 1783454,
+  total_screened = c(214537, 388860, 509933, 583126, 780510, 842330),
+  coverage = c(0.12, 0.22, 0.29, 0.33, 0.44, 0.48),
+  treatment_rate = c(0.28, 0.24, 0.29, 0.44, 0.45, 0.52),
+  total_treated = c(1031, 2290, 4129, 6302, 7865, 9120),
+  via_prop = c(0.88, 0.93, 0.92, 0.92, 0.92, 0.90),
+  hpv_prop = c(0.03, 0.03, 0.04, 0.05, 0.04, 0.06),
+  pap_prop = c(0.09, 0.04, 0.04, 0.04, 0.04, 0.04),
+  via_positivity = c(0.019, 0.025, 0.030, 0.027, 0.024, 0.022),
+  hpv_positivity = c(0.119, 0.121, 0.143, 0.180, 0.229, 0.241),
+  pap_positivity = c(0.015, 0.026, 0.074, 0.049, 0.034, 0.031)
+)
+
+by_county <- tibble::tibble(
+  county = c(
+    "Migori", "Kisumu", "Nyeri", "Siaya", "Kericho", "Nakuru",
+    "Kisii", "Mombasa", "Kirinyaga", "Vihiga", "Kakamega", "Nairobi",
+    "Kitui", "Laikipia", "Kwale", "Bungoma", "Machakos", "Kilifi"
+  ),
+  target = round(stats::runif(18, 5000, 60000)),
+  coverage = c(
+    1.63, 1.20, 0.97, 1.13, 0.87, 0.72, 0.67, 0.62, 0.61, 0.58, 0.50,
+    0.46, 0.46, 0.42, 0.35, 0.33, 0.32, 0.30
+  ),
+  total_treated = round(stats::runif(18, 30, 900)),
+  treatment_rate = c(
+    0.35, 0.72, 0.97, 0.28, 0.87, 0.29, 0.66, 0.24, 0.63, 0.14, 0.31,
+    0.22, 0.26, 0.38, 0.36, 0.16, 0.13, 0.71
+  )
+)
+```
+
+:::note Example data
+The charts here show example data, so this page can be built without signing in. Don't quote them as Kenya's figures.
+:::
+
+## Get the data
+
+Log in once per session, then fetch once with `get_cervical_screening_data()`
+and shape it with `summarise_cervical_screening()` -- over time for one
+place, or across counties for one year. Because the fetch and the shaping
+are separate steps, you can reshape the same fetch as many ways as you
+like (a different `.by`, say) without re-downloading from KHIS:
+
+```{r eval=FALSE}
+khis_login(config_path = "path/to/credentials.json")
+
+# fetch once, 2020-2025
+cervical_data <- get_cervical_screening_data("2020-01-01", "2025-12-31")
+
+# national, one row per year
+national <- summarise_cervical_screening(cervical_data, .by = year)
+
+# every county, one row each, for the whole range fetched
+by_county_data <- get_cervical_screening_data("2025-01-01", "2025-12-31", level = "county")
+by_county <- summarise_cervical_screening(by_county_data)
+```
+
+`national` comes back with one row per year and 28 columns -- screening
+volume, coverage, method mix, positivity and treatment, all in one tibble:
+
+```{r echo=FALSE}
+national
+```
+
+## Coverage over time
+
+`plot_cervical_trend()` draws coverage as a line against the 70% target,
+with screening volume as bars kept in a low band underneath -- so a busy
+period's bar can never be mistaken for one that hit the target. It needs a
+`coverage` column, so `data` must come from `level = "country"` or
+`"county"`, aggregated to a single place over time.
+
+```{r}
+plot_cervical_trend(national)
+```
+
+The target and the bars' headroom are both adjustable:
+
+```{r eval=FALSE}
+plot_cervical_trend(national, target = 0.80, bar_height = 0.5)
+```
+
+## Coverage by county
+
+`plot_cervical_county_coverage()` shows every county's coverage for one
+year, sorted low to high and colour-coded by performance tier against the
+70% target. It needs `county` and `coverage` columns, at `level = "county"`.
+
+```{r}
+plot_cervical_county_coverage(by_county)
+```
+
+`year` picks which year to plot (defaulting to the most recent present),
+and `green`/`yellow` move the tier cut-offs:
+
+```{r eval=FALSE}
+plot_cervical_county_coverage(by_county, year = 2024, green = 0.75, yellow = 0.50)
+```
+
+## Screening method mix
+
+`plot_cervical_method_mix()` draws a 100% stacked bar of which method --
+VIA, HPV or Pap Smear -- did the screening each period. Unlike coverage,
+it needs no target population, so it works at any `level`, as long as
+`data` is aggregated to a single place over time.
+
+```{r}
+plot_cervical_method_mix(national)
+```
+
+## Positivity rate
+
+`plot_cervical_positivity()` draws positivity rate for each method as
+three lines -- useful for spotting a method whose positive-call rate is
+drifting. Also level-independent, like the method mix chart.
+
+```{r}
+plot_cervical_positivity(national)
+```
+
+## Treatment rate over time
+
+`plot_cervical_treatment_rate()` is the treatment-side counterpart to
+`plot_cervical_trend()`: treatment rate as a line against the 90% target,
+with the number of women treated as bars underneath. It also needs no
+target population -- `treatment_rate` is treated divided by VIA-positive,
+not compared against a population estimate.
+
+```{r}
+plot_cervical_treatment_rate(national)
+```
+
+## Treatment rate by county
+
+`plot_cervical_treatment_rate_by_county()` is the by-county counterpart to
+`plot_cervical_county_coverage()`, for treatment rate against the 90%
+target instead of coverage against 70%. Because it needs no target
+population, it works even on data fetched below county level, as long as
+a `county` column is present.
+
+```{r}
+plot_cervical_treatment_rate_by_county(by_county)
+```
+
+## Good to know
+
+**Single place only.** The four over-time charts expect one row per
+period -- the whole country, or one county, subcounty, ward or facility.
+Pass data covering several counties and the function stops with an error,
+rather than silently stacking their bars on top of each other:
+
+```{r error=TRUE}
+mixed_up <- dplyr::mutate(national, county = c("Bomet", "Kisumu", "Nakuru", "Bomet", "Kisumu", "Nakuru"))
+plot_cervical_trend(mixed_up)
+```
+
+**Title says the scope.** When the data resolves to a single place or a
+single year, the chart says so in its title automatically -- e.g.
+`"... -- Hamisi (2025)"` for a single subcounty's monthly data.
+
+**Coverage needs a population.** `coverage` is only available at
+`level = "country"` or `"county"`, since the population data it's built on
+has no subcounty breakdown. `treatment_rate`, positivity and method mix
+have no such limit.
+
+**Re-aggregating still works.** Fetch once at facility level, then reshape
+with `summarise_cervical_screening(data, .by = c(county, year))` --
+coverage is derived on the fly for the counties actually present, so you
+don't need to refetch KHIS to get a coverage view:
+
+```{r eval=FALSE}
+facility_data <- get_cervical_screening_data("2025-01-01", "2025-12-31", level = "facility")
+summarise_cervical_screening(facility_data, .by = c(county, year))
+```
