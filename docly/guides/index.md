@@ -68,7 +68,9 @@ This is example data, so don't quote it. [See every colorectal chart](articles/c
 :::steps
 ### Install it
 ```r
-install.packages("cancerscreening")
+install.packages("pak")
+pak::pak("damurka/cancerscreening")
+
 library(cancerscreening)
 ```
 

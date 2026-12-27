@@ -40,17 +40,11 @@ cancerscreening provides an R interface to [Kenya Health Information System (KHI
 
 ## Installation
 
-You can install the released version of cancerscreening from [CRAN](https://cran.r-project.org/) with:
+cancerscreening isn't on CRAN at the moment. Install it from GitHub:
 
 ```r
-install.packages("cancerscreening")
-```
-
-And the development version of from [Github](https://github.com) with:
-
-```r
-# install.packages("pak")
-pak::pak('damurka/cancerscreening')
+install.packages("pak")
+pak::pak("damurka/cancerscreening")
 ```
 
 ## Usage
