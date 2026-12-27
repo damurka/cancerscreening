@@ -25,8 +25,8 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' # Download data from February 2023 to current date
-#' treated <- get_cervical_treated(start_date = '2023-02-01')
+#' # Download data from February to December 2023
+#' treated <- get_cervical_treated(start_date = '2023-02-01', end_date = '2023-12-31')
 #' treated
 
 get_cervical_treated <- function(start_date,

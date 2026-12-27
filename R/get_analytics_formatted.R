@@ -31,9 +31,9 @@
 #' # cXe64Yk0QMY = CBE Normal
 #' element_id = c('cXe64Yk0QMY', 'XEX93uLsAm2')
 #'
-#' # Download data from February 2023 to current date
+#' # Download data from February to December 2023
 #' data <- get_analytics_formatted(element_ids = element_id,
-#'                                 start_date = '2023-02-01')
+#'                                 start_date = '2023-02-01', end_date = '2023-12-31')
 #' data
 
 get_analytics_formatted <- function(element_ids,

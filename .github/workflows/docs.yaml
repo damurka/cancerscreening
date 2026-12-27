@@ -33,7 +33,11 @@ jobs:
         with:
           extra-packages: github::damurka/docly-r, local::.
 
+      # Signs in to KHIS, so the examples show results
       - name: Build site
+        env:
+          CANCERSCREENING_DOCS: 'true'
+          KHIS_TOKEN: ${{ secrets.KHIS_TOKEN }}
         run: |
           docly::install_docly()
           docly::build_site(out = "_site", strict = TRUE, preview = FALSE)

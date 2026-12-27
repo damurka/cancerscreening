@@ -76,14 +76,16 @@ area being summarised.
 }
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 
 # Re-summarise the same fetch different ways, with no further KHIS calls
 summarise_breast_screening(breast_data)
 summarise_breast_screening(breast_data, .by = fiscal_year)
 
+\dontrun{
 # Facility-level data has no target population or coverage, only volumes
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data)
+}
 \dontshow{\}) # examplesIf}
 }

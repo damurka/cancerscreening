@@ -22,8 +22,8 @@
 #'
 #' @examplesIf khis_has_cred()
 #'
-#' # Download data from February 2023 to current date
-#' data <- get_lab_smears(start_date = '2023-02-01')
+#' # Download data from February to December 2023
+#' data <- get_lab_smears(start_date = '2023-02-01', end_date = '2023-12-31')
 #' data
 #'
 #' @export

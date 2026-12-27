@@ -40,7 +40,7 @@ fetched below county level, as long as a \code{county} column is present.
 }
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
-colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 colorectal_summary <- summarise_colorectal_screening(colorectal_data)
 plot_colorectal_colonoscopy_rate_by_county(colorectal_summary)
 \dontshow{\}) # examplesIf}

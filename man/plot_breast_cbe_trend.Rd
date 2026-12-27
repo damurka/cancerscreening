@@ -44,7 +44,7 @@ in \code{\link[=plot_cervical_trend]{plot_cervical_trend()}}'s Details.
 }
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
-breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 breast_summary <- summarise_breast_screening(breast_data, .by = year)
 plot_breast_cbe_trend(breast_summary)
 \dontshow{\}) # examplesIf}

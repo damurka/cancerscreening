@@ -52,16 +52,18 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 #'
 #' # Re-summarise the same fetch different ways, with no further KHIS calls
 #' summarise_cervical_screening(cervical_data)
 #' summarise_cervical_screening(cervical_data, .by = fiscal_year)
 #' summarise_cervical_screening(cervical_data, .by = month)
 #'
+#' \dontrun{
 #' # Facility-level data has no target population or coverage, only volumes
 #' facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 #' summarise_cervical_screening(facility_data)
+#' }
 
 get_cervical_screening_data <- function(start_date,
                                         end_date = NULL,

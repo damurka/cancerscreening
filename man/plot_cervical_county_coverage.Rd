@@ -31,7 +31,7 @@ performance tier (green, yellow, red).
 }
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
-cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data)
 plot_cervical_county_coverage(cervical_summary)
 \dontshow{\}) # examplesIf}

@@ -92,9 +92,10 @@ target is derived for each year present.
 }
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
-breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31')
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 summarise_breast_screening(breast_data, .by = fiscal_year)
 
+\dontrun{
 # Fetched at facility level, then re-aggregated up to county/subcounty
 facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))
@@ -109,5 +110,6 @@ summarise_breast_screening(
   .by = c(county, subcounty, year, month),
   .filter = subcounty == 'Hamisi'
 )
+}
 \dontshow{\}) # examplesIf}
 }

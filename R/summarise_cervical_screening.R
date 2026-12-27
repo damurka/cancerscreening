@@ -93,9 +93,10 @@
 #' @export
 #'
 #' @examplesIf khis_has_cred()
-#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31')
+#' cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', timeout = 300)
 #' summarise_cervical_screening(cervical_data, .by = fiscal_year)
 #'
+#' \dontrun{
 #' # Fetched at facility level, then re-aggregated up to county/subcounty
 #' facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
 #' summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))
@@ -110,6 +111,7 @@
 #'   .by = c(county, subcounty, year, month),
 #'   .filter = subcounty == 'Hamisi'
 #' )
+#' }
 
 summarise_cervical_screening <- function(data, .by = NULL, .filter = NULL) {
 

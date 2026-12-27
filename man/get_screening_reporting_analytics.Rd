@@ -35,8 +35,8 @@ screening tool (MOH 745).
 \examples{
 \dontshow{if (khis_has_cred()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 
-# Download screening metric from February 2023 to current date
-data <- get_screening_reporting_analytics(start_date = '2023-02-01')
+# Download screening metric from February to December 2023
+data <- get_screening_reporting_analytics(start_date = '2023-02-01', end_date = '2023-12-31')
 data
 \dontshow{\}) # examplesIf}
 }
