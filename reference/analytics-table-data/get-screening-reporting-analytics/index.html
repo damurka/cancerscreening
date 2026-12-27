@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrieves Reporting Metrics for Screening Tool | cancerscreening</title>
+  <meta name="description" content="get_screening_reporting_analytics() It fetches the reporting metrics for the screening tool (MOH 745).">
+  <link rel="canonical" href="https://cancerscreening.damurka.com/reference/analytics-table-data/get-screening-reporting-analytics/">
+  <meta property="og:title" content="Retrieves Reporting Metrics for Screening Tool | cancerscreening">
+  <meta property="og:description" content="get_screening_reporting_analytics() It fetches the reporting metrics for the screening tool (MOH 745).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cancerscreening.damurka.com/reference/analytics-table-data/get-screening-reporting-analytics/">
+  <meta property="og:site_name" content="cancerscreening">
+  <link rel="alternate" type="text/markdown" href="/reference/analytics-table-data/get-screening-reporting-analytics.md">
+  <link rel="icon" href="/man/figures/logo.png">
+  <script>window.__DOCLY__ = {"title":"cancerscreening","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/cancerscreening","primary":false,"icon":"github"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/cancerscreening/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [MIT](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"1.1.1.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"reference/analytics-table-data/get-screening-reporting-analytics","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}};</script>
+  <script>
+    // Apply the theme (and a collapsed guides sidebar) before first paint so server-rendered pages don't flash.
+    (function () {
+      var c = window.__DOCLY__ || {}, d = document.documentElement, t = null;
+      try { t = localStorage.getItem("docly:theme"); if (localStorage.getItem("docly:sidebar") === "collapsed") d.classList.add("side-collapsed"); } catch (e) {}
+      t = t || c.theme;
+      if (!t || t === "system") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
+    })();
+  </script>
+  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
+   Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
+:root {
+  --accent: #6a42b8; --bg: #fff; --text: #221833; --band: var(--bg);
+  --cervical: #1c7a6f; --breast: #c2255c; --colorectal: #1d6fa5;
+  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 750; --brand-size: 18px;
+  --hero-bg: linear-gradient(120deg, #2c1a4f, #54309a); --hero-text: #fff; --hero-link: #fff;
+  --hero-button: #fff; --hero-button-text: #3b2173; --hero-size: clamp(38px, 4.4vw, 56px);
+}
+:root[data-theme="dark"] {
+  --accent: #b79bf2; --bg: #15111d; --cervical: #5cc9bb; --breast: #f783ac; --colorectal: #74bdeb;
+  --hero-bg: linear-gradient(120deg, #1c1230, #3a2270);
+}
+.brand img { height: 34px; }
+
+/* a line in the three colours under the banner */
+.hero-top { position: relative; }
+.hero-top::after {
+  content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 6px;
+  background: linear-gradient(90deg, var(--cervical) 0 33.4%, var(--breast) 0 66.7%, var(--colorectal) 0);
+}
+
+/* the picture sits on the banner, without a frame */
+.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+/* the three figures, each in its cancer's colour */
+.full-page .facts strong { display: block; font-size: 34px; font-weight: 750; line-height: 1.15; }
+.full-page .fact { border-top-width: 5px; }
+.full-page .fact:nth-child(1) { border-color: var(--cervical); } .full-page .fact:nth-child(1) strong { color: var(--cervical); }
+.full-page .fact:nth-child(2) { border-color: var(--breast); } .full-page .fact:nth-child(2) strong { color: var(--breast); }
+.full-page .fact:nth-child(3) { border-color: var(--colorectal); } .full-page .fact:nth-child(3) strong { color: var(--colorectal); }
+</style>
+  <script>
+    // The site's colours. Those it set only for the light theme get a dark version, in a style before the site's own
+    // CSS, so any dark colour set there wins.
+    (function () {
+      var accent = (window.__DOCLY__ || {}).accentColor, site = document.getElementById("site-css"), d = document.documentElement, css = getComputedStyle(d);
+      if (!accent && !site.textContent) return;
+      var own = site.parentNode.insertBefore(document.createElement("style"), site), theme = d.getAttribute("data-theme");
+      own.textContent = ":root {} :root[data-theme=dark] {}";
+      var light = own.sheet.cssRules[0].style, dark = own.sheet.cssRules[1].style;
+      function read() { return ["--accent", "--bg", "--text"].map(function (name) { return css.getPropertyValue(name).trim(); }); }
+      d.setAttribute("data-theme", "light");
+      site.sheet.disabled = true; var before = read(); site.sheet.disabled = false;
+      if (accent) light.setProperty("--accent", accent);
+      var now = read();
+      d.setAttribute("data-theme", theme);
+      var can = window.CSS && CSS.supports("color", "oklch(from red l c h)");
+      if (now[0] !== before[0]) dark.setProperty("--accent", can ? "oklch(from " + now[0] + " max(l, .74) min(c, .16) h)" : now[0]);
+      if (can && (now[1] !== before[1] || now[2] !== before[2])) {
+        dark.setProperty("--bg", "oklch(from " + now[2] + " .18 min(c, .035) h)");
+        dark.setProperty("--text", "oklch(from " + now[2] + " .93 min(c, .012) h)");
+      }
+    })();
+  </script>
+  
+</head>
+<body>
+  <div id="app" data-ssr="1" data-kind="guide" data-route="reference/analytics-table-data/get-screening-reporting-analytics"><a class="skip-link" href="#docly-main">Skip to content</a>
+      <header class="header header-docs header-named">
+        <div class="header-left">
+          <button class="menu-btn" aria-label="Menu: get_screening_reporting_analytics()" aria-haspopup="dialog" aria-expanded="false" data-action="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round"/></svg><span class="menu-page">get_screening_reporting_analytics()</span></button>
+          <a class="brand" href="/">
+            <img src="/man/figures/logo.png" alt="">
+            <span>cancerscreening</span><span class="tag tag-dev">1.1.1.9000</span>
+          </a>
+          <button class="theme-switch" data-action="theme" role="switch" aria-label="Dark mode"><span class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <div class="header-center">
+          <button class="search-btn" data-action="search" aria-label="Search">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd>
+          </button>
+        </div>
+        <div class="header-right">
+          
+          
+          
+          
+          
+          <a class="header-link header-icon" href="https://github.com/damurka/cancerscreening" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          
+          
+          
+        </div>
+      </header><nav class="subnav" aria-label="Sections"><div class="subnav-main"><a class="subnav-tab" href="/articles/">Articles</a><a class="subnav-tab active" href="/reference/">Reference</a><a class="subnav-tab" href="/about/">About</a><a class="subnav-tab" href="/glossary/" title="What the medical and reporting words in cancerscreening mean, in plain English.">Glossary</a></div><div class="subnav-end"><details class="menu"><summary class="subnav-tab">More<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-pop"><a class="menu-item" href="/changelog/">Changelog</a><div class="menu-sep" role="separator"></div><a class="menu-item" href="/llms.txt">llms.txt</a></div></details><details class="menu"><summary class="subnav-tab">Help<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-pop"><a class="menu-item" href="https://github.com/damurka/cancerscreening/issues" target="_blank" rel="noopener">Report a problem<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5L8 8M12 9.5v3a1 1 0 01-1 1H3.5a1 1 0 01-1-1V5a1 1 0 011-1h3"/></svg></a></div></details></div></nav><nav class="sidebar" id="docly-nav" aria-label="Guides"><div class="side-root" data-current="reference" hidden><ul class="nav-items"><li data-section="@home"><a class="nav-link" href="/"><span class="label">Home</span></a></li><li data-section="articles" data-level="/articles"><a class="nav-link" href="/articles/"><span class="label">Articles</span></a></li><li data-section="reference" data-level="/reference"><a class="nav-link active" href="/reference/"><span class="label">Reference</span></a></li><li data-section="about" data-level="/about"><a class="nav-link" href="/about/"><span class="label">About</span></a></li><li data-section="glossary"><a class="nav-link" href="/glossary/"><span class="label">Glossary</span></a></li><li data-section="@changelog"><a class="nav-link" href="/changelog/"><span class="label">Changelog</span></a></li></ul><ul class="nav-items"><li><a class="nav-link" href="https://github.com/damurka/cancerscreening" target="_blank" rel="noopener"><span class="label">GitHub</span></a></li><li><a class="nav-link" href="https://github.com/damurka/cancerscreening/issues" target="_blank" rel="noopener"><span class="label">Report a problem</span></a></li><li><a class="nav-link" href="/llms.txt"><span class="label">llms.txt</span></a></li></ul></div><div class="side-top"><ul class="nav-items"><li><a class="nav-link" href="/reference/" data-route="reference"><span class="label">Overview</span></a></li></ul><button class="icon-btn side-collapse" data-action="side-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3v10M10 8H2.5M5.5 5L2.5 8l3 3"/></svg></button></div><div class="nav-section static"><ul class="nav-items"><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Cervical cancer screening"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/cervical-cancer-screening/" data-route="reference/cervical-cancer-screening"><span class="label">Cervical cancer screening</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/cervical-cancer-screening/" data-route="reference/cervical-cancer-screening"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/cervical-cancer-screening/get-cervical-screened/" data-route="reference/cervical-cancer-screening/get-cervical-screened"><span class="label">get_cervical_screened()</span></a></li><li><a class="nav-link" href="/reference/cervical-cancer-screening/get-cervical-hiv-screened/" data-route="reference/cervical-cancer-screening/get-cervical-hiv-screened"><span class="label">get_cervical_hiv_screened()</span></a></li><li><a class="nav-link" href="/reference/cervical-cancer-screening/get-cervical-positive/" data-route="reference/cervical-cancer-screening/get-cervical-positive"><span class="label">get_cervical_positive()</span></a></li><li><a class="nav-link" href="/reference/cervical-cancer-screening/get-cervical-treated/" data-route="reference/cervical-cancer-screening/get-cervical-treated"><span class="label">get_cervical_treated()</span></a></li><li><a class="nav-link" href="/reference/cervical-cancer-screening/get-cervical-screening-data/" data-route="reference/cervical-cancer-screening/get-cervical-screening-data"><span class="label">get_cervical_screening_data()</span></a></li><li><a class="nav-link" href="/reference/cervical-cancer-screening/summarise-cervical-screening/" data-route="reference/cervical-cancer-screening/summarise-cervical-screening"><span class="label">summarise_cervical_screening()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Visualizing cervical cancer screening"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/" data-route="reference/visualizing-cervical-cancer-screening"><span class="label">Visualizing cervical cancer screening</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/" data-route="reference/visualizing-cervical-cancer-screening"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-trend/" data-route="reference/visualizing-cervical-cancer-screening/plot-cervical-trend"><span class="label">plot_cervical_trend()</span></a></li><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage/" data-route="reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage"><span class="label">plot_cervical_county_coverage()</span></a></li><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-method-mix/" data-route="reference/visualizing-cervical-cancer-screening/plot-cervical-method-mix"><span class="label">plot_cervical_method_mix()</span></a></li><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-positivity/" data-route="reference/visualizing-cervical-cancer-screening/plot-cervical-positivity"><span class="label">plot_cervical_positivity()</span></a></li><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate/" data-route="reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate"><span class="label">plot_cervical_treatment_rate()</span></a></li><li><a class="nav-link" href="/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county/" data-route="reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county"><span class="label">plot_cervical_treatment_rate_by_county()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Breast cancer screening"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/breast-cancer-screening/" data-route="reference/breast-cancer-screening"><span class="label">Breast cancer screening</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/breast-cancer-screening/" data-route="reference/breast-cancer-screening"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/breast-cancer-screening/get-breast-cbe/" data-route="reference/breast-cancer-screening/get-breast-cbe"><span class="label">get_breast_cbe()</span></a></li><li><a class="nav-link" href="/reference/breast-cancer-screening/get-breast-mammogram/" data-route="reference/breast-cancer-screening/get-breast-mammogram"><span class="label">get_breast_mammogram()</span></a></li><li><a class="nav-link" href="/reference/breast-cancer-screening/get-breast-ultrasound/" data-route="reference/breast-cancer-screening/get-breast-ultrasound"><span class="label">get_breast_ultrasound()</span></a></li><li><a class="nav-link" href="/reference/breast-cancer-screening/get-breast-screening-data/" data-route="reference/breast-cancer-screening/get-breast-screening-data"><span class="label">get_breast_screening_data()</span></a></li><li><a class="nav-link" href="/reference/breast-cancer-screening/summarise-breast-screening/" data-route="reference/breast-cancer-screening/summarise-breast-screening"><span class="label">summarise_breast_screening()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Visualizing breast cancer screening"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/" data-route="reference/visualizing-breast-cancer-screening"><span class="label">Visualizing breast cancer screening</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/" data-route="reference/visualizing-breast-cancer-screening"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend/" data-route="reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend"><span class="label">plot_breast_cbe_trend()</span></a></li><li><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage/" data-route="reference/visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage"><span class="label">plot_breast_cbe_county_coverage()</span></a></li><li><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/plot-breast-mammogram-trend/" data-route="reference/visualizing-breast-cancer-screening/plot-breast-mammogram-trend"><span class="label">plot_breast_mammogram_trend()</span></a></li><li><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/plot-breast-mammogram-county-coverage/" data-route="reference/visualizing-breast-cancer-screening/plot-breast-mammogram-county-coverage"><span class="label">plot_breast_mammogram_county_coverage()</span></a></li><li><a class="nav-link" href="/reference/visualizing-breast-cancer-screening/plot-breast-abnormal-rate/" data-route="reference/visualizing-breast-cancer-screening/plot-breast-abnormal-rate"><span class="label">plot_breast_abnormal_rate()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Colorectal cancer screening"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/colorectal-cancer-screening/" data-route="reference/colorectal-cancer-screening"><span class="label">Colorectal cancer screening</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/colorectal-cancer-screening/" data-route="reference/colorectal-cancer-screening"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/colorectal-cancer-screening/get-colorectal-fobt/" data-route="reference/colorectal-cancer-screening/get-colorectal-fobt"><span class="label">get_colorectal_fobt()</span></a></li><li><a class="nav-link" href="/reference/colorectal-cancer-screening/get-colorectal-colonoscopy/" data-route="reference/colorectal-cancer-screening/get-colorectal-colonoscopy"><span class="label">get_colorectal_colonoscopy()</span></a></li><li><a class="nav-link" href="/reference/colorectal-cancer-screening/get-colorectal-screening-data/" data-route="reference/colorectal-cancer-screening/get-colorectal-screening-data"><span class="label">get_colorectal_screening_data()</span></a></li><li><a class="nav-link" href="/reference/colorectal-cancer-screening/summarise-colorectal-screening/" data-route="reference/colorectal-cancer-screening/summarise-colorectal-screening"><span class="label">summarise_colorectal_screening()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Visualizing colorectal cancer screening"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/visualizing-colorectal-cancer-screening/" data-route="reference/visualizing-colorectal-cancer-screening"><span class="label">Visualizing colorectal cancer screening</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/visualizing-colorectal-cancer-screening/" data-route="reference/visualizing-colorectal-cancer-screening"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend/" data-route="reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend"><span class="label">plot_colorectal_fobt_trend()</span></a></li><li><a class="nav-link" href="/reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-county-coverage/" data-route="reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-county-coverage"><span class="label">plot_colorectal_fobt_county_coverage()</span></a></li><li><a class="nav-link" href="/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate/" data-route="reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate"><span class="label">plot_colorectal_colonoscopy_rate()</span></a></li><li><a class="nav-link" href="/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate-by-county/" data-route="reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate-by-county"><span class="label">plot_colorectal_colonoscopy_rate_by_county()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Download laboratory diagnostic data"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/" data-route="reference/download-laboratory-diagnostic-data"><span class="label">Download laboratory diagnostic data</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/" data-route="reference/download-laboratory-diagnostic-data"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/get-lab-fluid-cytology/" data-route="reference/download-laboratory-diagnostic-data/get-lab-fluid-cytology"><span class="label">get_lab_fluid_cytology()</span></a></li><li><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/get-lab-tissue-histology/" data-route="reference/download-laboratory-diagnostic-data/get-lab-tissue-histology"><span class="label">get_lab_tissue_histology()</span></a></li><li><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/get-lab-bone-marrow/" data-route="reference/download-laboratory-diagnostic-data/get-lab-bone-marrow"><span class="label">get_lab_bone_marrow()</span></a></li><li><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/get-lab-fna/" data-route="reference/download-laboratory-diagnostic-data/get-lab-fna"><span class="label">get_lab_fna()</span></a></li><li><a class="nav-link" href="/reference/download-laboratory-diagnostic-data/get-lab-smears/" data-route="reference/download-laboratory-diagnostic-data/get-lab-smears"><span class="label">get_lab_smears()</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Authorization Credentials"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/authorization-credentials/" data-route="reference/authorization-credentials"><span class="label">Authorization Credentials</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/authorization-credentials/" data-route="reference/authorization-credentials"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/authorization-credentials/khis-login/" data-route="reference/authorization-credentials/khis-login"><span class="label">khis_login()</span></a></li><li><a class="nav-link" href="/reference/authorization-credentials/reexports/" data-route="reference/authorization-credentials/reexports"><span class="label">reexports</span></a></li><li><a class="nav-link" href="/reference/authorization-credentials/cancerscreening-configuration/" data-route="reference/authorization-credentials/cancerscreening-configuration"><span class="label">cancerscreening-configuration</span></a></li></ul></li><li class="nav-tree"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="false" aria-label="Target population"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/target-population/" data-route="reference/target-population"><span class="label">Target population</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/target-population/" data-route="reference/target-population"><span class="label">Overview</span></a></li><li><a class="nav-link" href="/reference/target-population/target-population/" data-route="reference/target-population/target-population"><span class="label">target_population()</span></a></li><li><a class="nav-link" href="/reference/target-population/get-filtered-population/" data-route="reference/target-population/get-filtered-population"><span class="label">get_filtered_population()</span></a></li></ul></li><li class="nav-tree open"><div class="nav-tree-row"><button class="nav-caret" data-action="tree" aria-expanded="true" aria-label="Analytics table data"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="nav-link" href="/reference/analytics-table-data/" data-route="reference/analytics-table-data"><span class="label">Analytics table data</span></a></div><ul class="nav-items sub"><li><a class="nav-link" href="/reference/analytics-table-data/" data-route="reference/analytics-table-data"><span class="label">Overview</span></a></li><li><a class="nav-link active" href="/reference/analytics-table-data/get-screening-reporting-analytics/" data-route="reference/analytics-table-data/get-screening-reporting-analytics"><span class="label">get_screening_reporting_analytics()</span></a></li><li><a class="nav-link" href="/reference/analytics-table-data/get-analytics-formatted/" data-route="reference/analytics-table-data/get-analytics-formatted"><span class="label">get_analytics_formatted()</span></a></li></ul></li></ul></div></nav><div class="side-rail"><button class="icon-btn side-expand" data-action="side-collapse" aria-label="Show sidebar" title="Show sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3v10M6 8h7.5M10.5 5l3 3-3 3"/></svg></button></div><main id="docly-main" tabindex="-1" class="main main-guide">
+      <div class="guide-layout" data-spy-root>
+        <article class="guide" id="guide" data-route="reference/analytics-table-data/get-screening-reporting-analytics">
+          <div class="toc-open"><button class="icon-btn" data-action="toc" aria-expanded="false" aria-controls="docly-toc" aria-label="On this page" title="On this page"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></svg></button></div>
+          <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/reference/">Reference</a><span aria-hidden="true">/</span><a href="/reference/analytics-table-data/">Analytics table data</a></nav>
+          
+          <h1>Retrieves Reporting Metrics for Screening Tool</h1>
+          
+          <div class="sec-actions page-actions">
+        
+        <button class="sec-act" data-action="copy-md" data-ctx="guide:reference/analytics-table-data/get-screening-reporting-analytics"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
+        <button class="sec-act" data-action="view-md" data-ctx="guide:reference/analytics-table-data/get-screening-reporting-analytics"><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x=".7" y=".7" width="18.6" height="12.6" rx="2"/><path d="M4 10V4l2.5 3L9 4v6M14 4v6M11.8 7.8L14 10l2.2-2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>View as Markdown</span></button>
+        <button class="sec-act" data-action="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>Download PDF</span></button>
+        
+      </div>
+          <div class="md guide-body"><p><code>get_screening_reporting_analytics()</code> It fetches the reporting metrics for the screening tool (MOH 745).</p>
+<h2 id="usage"><a class="anchor" href="#usage" aria-hidden="true">#</a>Usage</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3
+4
+5
+6
+7</div><pre class="code-body" data-copy >get_screening_reporting_analytics(
+  start_date,
+  end_date = <span class="tok-kw">NULL</span>,
+  level = c(<span class="tok-str">&quot;country&quot;</span>, <span class="tok-str">&quot;county&quot;</span>, <span class="tok-str">&quot;subcounty&quot;</span>, <span class="tok-str">&quot;ward&quot;</span>, <span class="tok-str">&quot;facility&quot;</span>),
+  organisations = <span class="tok-kw">NULL</span>,
+  ...
+)</pre></div></div><h2 id="arguments"><a class="anchor" href="#arguments" aria-hidden="true">#</a>Arguments</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start_date</code></td>
+<td>The start date to retrieve data. It is required and in the format <code>YYYY-MM-dd</code>.</td>
+</tr>
+<tr>
+<td><code>end_date</code></td>
+<td>The ending date for data retrieval (default is the current date).</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>The desired data granularity: <code>&quot;country&quot;</code> (the default), <code>&quot;county&quot;</code>, <code>&quot;subcounty&quot;</code>, <code>&quot;ward&quot;</code>, or <code>&quot;facility&quot;</code>.</td>
+</tr>
+<tr>
+<td><code>organisations</code></td>
+<td>A list of organization units ids to be filtered.</td>
+</tr>
+<tr>
+<td><code>...</code></td>
+<td>Other options that can be passed onto KHIS API.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="value"><a class="anchor" href="#value" aria-hidden="true">#</a>Value</h2>
+<p>A tibble with the reporting metrics.</p>
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
+<div class="code-card code-inline"><div class="code-head"><div class="title">R</div><button class="code-btn" data-action="copy" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg></button></div><div class="code-scroll"><div class="code-gutter" aria-hidden="true">1
+2
+3</div><pre class="code-body" data-copy ><span class="tok-com"># Download screening metric from February 2023 to current date</span>
+data &lt;- get_screening_reporting_analytics(start_date = <span class="tok-str">&#39;2023-02-01&#39;</span>)
+data</pre></div></div></div>
+          
+          
+          <nav class="pager"><a class="pager-link prev" href="/reference/analytics-table-data/"><span>Previous</span>Analytics table data</a><a class="pager-link next" href="/reference/analytics-table-data/get-analytics-formatted/"><span>Next</span>Retrieves Analytics Table Data from KHIS</a></nav>
+          
+          <footer class="page-footer"><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><path d="M3.6 3.6l2.6 2.6M9.8 9.8l2.6 2.6M12.4 3.6L9.8 6.2M6.2 9.8l-2.6 2.6"/></svg><a href="https://github.com/damurka/cancerscreening/issues" target="_blank" rel="noopener">Report a problem</a></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>See what's new in the <a href="/changelog/">changelog</a>.</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 1.5l1.4 3.6L12 6.5 8.4 7.9 7 11.5 5.6 7.9 2 6.5l3.6-1.4z"/><path d="M12.5 10l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Using an LLM? Read <a href="/llms.txt">llms.txt</a>.</span></li></ul><p class="footer-text">By <a href="/about/authors/">David Kariuki</a> · <a href="/about/license/">MIT</a> license · <a href="/about/citation/">Cite this package</a> · <a href="/about/code-of-conduct/">Code of conduct</a></p><p class="powered-by">Powered by <a href="https://docly.damurka.com" target="_blank" rel="noopener">Docly</a>.</p></footer>
+        </article>
+        <aside class="toc" id="docly-toc"><div class="sticky">
+          <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#usage" data-toc="usage">Usage</a></li><li class="l2"><a href="#arguments" data-toc="arguments">Arguments</a></li><li class="l2"><a href="#value" data-toc="value">Value</a></li><li class="l2"><a href="#examples" data-toc="examples">Examples</a></li></ul>
+        </div></aside>
+      </div></main></div>
+  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
+  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
+  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Signing in…</title>
+</head>
+<body style="font: 15px system-ui, sans-serif; padding: 40px; color: #5a6478">
+  <p id="msg">Finishing sign-in…</p>
+  <script>
+    (function () {
+      var data = { type: "docly-oauth", search: location.search, hash: location.hash };
+      // Some providers set Cross-Origin-Opener-Policy, which drops window.opener;
+      // BroadcastChannel still reaches the docs tab because it's the same origin.
+      try { var bc = new BroadcastChannel("docly-oauth"); bc.postMessage(data); bc.close(); } catch (e) { /* unsupported */ }
+      if (window.opener) { try { window.opener.postMessage(data, location.origin); } catch (e) { /* opener gone */ } }
+      // Drop the code from the address bar and history before closing.
+      history.replaceState(null, "", location.pathname);
+      window.close();
+      document.getElementById("msg").textContent = "Signed in. You can close this window.";
+    })();
+  </script>
+</body>
+</html>

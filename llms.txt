@@ -1,0 +1,137 @@
+# cancerscreening
+
+> An R package that gets cervical, breast and colorectal cancer screening data from the Kenya Health Information System, and charts it against the national targets.
+
+## Overview
+
+- [Kenya's cancer screening data in R](https://cancerscreening.damurka.com/index.md): An R package that gets cervical, breast and colorectal cancer screening data from the Kenya Health Information System, and charts it against the national targets.
+
+## Articles
+
+- [Articles](https://cancerscreening.damurka.com/articles.md)
+- [Get started with cancerscreening](https://cancerscreening.damurka.com/articles/cancerscreening.md)
+
+### Start here
+
+- [Start here](https://cancerscreening.damurka.com/articles/start-here.md)
+- [Sign in](https://cancerscreening.damurka.com/articles/start-here/set-your-credentials.md): Sign in to the Kenya Health Information System from R with a file, a token or a password, and keep them out of your code.
+- [Choose a function](https://cancerscreening.damurka.com/articles/start-here/choose-a-function.md): Which cancerscreening function gives you what, for each kind of cancer, with the columns you get back.
+- [How many people should be screened?](https://cancerscreening.damurka.com/articles/start-here/targets.md): Where each cancer screening target comes from, how it changes from year to year, and how to make one of your own.
+- [Work out coverage](https://cancerscreening.damurka.com/articles/start-here/screening-coverage.md): Turn screening counts into coverage by county, year or quarter, and understand every number in the summary.
+
+### Charts
+
+- [Charts](https://cancerscreening.damurka.com/articles/charts.md)
+- [Cervical charts](https://cancerscreening.damurka.com/articles/charts/cervical-charts.md): Every chart for cervical cancer screening, with the line of code that draws it.
+- [Breast charts](https://cancerscreening.damurka.com/articles/charts/breast-charts.md): Every chart for breast cancer screening, with the line of code that draws it.
+- [Colorectal charts](https://cancerscreening.damurka.com/articles/charts/colorectal-charts.md): Every chart for colorectal cancer screening, with the line of code that draws it.
+
+### More
+
+- [More](https://cancerscreening.damurka.com/articles/more.md)
+- [Laboratory results](https://cancerscreening.damurka.com/articles/more/laboratory.md): Get Kenya's pathology laboratory data for fluids, tissue, fine-needle samples, smears and bone marrow, and sum it up.
+- [Fix a problem](https://cancerscreening.damurka.com/articles/more/problems.md): Answers for when you can't sign in, coverage is missing or over 100%, a chart stops with an error, or the numbers don't match.
+
+## Reference
+
+- [Reference](https://cancerscreening.damurka.com/reference.md)
+
+### Cervical cancer screening
+
+- [Cervical cancer screening](https://cancerscreening.damurka.com/reference/cervical-cancer-screening.md)
+- [Retrieves Cervical Cancer Screening Data](https://cancerscreening.damurka.com/reference/cervical-cancer-screening/get-cervical-screened.md)
+- [Retrieves Cervical Cancer Screening Data on HIV Positive Women](https://cancerscreening.damurka.com/reference/cervical-cancer-screening/get-cervical-hiv-screened.md)
+- [Retrieves Cervical Cancer Screening Data with Positive Results](https://cancerscreening.damurka.com/reference/cervical-cancer-screening/get-cervical-positive.md)
+- [Retrieves Cervical Cancer Precancerous Treatment Data](https://cancerscreening.damurka.com/reference/cervical-cancer-screening/get-cervical-treated.md)
+- [Fetch the Raw Data Behind a Cervical Cancer Screening Summary](https://cancerscreening.damurka.com/reference/cervical-cancer-screening/get-cervical-screening-data.md)
+- [Summarise Cervical Cancer Screening Data Already Fetched](https://cancerscreening.damurka.com/reference/cervical-cancer-screening/summarise-cervical-screening.md)
+
+### Visualizing cervical cancer screening
+
+- [Visualizing cervical cancer screening](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening.md)
+- [Plot Cervical Cancer Screening Volume and Coverage Over Time](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening/plot-cervical-trend.md)
+- [Plot Cervical Cancer Screening Coverage by County](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage.md)
+- [Plot Cervical Cancer Screening Method Mix](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening/plot-cervical-method-mix.md)
+- [Plot Cervical Cancer Screening Positivity Rate](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening/plot-cervical-positivity.md)
+- [Plot Cervical Precancer Treatment Volume and Rate Over Time](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate.md)
+- [Plot Cervical Precancer Treatment Rate by County](https://cancerscreening.damurka.com/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county.md)
+
+### Breast cancer screening
+
+- [Breast cancer screening](https://cancerscreening.damurka.com/reference/breast-cancer-screening.md)
+- [Retrieves Data for Clinical Breast Examinations (CBE) Conducted](https://cancerscreening.damurka.com/reference/breast-cancer-screening/get-breast-cbe.md)
+- [Retrieves Data for Mammograms Conducted](https://cancerscreening.damurka.com/reference/breast-cancer-screening/get-breast-mammogram.md)
+- [Retrieves Data for Breast Ultrasound Conducted](https://cancerscreening.damurka.com/reference/breast-cancer-screening/get-breast-ultrasound.md)
+- [Fetch the Raw Data Behind a Breast Cancer Screening Summary](https://cancerscreening.damurka.com/reference/breast-cancer-screening/get-breast-screening-data.md)
+- [Summarise Breast Cancer Screening Data Already Fetched](https://cancerscreening.damurka.com/reference/breast-cancer-screening/summarise-breast-screening.md)
+
+### Visualizing breast cancer screening
+
+- [Visualizing breast cancer screening](https://cancerscreening.damurka.com/reference/visualizing-breast-cancer-screening.md)
+- [Plot Breast Cancer CBE Screening Volume and Coverage Over Time](https://cancerscreening.damurka.com/reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend.md)
+- [Plot Breast Cancer CBE Screening Coverage by County](https://cancerscreening.damurka.com/reference/visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage.md)
+- [Plot Breast Cancer Mammogram Screening Volume and Coverage Over Time](https://cancerscreening.damurka.com/reference/visualizing-breast-cancer-screening/plot-breast-mammogram-trend.md)
+- [Plot Breast Cancer Mammogram Screening Coverage by County](https://cancerscreening.damurka.com/reference/visualizing-breast-cancer-screening/plot-breast-mammogram-county-coverage.md)
+- [Plot Breast Cancer Screening Abnormal Rate](https://cancerscreening.damurka.com/reference/visualizing-breast-cancer-screening/plot-breast-abnormal-rate.md)
+
+### Colorectal cancer screening
+
+- [Colorectal cancer screening](https://cancerscreening.damurka.com/reference/colorectal-cancer-screening.md)
+- [Retrieves Data for Colorectal Screening Using FOBT](https://cancerscreening.damurka.com/reference/colorectal-cancer-screening/get-colorectal-fobt.md)
+- [Retrieves Data for Colorectal Screening using Colonoscopy](https://cancerscreening.damurka.com/reference/colorectal-cancer-screening/get-colorectal-colonoscopy.md)
+- [Fetch the Raw Data Behind a Colorectal Cancer Screening Summary](https://cancerscreening.damurka.com/reference/colorectal-cancer-screening/get-colorectal-screening-data.md)
+- [Summarise Colorectal Cancer Screening Data Already Fetched](https://cancerscreening.damurka.com/reference/colorectal-cancer-screening/summarise-colorectal-screening.md)
+
+### Visualizing colorectal cancer screening
+
+- [Visualizing colorectal cancer screening](https://cancerscreening.damurka.com/reference/visualizing-colorectal-cancer-screening.md)
+- [Plot Colorectal Cancer FOBT Screening Volume and Coverage Over Time](https://cancerscreening.damurka.com/reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend.md)
+- [Plot Colorectal Cancer FOBT Screening Coverage by County](https://cancerscreening.damurka.com/reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-county-coverage.md)
+- [Plot Colorectal Cancer Colonoscopy Follow-Up Rate Over Time](https://cancerscreening.damurka.com/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate.md)
+- [Plot Colorectal Cancer Colonoscopy Follow-Up Rate by County](https://cancerscreening.damurka.com/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate-by-county.md)
+
+### Download laboratory diagnostic data
+
+- [Download laboratory diagnostic data](https://cancerscreening.damurka.com/reference/download-laboratory-diagnostic-data.md)
+- [Retrieves the Fluid Cytology Data](https://cancerscreening.damurka.com/reference/download-laboratory-diagnostic-data/get-lab-fluid-cytology.md)
+- [Retrieves the Tissue Histology Laboratory Data](https://cancerscreening.damurka.com/reference/download-laboratory-diagnostic-data/get-lab-tissue-histology.md)
+- [Retrieves the Bone Marrow Laboratory Data](https://cancerscreening.damurka.com/reference/download-laboratory-diagnostic-data/get-lab-bone-marrow.md)
+- [Retrieves the Fine-Needle Aspiration Laboratory Data](https://cancerscreening.damurka.com/reference/download-laboratory-diagnostic-data/get-lab-fna.md)
+- [Retrieves the Cytology Smears Laboratory Data](https://cancerscreening.damurka.com/reference/download-laboratory-diagnostic-data/get-lab-smears.md)
+
+### Authorization Credentials
+
+- [Authorization Credentials](https://cancerscreening.damurka.com/reference/authorization-credentials.md)
+- [Log in to the Kenya Health Information System](https://cancerscreening.damurka.com/reference/authorization-credentials/khis-login.md)
+- [Objects exported from other packages](https://cancerscreening.damurka.com/reference/authorization-credentials/reexports.md)
+- [cancerscreening configuration](https://cancerscreening.damurka.com/reference/authorization-credentials/cancerscreening-configuration.md)
+
+### Target population
+
+- [Target population](https://cancerscreening.damurka.com/reference/target-population.md)
+- [Screening Target Populations](https://cancerscreening.damurka.com/reference/target-population/target-population.md)
+- [Filters the Population](https://cancerscreening.damurka.com/reference/target-population/get-filtered-population.md)
+
+### Analytics table data
+
+- [Analytics table data](https://cancerscreening.damurka.com/reference/analytics-table-data.md)
+- [Retrieves Reporting Metrics for Screening Tool](https://cancerscreening.damurka.com/reference/analytics-table-data/get-screening-reporting-analytics.md)
+- [Retrieves Analytics Table Data from KHIS](https://cancerscreening.damurka.com/reference/analytics-table-data/get-analytics-formatted.md)
+
+## About
+
+- [About](https://cancerscreening.damurka.com/about.md)
+- [Authors](https://cancerscreening.damurka.com/about/authors.md)
+- [Citation](https://cancerscreening.damurka.com/about/citation.md): How to cite cancerscreening in your work.
+- [License](https://cancerscreening.damurka.com/about/license.md)
+- [Contributor Covenant Code of Conduct](https://cancerscreening.damurka.com/about/code-of-conduct.md)
+
+## Glossary
+
+- [Glossary](https://cancerscreening.damurka.com/glossary.md): What the medical and reporting words in cancerscreening mean, in plain English.
+
+## Optional
+
+- [Changelog](https://cancerscreening.damurka.com/changelog.md)
+- [Report a problem](https://github.com/damurka/cancerscreening/issues)
+- [Everything in one file](https://cancerscreening.damurka.com/llms-full.txt): these docs as one Markdown file

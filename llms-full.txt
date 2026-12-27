@@ -1,0 +1,4264 @@
+# cancerscreening
+
+Base URL: `https://cancerscreening.damurka.com`
+
+
+# Kenya's cancer screening data in R
+
+An R package that gets cervical, breast and colorectal cancer screening data from the Kenya Health Information System, and charts it against the national targets.
+
+## Who has been screened, and **who hasn't yet**
+
+Get Kenya's cervical, breast and colorectal cancer screening data in R, and chart it against the national targets.
+
+- [Get started](https://cancerscreening.damurka.com/articles/cancerscreening.md)
+- [See the functions](https://cancerscreening.damurka.com/reference.md)
+
+![People to screen each year from 2021 to 2030, in millions. By 2030: 5.6 for breast, 3.7 for colorectal and 2.0 for cervical cancer](https://cancerscreening.damurka.com/images/targets.svg)
+
+## How many people to screen in 2030
+
+- **2.0 million** women aged 25 to 49, for cervical cancer
+- **5.6 million** women aged 25 to 74, for a breast examination
+- **3.7 million** people aged 45 to 75, for colorectal cancer
+
+These come from the package's own target functions, which use Kenya's census projections with WHO and national screening goals. [How they're worked out](https://cancerscreening.damurka.com/articles/start-here/targets.md)
+
+## From data to a chart
+
+#### Cervical
+
+```r
+data <- get_cervical_screening_data("2020-01-01", "2025-12-31")
+by_year <- summarise_cervical_screening(data, .by = year)
+
+plot_cervical_trend(by_year)
+```
+
+![Screening coverage by year as a line against the target, with the number of women screened as bars](https://cancerscreening.damurka.com/images/cervical.png)
+
+This is example data, so don't quote it. [See every cervical chart](https://cancerscreening.damurka.com/articles/charts/cervical-charts.md)
+
+#### Breast
+
+```r
+data <- get_breast_screening_data("2021-01-01", "2025-12-31")
+by_year <- summarise_breast_screening(data, .by = year)
+
+plot_breast_cbe_trend(by_year)
+```
+
+![Breast examination coverage by year as a line against the target, with the number of women screened as bars](https://cancerscreening.damurka.com/images/breast.png)
+
+This is example data, so don't quote it. [See every breast chart](https://cancerscreening.damurka.com/articles/charts/breast-charts.md)
+
+#### Colorectal
+
+```r
+data <- get_colorectal_screening_data("2021-01-01", "2025-12-31")
+by_year <- summarise_colorectal_screening(data, .by = year)
+
+plot_colorectal_fobt_trend(by_year)
+```
+
+![Stool test coverage by year as a line against the target, with the number of people screened as bars](https://cancerscreening.damurka.com/images/colorectal.png)
+
+This is example data, so don't quote it. [See every colorectal chart](https://cancerscreening.damurka.com/articles/charts/colorectal-charts.md)
+
+## Start in a minute
+
+### 1. Install it
+```r
+install.packages("pak")
+pak::pak("damurka/cancerscreening")
+
+library(cancerscreening)
+```
+
+### 2. See who should be screened
+This works without an account.
+
+```r
+targets <- get_cervical_target_population(2030, level = "county")
+
+head(targets[order(-targets$target), ], 5)
+```
+
+```output
+# A tibble: 5 × 3
+  country county        target
+  <chr>   <fct>          <dbl>
+1 Kenya   Nairobi City 197292.
+2 Kenya   Kiambu       112146.
+3 Kenya   Nakuru        99596.
+4 Kenya   Kakamega      75999.
+5 Kenya   Bungoma       69804.
+```
+
+### 3. Sign in for the screening data
+You need an account on the [Kenya Health Information System](https://hiskenya.dha.go.ke).
+
+```r
+khis_login(config_path = "path/to/secret.json")
+```
+
+[Other ways to sign in](https://cancerscreening.damurka.com/articles/start-here/set-your-credentials.md)
+
+## Read more
+
+- [Choose a function](https://cancerscreening.damurka.com/articles/start-here/choose-a-function.md): Which one gives you what.
+- [The targets](https://cancerscreening.damurka.com/articles/start-here/targets.md): Who should be screened, and why it changes.
+- [Work out coverage](https://cancerscreening.damurka.com/articles/start-here/screening-coverage.md): By county, year or quarter.
+- [Laboratory results](https://cancerscreening.damurka.com/articles/more/laboratory.md): Fluids, tissue, smears and more.
+- [Fix a problem](https://cancerscreening.damurka.com/articles/more/problems.md): Coverage over 100%, and other surprises.
+- [khisr](https://khisr.damurka.com): The package underneath, for any DHIS2 data.
+
+
+# Articles
+
+
+- [Get started with cancerscreening](https://cancerscreening.damurka.com/articles/cancerscreening.md)
+
+## Start here
+
+- [Sign in](https://cancerscreening.damurka.com/articles/start-here/set-your-credentials.md): Sign in to the Kenya Health Information System from R with a file, a token or a password, and keep them out of your code.
+- [Choose a function](https://cancerscreening.damurka.com/articles/start-here/choose-a-function.md): Which cancerscreening function gives you what, for each kind of cancer, with the columns you get back.
+- [How many people should be screened?](https://cancerscreening.damurka.com/articles/start-here/targets.md): Where each cancer screening target comes from, how it changes from year to year, and how to make one of your own.
+- [Work out coverage](https://cancerscreening.damurka.com/articles/start-here/screening-coverage.md): Turn screening counts into coverage by county, year or quarter, and understand every number in the summary.
+
+## Charts
+
+- [Cervical charts](https://cancerscreening.damurka.com/articles/charts/cervical-charts.md): Every chart for cervical cancer screening, with the line of code that draws it.
+- [Breast charts](https://cancerscreening.damurka.com/articles/charts/breast-charts.md): Every chart for breast cancer screening, with the line of code that draws it.
+- [Colorectal charts](https://cancerscreening.damurka.com/articles/charts/colorectal-charts.md): Every chart for colorectal cancer screening, with the line of code that draws it.
+
+## More
+
+- [Laboratory results](https://cancerscreening.damurka.com/articles/more/laboratory.md): Get Kenya's pathology laboratory data for fluids, tissue, fine-needle samples, smears and bone marrow, and sum it up.
+- [Fix a problem](https://cancerscreening.damurka.com/articles/more/problems.md): Answers for when you can't sign in, coverage is missing or over 100%, a chart stops with an error, or the numbers don't match.
+
+
+# Get started with cancerscreening
+
+
+cancerscreening gets Kenya's cervical, breast and colorectal cancer screening data, and compares it with the national targets.
+
+## 1. See the targets
+
+This works without an account. It's how many women should be screened for cervical cancer in 2026:
+
+``` r
+library(cancerscreening)
+get_cervical_target_population(2026)
+#> # A tibble: 1 × 2
+#>   country   target
+#>   <chr>      <dbl>
+#> 1 Kenya   2019812.
+```
+
+For each county:
+
+``` r
+get_cervical_target_population(2026, level = "county")
+#> # A tibble: 47 × 3
+#>    country county       target
+#>    <chr>   <fct>         <dbl>
+#>  1 Kenya   Mombasa      58945.
+#>  2 Kenya   Kwale        32786.
+#>  3 Kenya   Kilifi       56385.
+#>  4 Kenya   Tana River   11471.
+#>  5 Kenya   Lamu          6135.
+#>  6 Kenya   Taita-Taveta 12544.
+#>  7 Kenya   Garissa      33801.
+#>  8 Kenya   Wajir        32713.
+#>  9 Kenya   Mandera      35901.
+#> 10 Kenya   Marsabit     18356.
+#> # ℹ 37 more rows
+```
+
+The numbers come from the census projections in the kpp2019 package. The ages come from Kenya's [screening guidelines of 2024](https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf).
+
+## 2. Sign in
+
+The screening data is on the Kenya Health Information System (KHIS), so you need an account there. Put your details in a file:
+
+``` json
+{
+  "credentials": {
+    "username": "your-username",
+    "password": "your-password"
+  }
+}
+```
+
+Then:
+
+``` r
+khis_login(config_path = "path/to/secret.json")
+```
+
+## 3. Get the data
+
+``` r
+cervical <- get_cervical_screening_data(
+  "2024-01-01", "2024-12-31",
+  level = "county"
+)
+```
+
+This has the women screened, those with a positive result, those treated, and the target.
+
+## 4. Sum it up, and draw it
+
+``` r
+by_county <- summarise_cervical_screening(cervical)
+by_county
+
+plot_cervical_county_coverage(by_county)
+```
+
+You can sum it up again without asking KHIS:
+
+``` r
+summarise_cervical_screening(cervical, .by = c(county, fiscal_year))
+```
+
+## The other cancers
+
+They work the same way:
+
+| Cancer | Get | Sum up | Draw |
+|:-------|:----|:-------|:-----|
+| Cervical | [`get_cervical_screening_data()`](../reference/cervical-cancer-screening/get-cervical-screening-data.md) | [`summarise_cervical_screening()`](../reference/cervical-cancer-screening/summarise-cervical-screening.md) | [`plot_cervical_trend()`](../reference/visualizing-cervical-cancer-screening/plot-cervical-trend.md) |
+| Breast | [`get_breast_screening_data()`](../reference/breast-cancer-screening/get-breast-screening-data.md) | [`summarise_breast_screening()`](../reference/breast-cancer-screening/summarise-breast-screening.md) | [`plot_breast_cbe_trend()`](../reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend.md) |
+| Colorectal | [`get_colorectal_screening_data()`](../reference/colorectal-cancer-screening/get-colorectal-screening-data.md) | [`summarise_colorectal_screening()`](../reference/colorectal-cancer-screening/summarise-colorectal-screening.md) | [`plot_colorectal_fobt_trend()`](../reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend.md) |
+
+For one kind of number, such as mammograms or laboratory results, there's a function of its own. The guides at <https://cancerscreening.damurka.com> list them all.
+
+
+# Start here
+
+
+- [Sign in](https://cancerscreening.damurka.com/articles/start-here/set-your-credentials.md)
+- [Choose a function](https://cancerscreening.damurka.com/articles/start-here/choose-a-function.md)
+- [How many people should be screened?](https://cancerscreening.damurka.com/articles/start-here/targets.md)
+- [Work out coverage](https://cancerscreening.damurka.com/articles/start-here/screening-coverage.md)
+
+
+# Sign in
+
+Sign in to the Kenya Health Information System from R with a file, a token or a password, and keep them out of your code.
+
+The screening data is on the [Kenya Health Information System](https://hiskenya.dha.go.ke), or KHIS. You need an account there. The [targets](https://cancerscreening.damurka.com/articles/start-here/targets.md) work without one.
+
+#### A file (best)
+
+Your password stays out of your code.
+
+### 1. Make a file called secret.json
+
+```json {secret.json}
+{
+  "credentials": {
+    "username": "your-username",
+    "password": "your-password"
+  }
+}
+```
+
+### 2. Tell the package where it is
+
+```r
+library(cancerscreening)
+khis_login(config_path = "path/to/secret.json")
+```
+
+#### A token
+
+A token is a password for scripts. You can turn it off without changing your own, so it's best for a report that runs by itself.
+
+Make one in your KHIS account settings, then:
+
+```r
+khis_login(token = "d2pat_...")
+```
+
+You can also put it in the file, as `"token"`, in place of the name and password.
+
+#### In the code
+
+Fine for a quick try. Take it out before you share the file.
+
+```r
+khis_login(username = "your-username", password = "your-password")
+```
+
+> **Don't put secret.json on GitHub**
+>
+> Anyone who finds it can sign in as you. In a project that uses Git, add it to `.gitignore`:
+>
+> ```r
+> usethis::use_git_ignore("secret.json")
+> ```
+
+You sign in once each time you start R.
+
+## Check that it worked
+
+[`khis_login()`](../../reference/authorization-credentials/khis-login.md) stops with a message if the details are wrong. To see who you're signed in as:
+
+```r
+khis_has_cred()
+khis_username()
+```
+
+With a token, [`khis_username()`](../../reference/authorization-credentials/reexports.md) gives you nothing. That's normal.
+
+## Sign out
+
+```r
+khis_cred_clear()
+```
+
+**Stay on one version of KHIS**
+
+KHIS is upgraded now and then. To keep asking the same version:
+
+```r
+khis_login(config_path = "path/to/secret.json", api_version = "40")
+```
+
+**Use another DHIS2 server**
+
+This package looks for KHIS's own IDs, so another server will give you empty or wrong tables. Use [khisr](https://khisr.damurka.com) for those.
+
+For a copy of KHIS, such as a training server, use [`khis_cred()`](../../reference/authorization-credentials/reexports.md) and give the address:
+
+```r
+khis_cred(config_path = "path/to/secret.json", server = "https://training.example.org")
+```
+
+
+# Choose a function
+
+Which cancerscreening function gives you what, for each kind of cancer, with the columns you get back.
+
+Most work goes through three steps:
+
+```mermaid
+flowchart LR
+  A[Get<br>get_…_screening_data] --> B[Sum up<br>summarise_…_screening]
+  B --> C[Draw<br>plot_…]
+```
+
+You get the data once. Then you can sum it up and draw it in as many ways as you like, without asking the server again.
+
+#### Cervical
+
+| You want | Use |
+|---|---|
+| Everything, ready to sum up | [`get_cervical_screening_data()`](../../reference/cervical-cancer-screening/get-cervical-screening-data.md) |
+| Women screened | [`get_cervical_screened()`](../../reference/cervical-cancer-screening/get-cervical-screened.md) |
+| Women with a positive result | [`get_cervical_positive()`](../../reference/cervical-cancer-screening/get-cervical-positive.md) |
+| Women treated | [`get_cervical_treated()`](../../reference/cervical-cancer-screening/get-cervical-treated.md) |
+| Women living with HIV | [`get_cervical_hiv_screened()`](../../reference/cervical-cancer-screening/get-cervical-hiv-screened.md) |
+| The target | [`get_cervical_target_population()`](../../reference/target-population/target-population.md) |
+
+#### Breast
+
+| You want | Use |
+|---|---|
+| Everything, ready to sum up | [`get_breast_screening_data()`](../../reference/breast-cancer-screening/get-breast-screening-data.md) |
+| Breast examinations | [`get_breast_cbe()`](../../reference/breast-cancer-screening/get-breast-cbe.md) |
+| Mammograms | [`get_breast_mammogram()`](../../reference/breast-cancer-screening/get-breast-mammogram.md) |
+| Ultrasounds | [`get_breast_ultrasound()`](../../reference/breast-cancer-screening/get-breast-ultrasound.md) |
+| The targets | [`get_breast_cbe_target_population()`](../../reference/target-population/target-population.md), [`get_breast_mammogram_target_population()`](../../reference/target-population/target-population.md) |
+
+Ultrasound has no target, because the national guidelines don't use it to screen everybody.
+
+#### Colorectal
+
+| You want | Use |
+|---|---|
+| Everything, ready to sum up | [`get_colorectal_screening_data()`](../../reference/colorectal-cancer-screening/get-colorectal-screening-data.md) |
+| Stool tests | [`get_colorectal_fobt()`](../../reference/colorectal-cancer-screening/get-colorectal-fobt.md) |
+| Colonoscopies | [`get_colorectal_colonoscopy()`](../../reference/colorectal-cancer-screening/get-colorectal-colonoscopy.md) |
+| The target | [`get_colorectal_target_population()`](../../reference/target-population/target-population.md) |
+
+#### Laboratory
+
+| You want | Use |
+|---|---|
+| Fluids, such as urine | [`get_lab_fluid_cytology()`](../../reference/download-laboratory-diagnostic-data/get-lab-fluid-cytology.md) |
+| Tissue | [`get_lab_tissue_histology()`](../../reference/download-laboratory-diagnostic-data/get-lab-tissue-histology.md) |
+| Fine-needle samples | [`get_lab_fna()`](../../reference/download-laboratory-diagnostic-data/get-lab-fna.md) |
+| Smears | [`get_lab_smears()`](../../reference/download-laboratory-diagnostic-data/get-lab-smears.md) |
+| Bone marrow | [`get_lab_bone_marrow()`](../../reference/download-laboratory-diagnostic-data/get-lab-bone-marrow.md) |
+
+[More on laboratory data](https://cancerscreening.damurka.com/articles/more/laboratory.md)
+
+## They all ask the same things
+
+``` r
+get_cervical_screened(
+  start_date = "2024-01-01",
+  end_date = "2024-12-31",
+  level = "county"
+)
+```
+
+Here is what each part means:
+
+| You give | What it means | If you leave it out |
+|---|---|---|
+| `start_date` | The first day | You have to give it |
+| `end_date` | The last day | Today |
+| `level` | `"country"`, `"county"`, `"subcounty"`, `"ward"` or `"facility"` | The whole country |
+| `organisations` | The IDs of the places you want | Everywhere |
+
+## They give the same columns
+
+| Column | What's in it |
+|---|---|
+| `country`, `county`, `subcounty`, … | The place, down to your level |
+| `period`, `month`, `quarter`, `year` | When |
+| `fiscal_year` | Kenya's financial year, July to June |
+| `age_group` | Such as `25-49` |
+| `element` | The test, the result or the treatment |
+| `category` | Why, such as a first test or a repeat |
+| `value` | How many |
+
+A function leaves out the columns it doesn't need.
+
+> **quarter follows the financial year**
+>
+> `Q1` is July to September, not January to March.
+
+## Only some places
+
+First, find the ID:
+
+``` r
+get_organisation_units(metadata_filter("name", "ilike", "nakuru"))
+```
+
+Then give it in `organisations`:
+
+``` r
+get_cervical_screened(
+  "2024-01-01", "2024-12-31",
+  level = "facility",
+  organisations = "the-id-you-found"
+)
+```
+
+## Who sent in their reports?
+
+Screening is reported on a form called MOH 745. To see how many clinics sent it:
+
+``` r
+get_screening_reporting_analytics("2024-01-01", "2024-12-31", level = "county")
+```
+
+Look at this before you compare counties. A county with few reports looks as if it screened few people.
+
+
+# How many people should be screened?
+
+Where each cancer screening target comes from, how it changes from year to year, and how to make one of your own.
+
+A target is how many people should be screened in a year. You don't need an account for these functions: they work without the internet.
+
+``` r
+library(cancerscreening)
+get_cervical_target_population(2025)
+```
+
+```output
+# A tibble: 1 × 2
+  country   target
+  <chr>      <dbl>
+1 Kenya   1783454.
+```
+
+## Who is in each target
+
+| Test | Who | Function |
+|---|---|---|
+| Cervical cancer | Women aged 25 to 49 | [`get_cervical_target_population()`](../../reference/target-population/target-population.md) |
+| Breast examination | Women aged 25 to 74 | [`get_breast_cbe_target_population()`](../../reference/target-population/target-population.md) |
+| Mammogram | Women aged 40 to 74 | [`get_breast_mammogram_target_population()`](../../reference/target-population/target-population.md) |
+| Colorectal cancer | Everyone aged 45 to 75 | [`get_colorectal_target_population()`](../../reference/target-population/target-population.md) |
+
+The numbers come from Kenya's census projections, in the [kpp2019](https://kpp2019.damurka.com) package. The ages come from Kenya's [screening guidelines of 2024](https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf).
+
+## How they change
+
+![Lines from 2021 to 2030. Cervical steps once, from 1.8 to 2.0 million. Breast examination rises from 0.5 to 5.6 million, colorectal from 0.3 to 3.7 million and mammogram from 0.2 to 2.6 million](</vignettes/articles/figure/targets/unnamed-chunk-3-1.png>)
+
+#### Cervical
+
+A woman needs a test every five years. So each year's target is a fifth of all women aged 25 to 49:
+
+$$
+\text{target} = \frac{\text{women aged 25 to 49}}{5}
+$$
+
+It uses the population of 2025 for every year up to 2025, and of 2030 for every year after. So it changes only once:
+
+``` r
+get_cervical_target_population(2025)$target
+```
+
+```output
+[1] 1783454
+```
+
+``` r
+get_cervical_target_population(2026)$target
+```
+
+```output
+[1] 2019812
+```
+
+``` r
+get_cervical_target_population(2030)$target
+```
+
+```output
+[1] 2019812
+```
+
+#### Breast and colorectal
+
+These programmes are still growing. Each year's target is a bigger share of the people who could be screened: 5% in 2021, up to 42% in 2030.
+
+``` r
+get_colorectal_target_population(2021)$target
+```
+
+```output
+    2021 
+318101.4
+```
+
+``` r
+get_colorectal_target_population(2030)$target
+```
+
+```output
+   2030 
+3741566
+```
+
+> **Coverage can fall while screening grows**
+>
+> Breast and colorectal targets rise fast. If you screen 10% more people but the target grows by 30%, your coverage goes down.
+
+## For each county
+
+``` r
+get_cervical_target_population(2026, level = "county") |>
+  arrange(desc(target)) |>
+  head()
+```
+
+```output
+# A tibble: 6 × 3
+  country county        target
+  <chr>   <fct>          <dbl>
+1 Kenya   Nairobi City 197292.
+2 Kenya   Kiambu       112146.
+3 Kenya   Nakuru        99596.
+4 Kenya   Kakamega      75999.
+5 Kenya   Bungoma       69804.
+6 Kenya   Meru          61496.
+```
+
+There are no targets for sub-counties, wards or clinics, because the projections stop at counties.
+
+## Make your own
+
+[`get_filtered_population()`](../../reference/target-population/get-filtered-population.md) takes any ages. Women aged 30 to 49, for each county:
+
+``` r
+get_filtered_population(
+  year = 2026,
+  min_age = 30,
+  max_age = 50,
+  pop_sex = "female",
+  level = "county"
+) |>
+  head(3)
+```
+
+```output
+# A tibble: 3 × 3
+  country county   target
+  <chr>   <fct>     <dbl>
+1 Kenya   Mombasa 204706.
+2 Kenya   Kwale    97345.
+3 Kenya   Kilifi  184174.
+```
+
+To screen each of them once every three years, divide by three:
+
+``` r
+get_filtered_population(2026, min_age = 30, max_age = 50, pop_sex = "female", modifier = 1 / 3)
+```
+
+```output
+# A tibble: 1 × 2
+  country   target
+  <chr>      <dbl>
+1 Kenya   2228393.
+```
+
+> **Ages come in fives**
+>
+> The projections group people as 25 to 29, 30 to 34 and so on. Start and end on one of those, or you won't get the ages you expect.
+
+## Which years can I use?
+
+Projections go from 2020 to 2035. A year outside that gives you the nearest one, without a message. For breast and colorectal, the share stops growing in 2030.
+
+
+# Work out coverage
+
+Turn screening counts into coverage by county, year or quarter, and understand every number in the summary.
+
+Coverage is the people you screened, as a share of the people you should have:
+
+$$
+\text{coverage} = \frac{\text{people screened}}{\text{people who should be screened}}
+$$
+
+### 1. Get the data once
+
+```r
+cervical <- get_cervical_screening_data(
+  "2024-01-01", "2024-12-31",
+  level = "county"
+)
+```
+
+### 2. Sum it up
+
+``` r
+by_county <- summarise_cervical_screening(cervical)
+
+select(by_county, county, target, total_screened, coverage)
+```
+
+```output
+# A tibble: 3 × 4
+  county target total_screened coverage
+  <chr>   <dbl>          <dbl>    <dbl>
+1 Nyeri  30445.          12036    0.395
+2 Nakuru 85664.          32094    0.375
+3 Kisumu 45230.          26078    0.577
+```
+
+A coverage of 0.5 means half of the women who should be screened that year were.
+
+> **Example data**
+>
+> The numbers on this page are made up, for three counties. Don't quote them.
+
+## Ask in other ways
+
+`.by` says how to split it. You don't get the data again:
+
+#### By quarter
+
+``` r
+summarise_cervical_screening(cervical, .by = c(county, quarter)) |>
+  select(county, quarter, months, total_screened, coverage) |>
+  head(4)
+```
+
+```output
+# A tibble: 4 × 5
+  county quarter months total_screened coverage
+  <chr>  <chr>    <int>          <dbl>    <dbl>
+1 Nyeri  Q3           3           2601    0.342
+2 Nyeri  Q4           3           2872    0.377
+3 Nyeri  Q1           3           3145    0.413
+4 Nyeri  Q2           3           3418    0.449
+```
+
+`Q1` is July to September, the start of Kenya's financial year.
+
+#### By financial year
+
+``` r
+summarise_cervical_screening(cervical, .by = c(county, fiscal_year)) |>
+  select(county, fiscal_year, months, total_screened, coverage) |>
+  head(4)
+```
+
+```output
+# A tibble: 4 × 5
+  county fiscal_year months total_screened coverage
+  <chr>  <chr>        <int>          <dbl>    <dbl>
+1 Nyeri  2023/2024        6           5473    0.360
+2 Nyeri  2024/2025        6           6563    0.431
+3 Nakuru 2023/2024        6          14595    0.341
+4 Nakuru 2024/2025        6          17499    0.409
+```
+
+#### One county
+
+``` r
+summarise_cervical_screening(cervical, .filter = county == "Nyeri", .by = c(county, year)) |>
+  select(county, year, total_screened, coverage)
+```
+
+```output
+# A tibble: 1 × 4
+  county  year total_screened coverage
+  <chr>  <int>          <dbl>    <dbl>
+1 Nyeri   2024          12036    0.395
+```
+
+> **Part of a year is fine**
+>
+> Look at `months`. For three months of data, the target is three twelfths of the year's. So a quarter's coverage and a year's can be compared.
+
+> **Name the county in .by**
+>
+> `.by = year` alone gives one number for all of Kenya. If you only got some counties, they're compared with the whole country's target, and coverage looks far too low.
+
+## What else is in the summary?
+
+| Column | What it tells you |
+|---|---|
+| `via_prop`, `hpv_prop`, `pap_prop` | Which test was used, as a share of all tests |
+| `via_positivity`, `hpv_positivity`, `pap_positivity` | How many tests of each kind were positive |
+| `total_treated` | Women treated |
+| `treatment_rate` | Women treated, for each one with a positive VIA |
+| `thermoablation_prop`, `cryotherapy_prop`, `leep_prop` | How they were treated |
+
+Positive results are usually 5 to 10% for VIA, 5 to 25% for HPV, and 1 to 5% for Pap smears. Far outside that, check how tests are being read or reported.
+
+## Breast and colorectal
+
+They work the same way.
+
+#### Breast
+
+```r
+breast <- get_breast_screening_data("2024-01-01", "2024-12-31", level = "county")
+summarise_breast_screening(breast)
+```
+
+Examinations and mammograms are for different ages, so each has its own target and its own coverage.
+
+#### Colorectal
+
+```r
+colorectal <- get_colorectal_screening_data("2024-01-01", "2024-12-31", level = "county")
+summarise_colorectal_screening(colorectal)
+```
+
+Coverage is for stool tests. A colonoscopy comes after a positive one, so it's shown as a share of those.
+
+## Do it by hand
+
+When you need a different age group or target:
+
+```r
+library(dplyr)
+
+target <- get_cervical_target_population(2024, level = "county")
+
+screened <- get_cervical_screened("2024-01-01", "2024-12-31", level = "county") |>
+  filter(age_group == "25-49") |>
+  summarise(screened = sum(value, na.rm = TRUE), .by = county)
+
+target |>
+  left_join(screened, by = "county") |>
+  mutate(coverage = screened / target)
+```
+
+KHIS and the census don't always write a county the same way. After joining, look for counties with no number. The summary functions match them for you.
+
+## Draw it
+
+``` r
+plot_cervical_county_coverage(by_county)
+```
+
+![Bars of coverage for three example counties, sorted from low to high](</vignettes/articles/figure/screening-coverage/unnamed-chunk-6-1.png>)
+
+[Every cervical chart](https://cancerscreening.damurka.com/articles/charts/cervical-charts.md) · [Breast](https://cancerscreening.damurka.com/articles/charts/breast-charts.md) · [Colorectal](https://cancerscreening.damurka.com/articles/charts/colorectal-charts.md)
+
+
+# Charts
+
+
+- [Cervical charts](https://cancerscreening.damurka.com/articles/charts/cervical-charts.md)
+- [Breast charts](https://cancerscreening.damurka.com/articles/charts/breast-charts.md)
+- [Colorectal charts](https://cancerscreening.damurka.com/articles/charts/colorectal-charts.md)
+
+
+# Cervical charts
+
+Every chart for cervical cancer screening, with the line of code that draws it.
+
+cancerscreening has six `plot_cervical_*()` functions, all built on the
+output of [`summarise_cervical_screening()`](../../reference/cervical-cancer-screening/summarise-cervical-screening.md), for tracking Kenya's progress
+against the WHO 90-70-90 cervical cancer elimination targets: 70% of
+eligible women screened, 90% of screen-positive women treated. This
+article shows each chart alongside the code that produces it.
+
+> **Example data**
+>
+> The charts here show example data, so this page can be built without signing in. Don't quote them as Kenya's figures.
+
+## Get the data
+
+Log in once per session, then fetch once with [`get_cervical_screening_data()`](../../reference/cervical-cancer-screening/get-cervical-screening-data.md)
+and shape it with [`summarise_cervical_screening()`](../../reference/cervical-cancer-screening/summarise-cervical-screening.md) -- over time for one
+place, or across counties for one year. Because the fetch and the shaping
+are separate steps, you can reshape the same fetch as many ways as you
+like (a different `.by`, say) without re-downloading from KHIS:
+
+``` r
+khis_login(config_path = "path/to/credentials.json")
+
+# fetch once, 2020-2025
+cervical_data <- get_cervical_screening_data("2020-01-01", "2025-12-31")
+
+# national, one row per year
+national <- summarise_cervical_screening(cervical_data, .by = year)
+
+# every county, one row each, for the whole range fetched
+by_county_data <- get_cervical_screening_data("2025-01-01", "2025-12-31", level = "county")
+by_county <- summarise_cervical_screening(by_county_data)
+```
+
+`national` comes back with one row per year and 28 columns -- screening
+volume, coverage, method mix, positivity and treatment, all in one tibble:
+
+```output
+# A tibble: 6 × 12
+   year  target total_screened coverage treatment_rate total_treated via_prop
+  <int>   <dbl>          <dbl>    <dbl>          <dbl>         <dbl>    <dbl>
+1  2020 1783454         214537     0.12           0.28          1031     0.88
+2  2021 1783454         388860     0.22           0.24          2290     0.93
+3  2022 1783454         509933     0.29           0.29          4129     0.92
+4  2023 1783454         583126     0.33           0.44          6302     0.92
+5  2024 1783454         780510     0.44           0.45          7865     0.92
+6  2025 1783454         842330     0.48           0.52          9120     0.9 
+# ℹ 5 more variables: hpv_prop <dbl>, pap_prop <dbl>, via_positivity <dbl>,
+#   hpv_positivity <dbl>, pap_positivity <dbl>
+```
+
+## Coverage over time
+
+[`plot_cervical_trend()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-trend.md) draws coverage as a line against the 70% target,
+with screening volume as bars kept in a low band underneath -- so a busy
+period's bar can never be mistaken for one that hit the target. It needs a
+`coverage` column, so `data` must come from `level = "country"` or
+`"county"`, aggregated to a single place over time.
+
+``` r
+plot_cervical_trend(national)
+```
+
+![plot of chunk unnamed-chunk-5](https://cancerscreening.damurka.com/vignettes/articles/figure/cervical-charts/unnamed-chunk-5-1.png)
+
+The target and the bars' headroom are both adjustable:
+
+``` r
+plot_cervical_trend(national, target = 0.80, bar_height = 0.5)
+```
+
+## Coverage by county
+
+[`plot_cervical_county_coverage()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage.md) shows every county's coverage for one
+year, sorted low to high and colour-coded by performance tier against the
+70% target. It needs `county` and `coverage` columns, at `level = "county"`.
+
+``` r
+plot_cervical_county_coverage(by_county)
+```
+
+![plot of chunk unnamed-chunk-7](https://cancerscreening.damurka.com/vignettes/articles/figure/cervical-charts/unnamed-chunk-7-1.png)
+
+`year` picks which year to plot (defaulting to the most recent present),
+and `green`/`yellow` move the tier cut-offs:
+
+``` r
+plot_cervical_county_coverage(by_county, year = 2024, green = 0.75, yellow = 0.50)
+```
+
+## Screening method mix
+
+[`plot_cervical_method_mix()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-method-mix.md) draws a 100% stacked bar of which method --
+VIA, HPV or Pap Smear -- did the screening each period. Unlike coverage,
+it needs no target population, so it works at any `level`, as long as
+`data` is aggregated to a single place over time.
+
+``` r
+plot_cervical_method_mix(national)
+```
+
+![plot of chunk unnamed-chunk-9](https://cancerscreening.damurka.com/vignettes/articles/figure/cervical-charts/unnamed-chunk-9-1.png)
+
+## Positivity rate
+
+[`plot_cervical_positivity()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-positivity.md) draws positivity rate for each method as
+three lines -- useful for spotting a method whose positive-call rate is
+drifting. Also level-independent, like the method mix chart.
+
+``` r
+plot_cervical_positivity(national)
+```
+
+![plot of chunk unnamed-chunk-10](https://cancerscreening.damurka.com/vignettes/articles/figure/cervical-charts/unnamed-chunk-10-1.png)
+
+## Treatment rate over time
+
+[`plot_cervical_treatment_rate()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate.md) is the treatment-side counterpart to
+[`plot_cervical_trend()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-trend.md): treatment rate as a line against the 90% target,
+with the number of women treated as bars underneath. It also needs no
+target population -- `treatment_rate` is treated divided by VIA-positive,
+not compared against a population estimate.
+
+``` r
+plot_cervical_treatment_rate(national)
+```
+
+![plot of chunk unnamed-chunk-11](https://cancerscreening.damurka.com/vignettes/articles/figure/cervical-charts/unnamed-chunk-11-1.png)
+
+## Treatment rate by county
+
+[`plot_cervical_treatment_rate_by_county()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county.md) is the by-county counterpart to
+[`plot_cervical_county_coverage()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage.md), for treatment rate against the 90%
+target instead of coverage against 70%. Because it needs no target
+population, it works even on data fetched below county level, as long as
+a `county` column is present.
+
+``` r
+plot_cervical_treatment_rate_by_county(by_county)
+```
+
+![plot of chunk unnamed-chunk-12](https://cancerscreening.damurka.com/vignettes/articles/figure/cervical-charts/unnamed-chunk-12-1.png)
+
+## Good to know
+
+**Single place only.** The four over-time charts expect one row per
+period -- the whole country, or one county, subcounty, ward or facility.
+Pass data covering several counties and the function stops with an error,
+rather than silently stacking their bars on top of each other:
+
+``` r
+mixed_up <- dplyr::mutate(national, county = c("Bomet", "Kisumu", "Nakuru", "Bomet", "Kisumu", "Nakuru"))
+plot_cervical_trend(mixed_up)
+#> Error in `plot_cervical_trend()`:
+#> ✖ `data` covers more than one 'county'.
+#> ℹ Summarise across 'county' first (e.g. by not including it in `.by`), or
+#>   filter `data` down to a single one, before plotting.
+```
+
+**Title says the scope.** When the data resolves to a single place or a
+single year, the chart says so in its title automatically -- e.g.
+`"... -- Hamisi (2025)"` for a single subcounty's monthly data.
+
+**Coverage needs a population.** `coverage` is only available at
+`level = "country"` or `"county"`, since the population data it's built on
+has no subcounty breakdown. `treatment_rate`, positivity and method mix
+have no such limit.
+
+**Re-aggregating still works.** Fetch once at facility level, then reshape
+with `summarise_cervical_screening(data, .by = c(county, year))` --
+coverage is derived on the fly for the counties actually present, so you
+don't need to refetch KHIS to get a coverage view:
+
+``` r
+facility_data <- get_cervical_screening_data("2025-01-01", "2025-12-31", level = "facility")
+summarise_cervical_screening(facility_data, .by = c(county, year))
+```
+
+
+# Breast charts
+
+Every chart for breast cancer screening, with the line of code that draws it.
+
+cancerscreening has five `plot_breast_*()` functions, all built on the
+output of [`summarise_breast_screening()`](../../reference/breast-cancer-screening/summarise-breast-screening.md), for tracking Kenya's progress
+against the phased CBE/mammography screening targets (5% of the eligible
+population targeted in 2021, ramping to 42% by 2030 -- see
+[`get_breast_cbe_target_population()`](../../reference/target-population/target-population.md)). This article shows each chart
+alongside the code that produces it.
+
+> **Example data**
+>
+> The charts here show example data, so this page can be built without signing in. Don't quote them as Kenya's figures.
+
+## Get the data
+
+Log in once per session, then fetch once with [`get_breast_screening_data()`](../../reference/breast-cancer-screening/get-breast-screening-data.md)
+and shape it with [`summarise_breast_screening()`](../../reference/breast-cancer-screening/summarise-breast-screening.md) -- over time for one
+place, or across counties for one year. Because the fetch and the shaping
+are separate steps, you can reshape the same fetch as many ways as you
+like (a different `.by`, say) without re-downloading from KHIS:
+
+``` r
+khis_login(config_path = "path/to/credentials.json")
+
+# fetch once, 2021-2025
+breast_data <- get_breast_screening_data("2021-01-01", "2025-12-31")
+
+# national, one row per year
+national <- summarise_breast_screening(breast_data, .by = year)
+
+# every county, one row each, for the whole range fetched
+by_county_data <- get_breast_screening_data("2025-01-01", "2025-12-31", level = "county")
+by_county <- summarise_breast_screening(by_county_data)
+```
+
+`national` comes back with one row per year -- separate target, coverage
+and abnormal rate for CBE and mammogram, since they cover different
+eligible age ranges and there is no single combined coverage figure:
+
+```output
+# A tibble: 5 × 9
+   year cbe_target cbe_screened cbe_coverage cbe_abnormal_rate mammogram_target
+  <int>      <dbl>        <dbl>        <dbl>             <dbl>            <dbl>
+1  2021     509000       204000         0.4              0.05            226000
+2  2022     842000       505000         0.6              0.06            375000
+3  2023    1086000       923000         0.85             0.055           485000
+4  2024    1679000      1679000         1                0.05            753000
+5  2025    2306000      2537000         1.1              0.048          1038000
+# ℹ 3 more variables: mammogram_screened <dbl>, mammogram_coverage <dbl>,
+#   mammogram_abnormal_rate <dbl>
+```
+
+## CBE coverage over time
+
+[`plot_breast_cbe_trend()`](../../reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend.md) draws Clinical Breast Examination (CBE) coverage
+as a line against `target`, with screening volume as bars kept in a low
+band underneath. `cbe_coverage` is already a ratio against that year's
+*phased* target (not a fixed percentage of the whole eligible population),
+so `target = 1` -- the default -- means "reached the phased target for
+that year."
+
+``` r
+plot_breast_cbe_trend(national)
+```
+
+![plot of chunk unnamed-chunk-5](https://cancerscreening.damurka.com/vignettes/articles/figure/breast-charts/unnamed-chunk-5-1.png)
+
+## CBE coverage by county
+
+[`plot_breast_cbe_county_coverage()`](../../reference/visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage.md) shows every county's CBE coverage for
+one year, sorted low to high and colour-coded by performance tier against
+`green` (default `1`, i.e. 100% of that year's phased target).
+
+``` r
+plot_breast_cbe_county_coverage(by_county)
+```
+
+![plot of chunk unnamed-chunk-6](https://cancerscreening.damurka.com/vignettes/articles/figure/breast-charts/unnamed-chunk-6-1.png)
+
+`year` picks which year to plot (defaulting to the most recent present),
+and `green`/`yellow` move the tier cut-offs:
+
+``` r
+plot_breast_cbe_county_coverage(by_county, year = 2024, green = 0.9, yellow = 0.4)
+```
+
+## Mammogram coverage over time
+
+[`plot_breast_mammogram_trend()`](../../reference/visualizing-breast-cancer-screening/plot-breast-mammogram-trend.md) is [`plot_breast_cbe_trend()`](../../reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend.md)'s counterpart
+for mammography, in a different pink shade so the two stay visually
+distinct when shown side by side.
+
+``` r
+plot_breast_mammogram_trend(national)
+```
+
+![plot of chunk unnamed-chunk-8](https://cancerscreening.damurka.com/vignettes/articles/figure/breast-charts/unnamed-chunk-8-1.png)
+
+## Mammogram coverage by county
+
+[`plot_breast_mammogram_county_coverage()`](../../reference/visualizing-breast-cancer-screening/plot-breast-mammogram-county-coverage.md) is
+[`plot_breast_cbe_county_coverage()`](../../reference/visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage.md)'s counterpart for mammography.
+
+``` r
+plot_breast_mammogram_county_coverage(by_county)
+```
+
+![plot of chunk unnamed-chunk-9](https://cancerscreening.damurka.com/vignettes/articles/figure/breast-charts/unnamed-chunk-9-1.png)
+
+## Abnormal rate
+
+[`plot_breast_abnormal_rate()`](../../reference/visualizing-breast-cancer-screening/plot-breast-abnormal-rate.md) draws abnormal rate for CBE and mammogram as
+two lines over time -- useful for spotting a test whose abnormal-call rate
+is drifting. Unlike the coverage charts, it needs no target population, so
+it works at any `level`, as long as `data` is aggregated to a single place
+over time.
+
+``` r
+plot_breast_abnormal_rate(national)
+```
+
+![plot of chunk unnamed-chunk-10](https://cancerscreening.damurka.com/vignettes/articles/figure/breast-charts/unnamed-chunk-10-1.png)
+
+## Good to know
+
+**Single place only.** The three over-time charts expect one row per
+period -- the whole country, or one county, subcounty, ward or facility.
+Pass data covering several counties and the function stops with an error,
+rather than silently stacking their bars on top of each other:
+
+``` r
+mixed_up <- dplyr::mutate(national, county = c("Bomet", "Kisumu", "Nakuru", "Bomet", "Kisumu"))
+plot_breast_cbe_trend(mixed_up)
+#> Error in `plot_breast_cbe_trend()`:
+#> ✖ `data` covers more than one 'county'.
+#> ℹ Summarise across 'county' first (e.g. by not including it in `.by`), or
+#>   filter `data` down to a single one, before plotting.
+```
+
+**Title says the scope.** When the data resolves to a single place or a
+single year, the chart says so in its title automatically -- e.g.
+`"... -- Hamisi (2025)"` for a single subcounty's monthly data.
+
+**Coverage needs a population.** `cbe_coverage`/`mammogram_coverage` are
+only available at `level = "country"` or `"county"`, since the population
+data they're built on has no subcounty breakdown. Abnormal rate has no
+such limit.
+
+**No chart for ultrasound.** Breast ultrasound is fetched by
+[`get_breast_ultrasound()`](../../reference/breast-cancer-screening/get-breast-ultrasound.md), but -- per the national screening guidelines --
+it is not recommended for routine screening and has no population-level
+target, so [`get_breast_screening_data()`](../../reference/breast-cancer-screening/get-breast-screening-data.md)/[`summarise_breast_screening()`](../../reference/breast-cancer-screening/summarise-breast-screening.md)
+don't include it, and there is no `plot_breast_ultrasound_*()`.
+
+**Re-aggregating still works.** Fetch once at facility level, then reshape
+with `summarise_breast_screening(data, .by = c(county, year))` --
+targets/coverage are derived on the fly for the counties actually
+present, so you don't need to refetch KHIS to get a coverage view:
+
+``` r
+facility_data <- get_breast_screening_data("2025-01-01", "2025-12-31", level = "facility")
+summarise_breast_screening(facility_data, .by = c(county, year))
+```
+
+
+# Colorectal charts
+
+Every chart for colorectal cancer screening, with the line of code that draws it.
+
+cancerscreening has four `plot_colorectal_*()` functions, all built on the
+output of [`summarise_colorectal_screening()`](../../reference/colorectal-cancer-screening/summarise-colorectal-screening.md), for tracking Kenya's
+progress on FOBT screening and the colonoscopy follow-up it should trigger
+when positive.
+
+> **Example data**
+>
+> The charts here show example data, so this page can be built without signing in. Don't quote them as Kenya's figures.
+
+## Get the data
+
+Log in once per session, then fetch once with
+[`get_colorectal_screening_data()`](../../reference/colorectal-cancer-screening/get-colorectal-screening-data.md) and shape it with
+[`summarise_colorectal_screening()`](../../reference/colorectal-cancer-screening/summarise-colorectal-screening.md) -- over time for one place, or across
+counties for one year. Because the fetch and the shaping are separate
+steps, you can reshape the same fetch as many ways as you like (a
+different `.by`, say) without re-downloading from KHIS:
+
+``` r
+khis_login(config_path = "path/to/credentials.json")
+
+# fetch once, 2021-2025
+colorectal_data <- get_colorectal_screening_data("2021-01-01", "2025-12-31")
+
+# national, one row per year
+national <- summarise_colorectal_screening(colorectal_data, .by = year)
+
+# every county, one row each, for the whole range fetched
+by_county_data <- get_colorectal_screening_data("2025-01-01", "2025-12-31", level = "county")
+by_county <- summarise_colorectal_screening(by_county_data)
+```
+
+`national` comes back with one row per year -- FOBT volume and coverage,
+plus colonoscopy volume and its follow-up rate against FOBT positives:
+
+```output
+# A tibble: 5 × 6
+   year  target fobt_screened coverage colonoscopy_total colonoscopy_follow_up…¹
+  <int>   <dbl>         <dbl>    <dbl>             <dbl>                   <dbl>
+1  2021  318000        111300     0.35              7800                    0.5 
+2  2022  529000        290950     0.55             20400                    0.6 
+3  2023  685000        479500     0.7              33600                    0.7 
+4  2024 1065000        958500     0.9              67100                    0.8 
+5  2025 1469000       1542450     1.05            108000                    0.92
+# ℹ abbreviated name: ¹​colonoscopy_follow_up_rate
+```
+
+## FOBT coverage over time
+
+[`plot_colorectal_fobt_trend()`](../../reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend.md) draws FOBT coverage as a line against
+`target`, with screening volume as bars kept in a low band underneath.
+`coverage` is already a ratio against that year's *phased* target (not a
+fixed percentage of the whole eligible population), so `target = 1` --
+the default -- means "reached the phased target for that year."
+
+``` r
+plot_colorectal_fobt_trend(national)
+```
+
+![plot of chunk unnamed-chunk-5](https://cancerscreening.damurka.com/vignettes/articles/figure/colorectal-charts/unnamed-chunk-5-1.png)
+
+## FOBT coverage by county
+
+[`plot_colorectal_fobt_county_coverage()`](../../reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-county-coverage.md) shows every county's FOBT
+coverage for one year, sorted low to high and colour-coded by performance
+tier against `green` (default `1`, i.e. 100% of that year's phased
+target).
+
+``` r
+plot_colorectal_fobt_county_coverage(by_county)
+```
+
+![plot of chunk unnamed-chunk-6](https://cancerscreening.damurka.com/vignettes/articles/figure/colorectal-charts/unnamed-chunk-6-1.png)
+
+`year` picks which year to plot (defaulting to the most recent present),
+and `green`/`yellow` move the tier cut-offs:
+
+``` r
+plot_colorectal_fobt_county_coverage(by_county, year = 2024, green = 0.9, yellow = 0.4)
+```
+
+## Colonoscopy follow-up rate over time
+
+[`plot_colorectal_colonoscopy_rate()`](../../reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate.md) is built the same way as
+[`plot_cervical_treatment_rate()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate.md): colonoscopy follow-up rate (colonoscopies
+/ FOBT-positive) as a line against a target, with the number of
+colonoscopies performed as bars underneath. Unlike the FOBT charts, it
+needs no target population, so it works at any `level`, as long as `data`
+is aggregated to a single place over time.
+
+``` r
+plot_colorectal_colonoscopy_rate(national)
+```
+
+![plot of chunk unnamed-chunk-8](https://cancerscreening.damurka.com/vignettes/articles/figure/colorectal-charts/unnamed-chunk-8-1.png)
+
+The national guidelines call for a positive FOBT to be followed by
+colonoscopy but don't specify a target percentage, so the default
+`target = 0.90` is a reasonable aspiration, not an official figure --
+adjust it to whatever your programme targets:
+
+``` r
+plot_colorectal_colonoscopy_rate(national, target = 0.80)
+```
+
+## Colonoscopy follow-up rate by county
+
+[`plot_colorectal_colonoscopy_rate_by_county()`](../../reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate-by-county.md) is the by-county
+counterpart, mirroring [`plot_cervical_treatment_rate_by_county()`](../../reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county.md). Because
+it needs no target population, it works even on data fetched below county
+level, as long as a `county` column is present.
+
+``` r
+plot_colorectal_colonoscopy_rate_by_county(by_county)
+```
+
+![plot of chunk unnamed-chunk-10](https://cancerscreening.damurka.com/vignettes/articles/figure/colorectal-charts/unnamed-chunk-10-1.png)
+
+## Good to know
+
+**Single place only.** The two over-time charts expect one row per
+period -- the whole country, or one county, subcounty, ward or facility.
+Pass data covering several counties and the function stops with an error,
+rather than silently stacking their bars on top of each other:
+
+``` r
+mixed_up <- dplyr::mutate(national, county = c("Bomet", "Kisumu", "Nakuru", "Bomet", "Kisumu"))
+plot_colorectal_fobt_trend(mixed_up)
+#> Error in `plot_colorectal_fobt_trend()`:
+#> ✖ `data` covers more than one 'county'.
+#> ℹ Summarise across 'county' first (e.g. by not including it in `.by`), or
+#>   filter `data` down to a single one, before plotting.
+```
+
+**Title says the scope.** When the data resolves to a single place or a
+single year, the chart says so in its title automatically -- e.g.
+`"... -- Hamisi (2025)"` for a single subcounty's monthly data.
+
+**Coverage needs a population.** `coverage` (FOBT) is only available at
+`level = "country"` or `"county"`, since the population data it's built on
+has no subcounty breakdown. Colonoscopy follow-up rate has no such limit.
+
+**Colonoscopy is a follow-up rate, not independent coverage.** The
+national guidelines call for a positive FOBT to be followed by
+colonoscopy rather than treating the two as independent, additive
+screening volumes -- `colonoscopy_total` also includes colonoscopies for
+increased/high-risk clients screened directly (not preceded by an FOBT),
+so `colonoscopy_follow_up_rate` can exceed 100%.
+
+**Re-aggregating still works.** Fetch once at facility level, then reshape
+with `summarise_colorectal_screening(data, .by = c(county, year))` --
+target/coverage is derived on the fly for the counties actually present,
+so you don't need to refetch KHIS to get a coverage view:
+
+``` r
+facility_data <- get_colorectal_screening_data("2025-01-01", "2025-12-31", level = "facility")
+summarise_colorectal_screening(facility_data, .by = c(county, year))
+```
+
+
+# More
+
+
+- [Laboratory results](https://cancerscreening.damurka.com/articles/more/laboratory.md)
+- [Fix a problem](https://cancerscreening.damurka.com/articles/more/problems.md)
+
+
+# Laboratory results
+
+Get Kenya's pathology laboratory data for fluids, tissue, fine-needle samples, smears and bone marrow, and sum it up.
+
+Screening finds people who may have cancer. The laboratory finds out. These numbers come from the monthly laboratory form, MOH 706.
+
+- **Fluid** [`get_lab_fluid_cytology()`](../../reference/download-laboratory-diagnostic-data/get-lab-fluid-cytology.md): around the lungs, in the belly, round the brain, and urine
+- **Tissue** [`get_lab_tissue_histology()`](../../reference/download-laboratory-diagnostic-data/get-lab-tissue-histology.md): breast, bowel, prostate, skin and nine more
+- **Needle** [`get_lab_fna()`](../../reference/download-laboratory-diagnostic-data/get-lab-fna.md): breast, liver, lymph node, thyroid
+- **Smear** [`get_lab_smears()`](../../reference/download-laboratory-diagnostic-data/get-lab-smears.md): Pap smears, tissue impressions, touch preparations
+- **Marrow** [`get_lab_bone_marrow()`](../../reference/download-laboratory-diagnostic-data/get-lab-bone-marrow.md)
+
+## Get it
+
+``` r
+tissue <- get_lab_tissue_histology(
+  "2024-01-01", "2024-12-31",
+  level = "county"
+)
+```
+
+## See what's in it
+
+`element` says what was tested, and `category` how the number is split. Look at both first, because each kind of sample has its own:
+
+``` r
+dplyr::count(tissue, element, category)
+```
+
+## Sum it up
+
+For each thing tested:
+
+``` r
+tissue |>
+  dplyr::summarise(samples = sum(value), .by = c(element, category))
+```
+
+For one of them, month by month. Take the name from the list you just made:
+
+``` r
+tissue |>
+  dplyr::filter(element == "the name you chose") |>
+  dplyr::summarise(samples = sum(value), .by = c(period, category))
+```
+
+## Put them all together
+
+The columns are the same, so you can join them:
+
+``` r
+year <- function(get) get("2024-01-01", "2024-12-31", level = "county")
+
+everything <- dplyr::bind_rows(
+  Fluid = year(get_lab_fluid_cytology),
+  Tissue = year(get_lab_tissue_histology),
+  Needle = year(get_lab_fna),
+  Smear = year(get_lab_smears),
+  .id = "kind"
+)
+```
+
+> **Where the laboratory is, not the patient**
+>
+> A sample is counted where it was tested. Counties with a big hospital have high numbers, because others send their samples there.
+
+> **There's no target**
+>
+> Nobody sets how many samples there should be, so there's no coverage to work out here.
+
+
+# Fix a problem
+
+Answers for when you can't sign in, coverage is missing or over 100%, a chart stops with an error, or the numbers don't match.
+
+## Signing in
+
+**Missing credentials**
+
+Run [`khis_login()`](../../reference/authorization-credentials/khis-login.md) once each time you start R. [Sign in](https://cancerscreening.damurka.com/articles/start-here/set-your-credentials.md)
+
+**Failed to retrieve user profile**
+
+The name, password or token isn't right, or your account is locked. Try them on [the KHIS website](https://hiskenya.dha.go.ke).
+
+**"Which does not look like the KHIS server"**
+
+You signed in somewhere else. This package only knows Kenya's server. Use [`khis_login()`](../../reference/authorization-credentials/khis-login.md) and leave out `server`.
+
+## Coverage
+
+**There's no coverage column**
+
+You got data for sub-counties, wards or clinics. There's no target below a county. Sum it up to counties:
+
+```r
+summarise_cervical_screening(data, .by = c(county, year))
+```
+
+**Coverage is over 100%**
+
+It can be right. Common reasons are:
+
+- Women come from other counties
+- A woman was tested twice, or came back for a repeat test
+- A campaign tested more women than one year's target
+
+**Coverage is very low**
+
+Check that:
+
+- You didn't use `organisations` for a few clinics. The target is still for the whole county
+- Every clinic sent its reports: [`get_screening_reporting_analytics()`](../../reference/analytics-table-data/get-screening-reporting-analytics.md)
+- The latest months are in. Reports come in late
+
+**The numbers don't match KHIS**
+
+[`summarise_cervical_screening()`](../../reference/cervical-cancer-screening/summarise-cervical-screening.md) counts only women aged 25 to 49, as the target does. KHIS may be showing you every age.
+
+## Charts
+
+**The chart stops with an error about several places**
+
+The charts over time are for one place. Keep one county first:
+
+```r
+by_year |>
+  dplyr::filter(county == "Nakuru") |>
+  plot_cervical_trend()
+```
+
+**I want to change the chart**
+
+It's a ggplot, so you can add to it:
+
+```r
+plot_cervical_trend(by_year) +
+  ggplot2::labs(title = "My county")
+```
+
+**I want to save the chart**
+
+```r
+ggplot2::ggsave("coverage.png", width = 9, height = 5)
+```
+
+## Speed
+
+Clinics for five years is a very big question. Ask for counties, or for one year at a time. Then save it:
+
+``` r
+data <- get_cervical_screening_data("2024-01-01", "2024-12-31", level = "county")
+saveRDS(data, "cervical-2024.rds")
+
+data <- readRDS("cervical-2024.rds")
+```
+
+## Too many messages
+
+``` r
+options(cancerscreening_quiet = TRUE)
+```
+
+## Still stuck?
+
+[Open an issue](https://github.com/damurka/cancerscreening/issues) with the message and your code. Leave out your password.
+
+
+# Reference
+
+
+## Cervical cancer screening
+
+Downloading data related to cervical cancer screening
+
+| Topic | Description |
+|---|---|
+| [`get_cervical_screened()`](./cervical-cancer-screening/get-cervical-screened.md) | Retrieves Cervical Cancer Screening Data |
+| [`get_cervical_hiv_screened()`](./cervical-cancer-screening/get-cervical-hiv-screened.md) | Retrieves Cervical Cancer Screening Data on HIV Positive Women |
+| [`get_cervical_positive()`](./cervical-cancer-screening/get-cervical-positive.md) | Retrieves Cervical Cancer Screening Data with Positive Results |
+| [`get_cervical_treated()`](./cervical-cancer-screening/get-cervical-treated.md) | Retrieves Cervical Cancer Precancerous Treatment Data |
+| [`get_cervical_screening_data()`](./cervical-cancer-screening/get-cervical-screening-data.md) | Fetch the Raw Data Behind a Cervical Cancer Screening Summary |
+| [`summarise_cervical_screening()`](./cervical-cancer-screening/summarise-cervical-screening.md) | Summarise Cervical Cancer Screening Data Already Fetched |
+
+## Visualizing cervical cancer screening
+
+Plotting the output of summarise_cervical_screening()
+
+| Topic | Description |
+|---|---|
+| [`plot_cervical_trend()`](./visualizing-cervical-cancer-screening/plot-cervical-trend.md) | Plot Cervical Cancer Screening Volume and Coverage Over Time |
+| [`plot_cervical_county_coverage()`](./visualizing-cervical-cancer-screening/plot-cervical-county-coverage.md) | Plot Cervical Cancer Screening Coverage by County |
+| [`plot_cervical_method_mix()`](./visualizing-cervical-cancer-screening/plot-cervical-method-mix.md) | Plot Cervical Cancer Screening Method Mix |
+| [`plot_cervical_positivity()`](./visualizing-cervical-cancer-screening/plot-cervical-positivity.md) | Plot Cervical Cancer Screening Positivity Rate |
+| [`plot_cervical_treatment_rate()`](./visualizing-cervical-cancer-screening/plot-cervical-treatment-rate.md) | Plot Cervical Precancer Treatment Volume and Rate Over Time |
+| [`plot_cervical_treatment_rate_by_county()`](./visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county.md) | Plot Cervical Precancer Treatment Rate by County |
+
+## Breast cancer screening
+
+Downloads data related to breast cancer screening
+
+| Topic | Description |
+|---|---|
+| [`get_breast_cbe()`](./breast-cancer-screening/get-breast-cbe.md) | Retrieves Data for Clinical Breast Examinations (CBE) Conducted |
+| [`get_breast_mammogram()`](./breast-cancer-screening/get-breast-mammogram.md) | Retrieves Data for Mammograms Conducted |
+| [`get_breast_ultrasound()`](./breast-cancer-screening/get-breast-ultrasound.md) | Retrieves Data for Breast Ultrasound Conducted |
+| [`get_breast_screening_data()`](./breast-cancer-screening/get-breast-screening-data.md) | Fetch the Raw Data Behind a Breast Cancer Screening Summary |
+| [`summarise_breast_screening()`](./breast-cancer-screening/summarise-breast-screening.md) | Summarise Breast Cancer Screening Data Already Fetched |
+
+## Visualizing breast cancer screening
+
+Plotting the output of summarise_breast_screening()
+
+| Topic | Description |
+|---|---|
+| [`plot_breast_cbe_trend()`](./visualizing-breast-cancer-screening/plot-breast-cbe-trend.md) | Plot Breast Cancer CBE Screening Volume and Coverage Over Time |
+| [`plot_breast_cbe_county_coverage()`](./visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage.md) | Plot Breast Cancer CBE Screening Coverage by County |
+| [`plot_breast_mammogram_trend()`](./visualizing-breast-cancer-screening/plot-breast-mammogram-trend.md) | Plot Breast Cancer Mammogram Screening Volume and Coverage Over Time |
+| [`plot_breast_mammogram_county_coverage()`](./visualizing-breast-cancer-screening/plot-breast-mammogram-county-coverage.md) | Plot Breast Cancer Mammogram Screening Coverage by County |
+| [`plot_breast_abnormal_rate()`](./visualizing-breast-cancer-screening/plot-breast-abnormal-rate.md) | Plot Breast Cancer Screening Abnormal Rate |
+
+## Colorectal cancer screening
+
+Downloads data related to colorectal cancer screening
+
+| Topic | Description |
+|---|---|
+| [`get_colorectal_fobt()`](./colorectal-cancer-screening/get-colorectal-fobt.md) | Retrieves Data for Colorectal Screening Using FOBT |
+| [`get_colorectal_colonoscopy()`](./colorectal-cancer-screening/get-colorectal-colonoscopy.md) | Retrieves Data for Colorectal Screening using Colonoscopy |
+| [`get_colorectal_screening_data()`](./colorectal-cancer-screening/get-colorectal-screening-data.md) | Fetch the Raw Data Behind a Colorectal Cancer Screening Summary |
+| [`summarise_colorectal_screening()`](./colorectal-cancer-screening/summarise-colorectal-screening.md) | Summarise Colorectal Cancer Screening Data Already Fetched |
+
+## Visualizing colorectal cancer screening
+
+Plotting the output of summarise_colorectal_screening()
+
+| Topic | Description |
+|---|---|
+| [`plot_colorectal_fobt_trend()`](./visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend.md) | Plot Colorectal Cancer FOBT Screening Volume and Coverage Over Time |
+| [`plot_colorectal_fobt_county_coverage()`](./visualizing-colorectal-cancer-screening/plot-colorectal-fobt-county-coverage.md) | Plot Colorectal Cancer FOBT Screening Coverage by County |
+| [`plot_colorectal_colonoscopy_rate()`](./visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate.md) | Plot Colorectal Cancer Colonoscopy Follow-Up Rate Over Time |
+| [`plot_colorectal_colonoscopy_rate_by_county()`](./visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate-by-county.md) | Plot Colorectal Cancer Colonoscopy Follow-Up Rate by County |
+
+## Download laboratory diagnostic data
+
+Download laboratory diagnostics data
+
+| Topic | Description |
+|---|---|
+| [`get_lab_fluid_cytology()`](./download-laboratory-diagnostic-data/get-lab-fluid-cytology.md) | Retrieves the Fluid Cytology Data |
+| [`get_lab_tissue_histology()`](./download-laboratory-diagnostic-data/get-lab-tissue-histology.md) | Retrieves the Tissue Histology Laboratory Data |
+| [`get_lab_bone_marrow()`](./download-laboratory-diagnostic-data/get-lab-bone-marrow.md) | Retrieves the Bone Marrow Laboratory Data |
+| [`get_lab_fna()`](./download-laboratory-diagnostic-data/get-lab-fna.md) | Retrieves the Fine-Needle Aspiration Laboratory Data |
+| [`get_lab_smears()`](./download-laboratory-diagnostic-data/get-lab-smears.md) | Retrieves the Cytology Smears Laboratory Data |
+
+## Authorization Credentials
+
+Take and securely store the KHIS authorization credentials
+
+| Topic | Description |
+|---|---|
+| [`khis_login()`](./authorization-credentials/khis-login.md) | Log in to the Kenya Health Information System |
+| [`reexports`](./authorization-credentials/reexports.md) | Objects exported from other packages |
+| [`cancerscreening-configuration`](./authorization-credentials/cancerscreening-configuration.md) | cancerscreening configuration |
+
+## Target population
+
+Fetches the target population for the different screening programs
+
+| Topic | Description |
+|---|---|
+| [`target_population()`](./target-population/target-population.md) | Screening Target Populations |
+| [`get_filtered_population()`](./target-population/get-filtered-population.md) | Filters the Population |
+
+## Analytics table data
+
+Functions for retrieving information from the analytics table
+
+| Topic | Description |
+|---|---|
+| [`get_screening_reporting_analytics()`](./analytics-table-data/get-screening-reporting-analytics.md) | Retrieves Reporting Metrics for Screening Tool |
+| [`get_analytics_formatted()`](./analytics-table-data/get-analytics-formatted.md) | Retrieves Analytics Table Data from KHIS |
+
+
+# Cervical cancer screening
+
+
+Downloading data related to cervical cancer screening
+
+| Topic | Description |
+|---|---|
+| [`get_cervical_screened()`](./get-cervical-screened.md) | Retrieves Cervical Cancer Screening Data |
+| [`get_cervical_hiv_screened()`](./get-cervical-hiv-screened.md) | Retrieves Cervical Cancer Screening Data on HIV Positive Women |
+| [`get_cervical_positive()`](./get-cervical-positive.md) | Retrieves Cervical Cancer Screening Data with Positive Results |
+| [`get_cervical_treated()`](./get-cervical-treated.md) | Retrieves Cervical Cancer Precancerous Treatment Data |
+| [`get_cervical_screening_data()`](./get-cervical-screening-data.md) | Fetch the Raw Data Behind a Cervical Cancer Screening Summary |
+| [`summarise_cervical_screening()`](./summarise-cervical-screening.md) | Summarise Cervical Cancer Screening Data Already Fetched |
+
+
+# Retrieves Cervical Cancer Screening Data
+
+
+`get_cervical_screened()` retrieves cervical cancer screening data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_cervical_screened(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing cervical cancer screening data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (<25, 25-49, 50+).
+- category - The screening context (Initial Screening, Routine Screening, Post-treatment Screening).
+- element - The data element (HPV, VIA or Pap Smear).
+- source - The source report (MOH 711 or MOH 745).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+screened <- get_cervical_screened(start_date = '2023-02-01')
+screened
+```
+
+
+# Retrieves Cervical Cancer Screening Data on HIV Positive Women
+
+
+`get_cervical_hiv_screened()` retrieves cervical cancer screening and positivity data for HIV positive women for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_cervical_hiv_screened(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing cervical cancer screening data on HIV positive women with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (<25, 25-49, 50+).
+- category - The screening context (Initial Screening, Routine Screening, Post-treatment Screening).
+- element - Whether the client was screened or had a positive result (Screened, Positive).
+- source - The source report (MOH 711 or MOH 745).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+screened <- get_cervical_hiv_screened(start_date = '2023-02-01')
+screened
+```
+
+
+# Retrieves Cervical Cancer Screening Data with Positive Results
+
+
+`get_cervical_positive()` retrieves cervical cancer screening data with positive results for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_cervical_positive(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing cervical cancer screening data with positive results with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (<25, 25-49, 50+).
+- category - The screening context (Initial Screening, Routine Screening, Post-treatment Screening).
+- element - The data element (VIA, HPV, Pap Smear or Suspicious Lesion).
+- source - The source report (MOH 711 or MOH 745).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+positive <- get_cervical_positive(start_date = '2023-02-01')
+positive
+```
+
+
+# Retrieves Cervical Cancer Precancerous Treatment Data
+
+
+`get_cervical_treated()` retrieves cervical cancer precancerous treatment data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_cervical_treated(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing cervical cancer precancerous treatment data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (<25, 25-49, 50+).
+- category - The screening context (Initial Screening, Routine Screening, Post-treatment Screening).
+- element - The treatment method (Cryotherapy, Thermoablation, LEEP or Other).
+- source - The source report (MOH 711 or MOH 745).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+treated <- get_cervical_treated(start_date = '2023-02-01')
+treated
+```
+
+
+# Fetch the Raw Data Behind a Cervical Cancer Screening Summary
+
+
+`get_cervical_screening_data()` fetches the target population and raw screened/positive/treated data that [`summarise_cervical_screening()`](./summarise-cervical-screening.md) needs, as a single bundle, without aggregating them. Call this once and pass the result to [`summarise_cervical_screening()`](./summarise-cervical-screening.md) as many times as you like (e.g. with a different `.by`) without re-fetching from KHIS.
+
+## Usage
+
+```r
+get_cervical_screening_data(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. Required, in the format `YYYY-MM-dd`. Its calendar year is also used to look up the target population (see Details). |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired level of aggregation: `"country"` (default), `"county"`, `"subcounty"`, `"ward"` or `"facility"`. `target` is only fetched at `"country"` or `"county"`, the levels supported by [`get_cervical_target_population()`](../target-population/target-population.md); see Details. |
+| `organisations` | A list of organisation unit ids to filter the screened/positive/treated data to before aggregating. Does not filter the target population; see Details. |
+| `...` | Other analytics query options, forwarded to [`get_cervical_screened()`](./get-cervical-screened.md), [`get_cervical_positive()`](./get-cervical-positive.md) and [`get_cervical_treated()`](./get-cervical-treated.md) (and from there on to [`get_analytics_formatted()`](../analytics-table-data/get-analytics-formatted.md) and the underlying KHIS analytics call) -- e.g. additional DHIS2 dimension/filter arguments. Not forwarded to [`get_cervical_target_population()`](../target-population/target-population.md). |
+
+## Value
+
+A list with four tibbles -- `target` (from [`get_cervical_target_population()`](../target-population/target-population.md), or `NULL` at `level = "subcounty"`, `"ward"` or `"facility"`), `screened` (from [`get_cervical_screened()`](./get-cervical-screened.md)), `positive` (from [`get_cervical_positive()`](./get-cervical-positive.md)) and `treated` (from [`get_cervical_treated()`](./get-cervical-treated.md)) -- with the requested `level` recorded in a `"level"` attribute.
+
+## Details
+
+Screening data (`screened`, `positive`, `treated`) can be fetched at any `level`, but [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `target` is `NULL` -- there is no population to compute a target or coverage against -- and [`summarise_cervical_screening()`](./summarise-cervical-screening.md) omits `target`, `months` and `coverage` from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_cervical_screening()`](./summarise-cervical-screening.md) knows whether to include them.
+
+If `organisations` is used to filter to a subset of facilities, `target` still represents the full country/county population from [`get_cervical_target_population()`](../target-population/target-population.md) -- it is not reduced to match the filtered organisations -- so `coverage` is only meaningful when `organisations` covers (or is left as) the whole area being summarised.
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+
+# Re-summarise the same fetch different ways, with no further KHIS calls
+summarise_cervical_screening(cervical_data)
+summarise_cervical_screening(cervical_data, .by = fiscal_year)
+summarise_cervical_screening(cervical_data, .by = month)
+
+# Facility-level data has no target population or coverage, only volumes
+facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
+summarise_cervical_screening(facility_data)
+```
+
+
+# Summarise Cervical Cancer Screening Data Already Fetched
+
+
+`summarise_cervical_screening()` does the aggregation, joining and coverage calculation for a bundle fetched with [`get_cervical_screening_data()`](./get-cervical-screening-data.md), for the `25-49` target age group: eligible target population, screening volumes and method mix (VIA, HPV, Pap Smear), positivity rates, and precancerous treatment volumes and method mix (Thermoablation, Cryotherapy, LEEP, Other). Fetch once with [`get_cervical_screening_data()`](./get-cervical-screening-data.md), then call this as many times as you like -- e.g. with a different `.by` -- without re-fetching from KHIS.
+
+## Usage
+
+```r
+summarise_cervical_screening(data, .by = NULL, .filter = NULL)
+```
+
+## Arguments
+
+- `data`: A list as returned by [`get_cervical_screening_data()`](./get-cervical-screening-data.md): a `target`, `screened`, `positive` and `treated` tibble, with the organisation unit level fetched recorded in a `"level"` attribute.
+- `.by`: Optional, unquoted column name(s) to additionally group by, e.g. `.by = fiscal_year` or `.by = c(fiscal_year, quarter)`. Defaults to `NULL`, which aggregates across the whole range covered by `data`, at the full organisation unit granularity `data` was fetched at (e.g. one row per facility, if fetched at `level = "facility"`), as a single period.
+
+  `.by` can also name organisation unit columns (`county`, `subcounty`, `ward`, `facility`) to re-aggregate `data` at a coarser level than it was fetched at -- e.g. `data` fetched at `level = "facility"`, then `.by = c(county, subcounty, year, month)` to collapse `ward` and `facility` away, grouping by county and subcounty instead.
+
+  Naming `.by` at all but leaving out every organisation unit column -- e.g. `.by = year` alone -- rolls `data` all the way up to a single national total per period, regardless of the level it was fetched at; this is different from leaving `.by` as `NULL`, which keeps the full fetched granularity.
+
+  If `data` already has a `target` (fetched at `level = "country"` or `"county"`), `.by` can still go coarser than that -- e.g. `.by = year` alone, or `.by = country` explicitly, on `data` fetched at `level = "county"` -- and sums the county-level `target` down to a single national total instead of staying at county granularity. It cannot go finer, since kpp2019 has no population data below county level.
+
+  If `data` has no `target` (fetched at `level = "subcounty"`, `"ward"` or `"facility"`) but `.by` re-aggregates it back up to `country` or `county` level, `target` (and `coverage`) is derived on the fly at that point instead of staying unavailable -- see Details.
+- `.filter`: Optional, an unquoted logical expression used to filter `screened`, `positive` and `treated` (not `target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'` or `.filter = ward %in% c('Ward A', 'Ward B')`. Works like [`dplyr::filter()`](https://rdrr.io/cran/dplyr/man/filter.html)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group` or `element` column). `target` is left as-is, matching how the `organisations` argument of [`get_cervical_screening_data()`](./get-cervical-screening-data.md) does not reduce it either -- see its Details.
+
+## Value
+
+A tibble with one row per organisation unit grouping (see `.by`), and the following columns: the organisation unit columns present in `data` (`country`, and `county`, `subcounty`, `ward`, `facility` as applicable), any `.by` period columns, `target`, `months`, `total_screened`, `coverage`, `via_screened`, `via_prop`, `hpv_screened`, `hpv_prop`, `pap_screened`, `pap_prop`, `via_positive`, `via_positivity`, `hpv_positive`, `hpv_positivity`, `pap_positive`, `pap_positivity`, `total_treated`, `treatment_rate`, `thermoablation`, `thermoablation_prop`, `cryotherapy`, `cryotherapy_prop`, `leep`, `leep_prop`, `other_treatment`, `other_treatment_prop`. `target`, `months` and `coverage` are omitted only when `data` has no `target` and `.by` does not narrow the organisation unit grouping down to `country` or `county` either (see `.by` and Details).
+
+## Details
+
+- `coverage` = `total_screened / (target / 12 * months)`, where `target` is the annual target described in [`get_cervical_target_population()`](../target-population/target-population.md) (the female population aged 25-49, divided by 5, using the population projected for 2025 or 2030 depending on the year) and `months` is the number of distinct months of data underlying each row -- so a range shorter than a year is compared against a proportionally smaller target rather than the full annual one.
+- `via_positivity`, `hpv_positivity`, `pap_positivity` = positive results divided by the number screened by that method. Expected ranges are roughly 5-10% for VIA, 5-25% for HPV and 1-5% for Pap Smear.
+- `treatment_rate` = `total_treated / via_positive`, since VIA is used for triage even for HPV-positive clients, so VIA positives approximate the population requiring treatment.
+
+When `data` has no `target` but `.by` narrows the organisation unit grouping down to `country` or `county` (see `.by`), the target population is fetched lazily via [`get_cervical_target_population()`](../target-population/target-population.md): a single target, anchored to the earliest year present in `data`, unless `year` is itself one of the columns named in `.by` -- in which case a separate target is derived for each year present (since the target [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) gives differs by year), joined in alongside it.
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31')
+summarise_cervical_screening(cervical_data, .by = fiscal_year)
+
+# Fetched at facility level, then re-aggregated up to county/subcounty
+facility_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'facility')
+summarise_cervical_screening(facility_data, .by = c(county, subcounty, year, month))
+
+# Re-aggregated up to county instead -- target/coverage are derived on
+# the fly, even though facility_data itself has no target
+summarise_cervical_screening(facility_data, .by = c(county, year, month))
+
+# Restrict to one subcounty, instead of filtering the result afterwards
+summarise_cervical_screening(
+  facility_data,
+  .by = c(county, subcounty, year, month),
+  .filter = subcounty == 'Hamisi'
+)
+```
+
+
+# Visualizing cervical cancer screening
+
+
+Plotting the output of summarise_cervical_screening()
+
+| Topic | Description |
+|---|---|
+| [`plot_cervical_trend()`](./plot-cervical-trend.md) | Plot Cervical Cancer Screening Volume and Coverage Over Time |
+| [`plot_cervical_county_coverage()`](./plot-cervical-county-coverage.md) | Plot Cervical Cancer Screening Coverage by County |
+| [`plot_cervical_method_mix()`](./plot-cervical-method-mix.md) | Plot Cervical Cancer Screening Method Mix |
+| [`plot_cervical_positivity()`](./plot-cervical-positivity.md) | Plot Cervical Cancer Screening Positivity Rate |
+| [`plot_cervical_treatment_rate()`](./plot-cervical-treatment-rate.md) | Plot Cervical Precancer Treatment Volume and Rate Over Time |
+| [`plot_cervical_treatment_rate_by_county()`](./plot-cervical-treatment-rate-by-county.md) | Plot Cervical Precancer Treatment Rate by County |
+
+
+# Plot Cervical Cancer Screening Volume and Coverage Over Time
+
+
+`plot_cervical_trend()` draws a single combination chart: coverage as a line against the WHO 70% target, and the number of women screened as labelled bars compressed into a band along the bottom, over the period column present in `data` (`month`, `quarter`, `fiscal_year` or `year`, finest granularity first).
+
+## Usage
+
+```r
+plot_cervical_trend(data, target = 0.7, bar_height = 0.4)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_cervical_screening()`](../cervical-cancer-screening/summarise-cervical-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). If `.by` included more than one period column (e.g. `.by = c(year, month)`, so `month` isn't ambiguous across years), the finest one present is used. Must have a `coverage` column, so `data` needs to have come from `level = "country"` or `"county"` -- [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) has no population below county level, so `coverage` isn't available at `"subcounty"`, `"ward"` or `"facility"`; use [`plot_cervical_positivity()`](./plot-cervical-positivity.md), [`plot_cervical_method_mix()`](./plot-cervical-method-mix.md) or [`plot_cervical_treatment_rate()`](./plot-cervical-treatment-rate.md) for those instead. |
+| `target` | Coverage value the dashed reference line is drawn at, and the top of the percentage axis (see Details). Defaults to `0.70`, the WHO Cervical Cancer Elimination Strategy 2030 target. |
+| `bar_height` | Fraction of the percentage axis (0 to `target`) the tallest bar may occupy, keeping bars in a low band so the coverage line reads clearly above them. Defaults to `0.4`; lower it if bars still reach too high for a particular dataset. |
+
+## Value
+
+A ggplot object
+
+## Details
+
+Volume (an absolute count) and coverage (a percentage of target) have no fixed relationship to each other from one period to the next, so simply overlaying raw bar heights against the coverage axis can make a bar cross the target reference line in a way that says nothing about that period's actual coverage. To avoid that, the percentage axis runs from 0 to `target` (or up to the highest coverage value in `data`, if that exceeds `target`), the same range the reference line marks the top of, and bars are capped to `bar_height` of that same range (so the tallest bar in `data` reaches exactly that height) rather than scaled to align with any particular coverage value; their exact height on the shared axis is not meaningful, only their labelled counts and their relative volume to each other.
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
+plot_cervical_trend(cervical_summary)
+```
+
+
+# Plot Cervical Cancer Screening Coverage by County
+
+
+`plot_cervical_county_coverage()` draws a horizontal bar chart of screening coverage by county for a single year, colour-coded by performance tier (green, yellow, red).
+
+## Usage
+
+```r
+plot_cervical_county_coverage(data, green = 0.7, yellow = 0.4, year = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_cervical_screening()`](../cervical-cancer-screening/summarise-cervical-screening.md), called with `level = 'county'`. |
+| `green` | Coverage at or above which a county is coloured green (on target). Defaults to `0.70`, the WHO Cervical Cancer Elimination Strategy 2030 target. |
+| `yellow` | Coverage at or above which (and below `green`) a county is coloured yellow, rather than red. Defaults to `0.40`. |
+| `year` | If `data` has a `year` column (i.e. `.by` included `year`), which year to plot. Defaults to the most recent year present. Ignored if `data` has no `year` column (e.g. it already covers a single year). |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_summary <- summarise_cervical_screening(cervical_data)
+plot_cervical_county_coverage(cervical_summary)
+```
+
+
+# Plot Cervical Cancer Screening Method Mix
+
+
+`plot_cervical_method_mix()` draws a 100% stacked bar chart showing the share of women screened by method (VIA, HPV, Pap Smear), over the period column present in `data`.
+
+## Usage
+
+```r
+plot_cervical_method_mix(data)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_cervical_screening()`](../cervical-cancer-screening/summarise-cervical-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). If `.by` included more than one period column (e.g. `.by = c(year, month)`, so `month` isn't ambiguous across years), the finest one present is used. Must have a `coverage` column, so `data` needs to have come from `level = "country"` or `"county"` -- [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) has no population below county level, so `coverage` isn't available at `"subcounty"`, `"ward"` or `"facility"`; use [`plot_cervical_positivity()`](./plot-cervical-positivity.md), `plot_cervical_method_mix()` or [`plot_cervical_treatment_rate()`](./plot-cervical-treatment-rate.md) for those instead. |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
+plot_cervical_method_mix(cervical_summary)
+```
+
+
+# Plot Cervical Cancer Screening Positivity Rate
+
+
+`plot_cervical_positivity()` draws a line chart of positivity rate by screening method (VIA, HPV, Pap Smear), over the period column present in `data`.
+
+## Usage
+
+```r
+plot_cervical_positivity(data)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_cervical_screening()`](../cervical-cancer-screening/summarise-cervical-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). If `.by` included more than one period column (e.g. `.by = c(year, month)`, so `month` isn't ambiguous across years), the finest one present is used. Must have a `coverage` column, so `data` needs to have come from `level = "country"` or `"county"` -- [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) has no population below county level, so `coverage` isn't available at `"subcounty"`, `"ward"` or `"facility"`; use `plot_cervical_positivity()`, [`plot_cervical_method_mix()`](./plot-cervical-method-mix.md) or [`plot_cervical_treatment_rate()`](./plot-cervical-treatment-rate.md) for those instead. |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
+plot_cervical_positivity(cervical_summary)
+```
+
+
+# Plot Cervical Precancer Treatment Volume and Rate Over Time
+
+
+`plot_cervical_treatment_rate()` draws a single combination chart, built the same way as [`plot_cervical_trend()`](./plot-cervical-trend.md): treatment rate (treated / VIA-positive) as a line against a target, and the number of women treated as labelled bars compressed into a band along the bottom, over the period column present in `data`. It uses a different colour pair (amber/brown) from [`plot_cervical_trend()`](./plot-cervical-trend.md)'s (teal), so the two read as distinct charts when shown side by side.
+
+## Usage
+
+```r
+plot_cervical_treatment_rate(data, target = 0.9, bar_height = 0.4)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_cervical_screening()`](../cervical-cancer-screening/summarise-cervical-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). If `.by` included more than one period column (e.g. `.by = c(year, month)`, so `month` isn't ambiguous across years), the finest one present is used. Must have a `coverage` column, so `data` needs to have come from `level = "country"` or `"county"` -- [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) has no population below county level, so `coverage` isn't available at `"subcounty"`, `"ward"` or `"facility"`; use [`plot_cervical_positivity()`](./plot-cervical-positivity.md), [`plot_cervical_method_mix()`](./plot-cervical-method-mix.md) or `plot_cervical_treatment_rate()` for those instead. |
+| `target` | Treatment rate value the dashed reference line is drawn at, and the top of the percentage axis (see [`plot_cervical_trend()`](./plot-cervical-trend.md) Details for why bars are capped rather than scaled to this axis). Defaults to `0.90`, reflecting the "90" in the WHO 90-70-90 Cervical Cancer Elimination Strategy targets (90% of women with a positive screen receive treatment). |
+| `bar_height` | Fraction of the percentage axis (0 to `target`) the tallest bar may occupy, keeping bars in a low band so the coverage line reads clearly above them. Defaults to `0.4`; lower it if bars still reach too high for a particular dataset. |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31')
+cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
+plot_cervical_treatment_rate(cervical_summary)
+```
+
+
+# Plot Cervical Precancer Treatment Rate by County
+
+
+`plot_cervical_treatment_rate_by_county()` draws a horizontal bar chart of treatment rate (treated / VIA-positive) by county for a single year, colour-coded by performance tier (green, yellow, red) -- the by-county counterpart to [`plot_cervical_treatment_rate()`](./plot-cervical-treatment-rate.md)'s over-time view, mirroring [`plot_cervical_county_coverage()`](./plot-cervical-county-coverage.md) for `treatment_rate` instead of `coverage`.
+
+## Usage
+
+```r
+plot_cervical_treatment_rate_by_county(
+  data,
+  green = 0.9,
+  yellow = 0.6,
+  year = NULL
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_cervical_screening()`](../cervical-cancer-screening/summarise-cervical-screening.md), called with `level = 'county'`. Unlike [`plot_cervical_county_coverage()`](./plot-cervical-county-coverage.md), this does not require a `coverage` column -- `treatment_rate` does not depend on a target population, so `data` fetched at any `level` that still has a `county` column works. |
+| `green` | Treatment rate at or above which a county is coloured green (on target). Defaults to `0.90`, the "90" in the WHO 90-70-90 Cervical Cancer Elimination Strategy targets. |
+| `yellow` | Treatment rate at or above which (and below `green`) a county is coloured yellow, rather than red. Defaults to `0.60`. |
+| `year` | If `data` has a `year` column (i.e. `.by` included `year`), which year to plot. Defaults to the most recent year present. Ignored if `data` has no `year` column (e.g. it already covers a single year). |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+cervical_data <- get_cervical_screening_data('2025-01-01', '2025-12-31', level = 'county')
+cervical_summary <- summarise_cervical_screening(cervical_data)
+plot_cervical_treatment_rate_by_county(cervical_summary)
+```
+
+
+# Breast cancer screening
+
+
+Downloads data related to breast cancer screening
+
+| Topic | Description |
+|---|---|
+| [`get_breast_cbe()`](./get-breast-cbe.md) | Retrieves Data for Clinical Breast Examinations (CBE) Conducted |
+| [`get_breast_mammogram()`](./get-breast-mammogram.md) | Retrieves Data for Mammograms Conducted |
+| [`get_breast_ultrasound()`](./get-breast-ultrasound.md) | Retrieves Data for Breast Ultrasound Conducted |
+| [`get_breast_screening_data()`](./get-breast-screening-data.md) | Fetch the Raw Data Behind a Breast Cancer Screening Summary |
+| [`summarise_breast_screening()`](./summarise-breast-screening.md) | Summarise Breast Cancer Screening Data Already Fetched |
+
+
+# Retrieves Data for Clinical Breast Examinations (CBE) Conducted
+
+
+`get_breast_cbe()` retrieves data for CBE conducted within a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_breast_cbe(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing data for CBE conducted with the following columns:
+
+- country - Name of the country
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
+- element - The CBE result (Normal, Abnormal).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+cbe_data <- get_breast_cbe(start_date = '2023-02-01')
+cbe_data
+```
+
+
+# Retrieves Data for Mammograms Conducted
+
+
+`get_breast_mammogram()` retrieves data for mammograms conducted within a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_breast_mammogram(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing data for mammograms conducted with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
+- element - The BIRADS score (BIRADS 0-3, BIRADS 4, BIRADS 5, BIRADS 6).
+- category - Whether the result is Normal (BIRADS 0-3) or Abnormal.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+mammogram_data <- get_breast_mammogram(start_date = '2023-02-01')
+mammogram_data
+```
+
+
+# Retrieves Data for Breast Ultrasound Conducted
+
+
+`get_breast_ultrasound()` retrieves data for breast ultrasounds conducted within a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_breast_ultrasound(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing data for breast ultrasound conducted with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
+- element - The BIRADS score (BIRADS 0-3, BIRADS 4, BIRADS 5, BIRADS 6).
+- category - Whether the result is Normal (BIRADS 0-3) or Abnormal.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+ultrasound_data <- get_breast_ultrasound(start_date = '2023-02-01')
+ultrasound_data
+```
+
+
+# Fetch the Raw Data Behind a Breast Cancer Screening Summary
+
+
+`get_breast_screening_data()` fetches the target populations and raw CBE/ mammogram data that [`summarise_breast_screening()`](./summarise-breast-screening.md) needs, as a single bundle, without aggregating them. Call this once and pass the result to [`summarise_breast_screening()`](./summarise-breast-screening.md) as many times as you like (e.g. with a different `.by`) without re-fetching from KHIS.
+
+## Usage
+
+```r
+get_breast_screening_data(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. Required, in the format `YYYY-MM-dd`. Its calendar year is also used to look up the CBE/mammography target ramp for that year. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired level of aggregation: `"country"` (default), `"county"`, `"subcounty"`, `"ward"` or `"facility"`. `*_target` is only fetched at `"country"` or `"county"`, the levels supported by [`get_breast_cbe_target_population()`](../target-population/target-population.md); see Details. |
+| `organisations` | A list of organisation unit ids to filter the CBE/ mammogram data to before aggregating. Does not filter the target populations; see Details. |
+| `...` | Other analytics query options, forwarded to [`get_breast_cbe()`](./get-breast-cbe.md) and [`get_breast_mammogram()`](./get-breast-mammogram.md) (and from there on to [`get_analytics_formatted()`](../analytics-table-data/get-analytics-formatted.md) and the underlying KHIS analytics call). |
+
+## Value
+
+A list with four tibbles -- `cbe_target` (from [`get_breast_cbe_target_population()`](../target-population/target-population.md), or `NULL` at `level = "subcounty"`, `"ward"` or `"facility"`), `mammogram_target` (from [`get_breast_mammogram_target_population()`](../target-population/target-population.md), `NULL` under the same conditions), `cbe` (from [`get_breast_cbe()`](./get-breast-cbe.md)) and `mammogram` (from [`get_breast_mammogram()`](./get-breast-mammogram.md)) -- with the requested `level` recorded in a `"level"` attribute.
+
+## Details
+
+Per the [Kenya National Cancer Screening and Early Diagnosis Guidelines 2024](<https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf>), mammography is "the recommended method of screening for women in the average risk population," while breast ultrasound "is not recommended for routine screening" (used only as an adjunct for women under 40 or to complement mammography for dense breasts). Accordingly this fetches [`get_breast_cbe()`](./get-breast-cbe.md) and [`get_breast_mammogram()`](./get-breast-mammogram.md) -- the two tests with a corresponding target population function -- and does not include [`get_breast_ultrasound()`](./get-breast-ultrasound.md), which has no population-level target.
+
+CBE/mammogram data can be fetched at any `level`, but [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `cbe_target` and `mammogram_target` are `NULL`, and [`summarise_breast_screening()`](./summarise-breast-screening.md) omits the `*_target`, `*_months` and `*_coverage` columns from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_breast_screening()`](./summarise-breast-screening.md) knows whether to include them.
+
+If `organisations` is used to filter to a subset of facilities, the targets still represent the full country/county population -- they are not reduced to match the filtered organisations -- so `*_coverage` is only meaningful when `organisations` covers (or is left as) the whole area being summarised.
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+
+# Re-summarise the same fetch different ways, with no further KHIS calls
+summarise_breast_screening(breast_data)
+summarise_breast_screening(breast_data, .by = fiscal_year)
+
+# Facility-level data has no target population or coverage, only volumes
+facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
+summarise_breast_screening(facility_data)
+```
+
+
+# Summarise Breast Cancer Screening Data Already Fetched
+
+
+`summarise_breast_screening()` does the aggregation, joining and coverage calculation for a bundle fetched with [`get_breast_screening_data()`](./get-breast-screening-data.md), from Clinical Breast Examination (CBE) and mammography data. CBE (target ages 25-74) and mammography (target ages 40-74) cover different eligible populations, so each gets its own `*_target`, `*_months` and `*_coverage`; there is no single combined coverage figure. Fetch once with [`get_breast_screening_data()`](./get-breast-screening-data.md), then call this as many times as you like -- e.g. with a different `.by` -- without re-fetching from KHIS.
+
+## Usage
+
+```r
+summarise_breast_screening(data, .by = NULL, .filter = NULL)
+```
+
+## Arguments
+
+- `data`: A list as returned by [`get_breast_screening_data()`](./get-breast-screening-data.md): a `cbe_target`, `mammogram_target`, `cbe` and `mammogram` tibble, with the organisation unit level fetched recorded in a `"level"` attribute.
+- `.by`: Optional, unquoted column name(s) to additionally group by, e.g. `.by = fiscal_year` or `.by = c(fiscal_year, quarter)`. Defaults to `NULL`, which aggregates across the whole range covered by `data`, at the full organisation unit granularity `data` was fetched at (e.g. one row per facility, if fetched at `level = "facility"`), as a single period.
+
+  `.by` can also name organisation unit columns (`county`, `subcounty`, `ward`, `facility`) to re-aggregate `data` at a coarser level than it was fetched at -- e.g. `data` fetched at `level = "facility"`, then `.by = c(county, subcounty, year, month)` to collapse `ward` and `facility` away, grouping by county and subcounty instead.
+
+  Naming `.by` at all but leaving out every organisation unit column -- e.g. `.by = year` alone -- rolls `data` all the way up to a single national total per period, regardless of the level it was fetched at; this is different from leaving `.by` as `NULL`, which keeps the full fetched granularity.
+
+  If `data` already has `cbe_target`/`mammogram_target` (fetched at `level = "country"` or `"county"`), `.by` can still go coarser than that -- e.g. `.by = year` alone, or `.by = country` explicitly, on data fetched at `level = "county"` -- and the target is summed down to match, rather than staying at county granularity. It cannot go finer, since kpp2019 has no population data below county level. If `data` has no targets (fetched at `level = "subcounty"`, `"ward"` or `.by` re-aggregates it back up to `country` or `county` level, they are derived on the fly instead -- see Details.
+- `.filter`: Optional, an unquoted logical expression used to filter `cbe` and `mammogram` (not `cbe_target`/`mammogram_target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'`. Works like [`dplyr::filter()`](https://rdrr.io/cran/dplyr/man/filter.html)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group`, `element` or `category` column). The targets are left as-is, matching how the `organisations` argument of [`get_breast_screening_data()`](./get-breast-screening-data.md) does not reduce them either -- see its Details.
+
+## Value
+
+A tibble with one row per organisation unit grouping (see `.by`), and the following columns: the organisation unit columns present in `data` (`country`, and `county`, `subcounty`, `ward`, `facility` as applicable), any `.by` period columns, `cbe_target`, `cbe_months`, `cbe_screened`, `cbe_coverage`, `cbe_normal`, `cbe_abnormal`, `cbe_abnormal_rate`, `mammogram_target`, `mammogram_months`, `mammogram_screened`, `mammogram_coverage`, `mammogram_birads_0_3`, `mammogram_birads_4`, `mammogram_birads_5`, `mammogram_birads_6`, `mammogram_normal`, `mammogram_abnormal`, `mammogram_abnormal_rate`. `*_target`, `*_months` and `*_coverage` are omitted only when `data` has no `cbe_target`/`mammogram_target` and `.by` does not narrow the organisation unit grouping down to `country` or `county` either (see `.by` and Details).
+
+## Details
+
+`*_coverage` = `*_screened / (*_target / 12 * *_months)`, where `*_months` is the number of distinct months of data underlying that test's row -- so a range shorter than a year is compared against a proportionally smaller target rather than the full annual one. The CBE and mammography targets ramp up over 2021-2030 (see [`get_breast_cbe_target_population()`](../target-population/target-population.md)).
+
+When `data` has no `cbe_target`/`mammogram_target` but `.by` narrows the organisation unit grouping down to `country` or `county` (see `.by`), they are fetched lazily via [`get_breast_cbe_target_population()`](../target-population/target-population.md) and [`get_breast_mammogram_target_population()`](../target-population/target-population.md): a single target each, anchored to the earliest year present in `data`, unless `year` is itself one of the columns named in `.by` -- in which case a separate target is derived for each year present.
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31')
+summarise_breast_screening(breast_data, .by = fiscal_year)
+
+# Fetched at facility level, then re-aggregated up to county/subcounty
+facility_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'facility')
+summarise_breast_screening(facility_data, .by = c(county, subcounty, year, month))
+
+# Re-aggregated up to county instead -- targets/coverage are derived on
+# the fly, even though facility_data itself has no targets
+summarise_breast_screening(facility_data, .by = c(county, year, month))
+
+# Restrict to one subcounty, instead of filtering the result afterwards
+summarise_breast_screening(
+  facility_data,
+  .by = c(county, subcounty, year, month),
+  .filter = subcounty == 'Hamisi'
+)
+```
+
+
+# Visualizing breast cancer screening
+
+
+Plotting the output of summarise_breast_screening()
+
+| Topic | Description |
+|---|---|
+| [`plot_breast_cbe_trend()`](./plot-breast-cbe-trend.md) | Plot Breast Cancer CBE Screening Volume and Coverage Over Time |
+| [`plot_breast_cbe_county_coverage()`](./plot-breast-cbe-county-coverage.md) | Plot Breast Cancer CBE Screening Coverage by County |
+| [`plot_breast_mammogram_trend()`](./plot-breast-mammogram-trend.md) | Plot Breast Cancer Mammogram Screening Volume and Coverage Over Time |
+| [`plot_breast_mammogram_county_coverage()`](./plot-breast-mammogram-county-coverage.md) | Plot Breast Cancer Mammogram Screening Coverage by County |
+| [`plot_breast_abnormal_rate()`](./plot-breast-abnormal-rate.md) | Plot Breast Cancer Screening Abnormal Rate |
+
+
+# Plot Breast Cancer CBE Screening Volume and Coverage Over Time
+
+
+`plot_breast_cbe_trend()` draws a single combination chart: Clinical Breast Examination (CBE) coverage as a line against `target`, and the number of women screened as labelled bars compressed into a band along the bottom, over the period column present in `data`.
+
+## Usage
+
+```r
+plot_breast_cbe_trend(data, target = 1, bar_height = 0.4)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_breast_screening()`](../breast-cancer-screening/summarise-breast-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). Must have a `cbe_coverage` column, so `data` needs to have come from `level = "country"` or `"county"`. |
+| `target` | Coverage value the dashed reference line is drawn at, and the top of the percentage axis (see Details). Defaults to `1` (100% of that year's phased target). |
+| `bar_height` | Fraction of the percentage axis (0 to `target`) the tallest bar may occupy, keeping bars in a low band so the coverage line reads clearly above them. Defaults to `0.4`. |
+
+## Value
+
+A ggplot object
+
+## Details
+
+`cbe_coverage` (from [`summarise_breast_screening()`](../breast-cancer-screening/summarise-breast-screening.md)) is already a ratio against that year's phased target population (see [`get_breast_cbe_target_population()`](../target-population/target-population.md): the eligible population targeted ramps from 5% in 2021 to 42% by 2030) -- so `target = 1` means "reached the phased target for that year," not a fixed share of the whole eligible population. Volume and coverage otherwise have no fixed relationship to each other from one period to the next, so bars are capped to `bar_height` of the `c(0, target)` axis rather than scaled to align with any particular coverage value, for the same reason described in [`plot_cervical_trend()`](../visualizing-cervical-cancer-screening/plot-cervical-trend.md)'s Details.
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_summary <- summarise_breast_screening(breast_data, .by = year)
+plot_breast_cbe_trend(breast_summary)
+```
+
+
+# Plot Breast Cancer CBE Screening Coverage by County
+
+
+`plot_breast_cbe_county_coverage()` draws a horizontal bar chart of CBE coverage by county for a single year, colour-coded by performance tier (green, yellow, red) -- the by-county counterpart to [`plot_breast_cbe_trend()`](./plot-breast-cbe-trend.md), mirroring [`plot_cervical_county_coverage()`](../visualizing-cervical-cancer-screening/plot-cervical-county-coverage.md).
+
+## Usage
+
+```r
+plot_breast_cbe_county_coverage(data, green = 1, yellow = 0.5, year = NULL)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_breast_screening()`](../breast-cancer-screening/summarise-breast-screening.md), called with `level = 'county'`. |
+| `green` | CBE coverage at or above which a county is coloured green (on target). Defaults to `1` (100% of that year's phased target; see [`plot_breast_cbe_trend()`](./plot-breast-cbe-trend.md)'s Details). |
+| `yellow` | CBE coverage at or above which (and below `green`) a county is coloured yellow, rather than red. Defaults to `0.5`. |
+| `year` | If `data` has a `year` column (i.e. `.by` included `year`), which year to plot. Defaults to the most recent year present. Ignored if `data` has no `year` column (e.g. it already covers a single year). |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_summary <- summarise_breast_screening(breast_data)
+plot_breast_cbe_county_coverage(breast_summary)
+```
+
+
+# Plot Breast Cancer Mammogram Screening Volume and Coverage Over Time
+
+
+`plot_breast_mammogram_trend()` is [`plot_breast_cbe_trend()`](./plot-breast-cbe-trend.md)'s counterpart for mammography -- coverage as a line against `target`, and the number of women screened as labelled bars compressed into a band along the bottom.
+
+## Usage
+
+```r
+plot_breast_mammogram_trend(data, target = 1, bar_height = 0.4)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_breast_screening()`](../breast-cancer-screening/summarise-breast-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). Must have a `cbe_coverage` column, so `data` needs to have come from `level = "country"` or `"county"`. |
+| `target` | Coverage value the dashed reference line is drawn at, and the top of the percentage axis (see Details). Defaults to `1` (100% of that year's phased target). |
+| `bar_height` | Fraction of the percentage axis (0 to `target`) the tallest bar may occupy, keeping bars in a low band so the coverage line reads clearly above them. Defaults to `0.4`. |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_summary <- summarise_breast_screening(breast_data, .by = year)
+plot_breast_mammogram_trend(breast_summary)
+```
+
+
+# Plot Breast Cancer Mammogram Screening Coverage by County
+
+
+`plot_breast_mammogram_county_coverage()` is [`plot_breast_cbe_county_coverage()`](./plot-breast-cbe-county-coverage.md)'s counterpart for mammography: a horizontal bar chart of mammogram coverage by county for a single year, colour-coded by performance tier.
+
+## Usage
+
+```r
+plot_breast_mammogram_county_coverage(
+  data,
+  green = 1,
+  yellow = 0.5,
+  year = NULL
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_breast_screening()`](../breast-cancer-screening/summarise-breast-screening.md), called with `level = 'county'`. |
+| `green` | CBE coverage at or above which a county is coloured green (on target). Defaults to `1` (100% of that year's phased target; see [`plot_breast_cbe_trend()`](./plot-breast-cbe-trend.md)'s Details). |
+| `yellow` | CBE coverage at or above which (and below `green`) a county is coloured yellow, rather than red. Defaults to `0.5`. |
+| `year` | If `data` has a `year` column (i.e. `.by` included `year`), which year to plot. Defaults to the most recent year present. Ignored if `data` has no `year` column (e.g. it already covers a single year). |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2025-01-01', '2025-12-31', level = 'county')
+breast_summary <- summarise_breast_screening(breast_data)
+plot_breast_mammogram_county_coverage(breast_summary)
+```
+
+
+# Plot Breast Cancer Screening Abnormal Rate
+
+
+`plot_breast_abnormal_rate()` draws a line chart of abnormal rate for CBE and mammogram, over the period column present in `data` -- the breast counterpart to [`plot_cervical_positivity()`](../visualizing-cervical-cancer-screening/plot-cervical-positivity.md).
+
+## Usage
+
+```r
+plot_breast_abnormal_rate(data)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_breast_screening()`](../breast-cancer-screening/summarise-breast-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). Must have a `cbe_coverage` column, so `data` needs to have come from `level = "country"` or `"county"`. |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+breast_data <- get_breast_screening_data('2019-01-01', '2025-12-31')
+breast_summary <- summarise_breast_screening(breast_data, .by = year)
+plot_breast_abnormal_rate(breast_summary)
+```
+
+
+# Colorectal cancer screening
+
+
+Downloads data related to colorectal cancer screening
+
+| Topic | Description |
+|---|---|
+| [`get_colorectal_fobt()`](./get-colorectal-fobt.md) | Retrieves Data for Colorectal Screening Using FOBT |
+| [`get_colorectal_colonoscopy()`](./get-colorectal-colonoscopy.md) | Retrieves Data for Colorectal Screening using Colonoscopy |
+| [`get_colorectal_screening_data()`](./get-colorectal-screening-data.md) | Fetch the Raw Data Behind a Colorectal Cancer Screening Summary |
+| [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) | Summarise Colorectal Cancer Screening Data Already Fetched |
+
+
+# Retrieves Data for Colorectal Screening Using FOBT
+
+
+`get_colorectal_fobt()` retrieves data for colorectal screening using FOBT within a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_colorectal_fobt(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing data for colorectal screening with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (45-54, 55-64, or 65-75).
+- element - The FOBT result (Positive, Negative).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_colorectal_fobt(start_date = '2023-02-01')
+data
+```
+
+
+# Retrieves Data for Colorectal Screening using Colonoscopy
+
+
+`get_colorectal_colonoscopy()` retrieves data for colorectal screening using colonoscopy within a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_colorectal_colonoscopy(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing data for colorectal screening with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- age_group - The age group category of the report (45-54, 55-64, or 65-75).
+- element - The colonoscopy finding (No Abnormality, Polyps, Cancer, Other Abnormalities).
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_colorectal_colonoscopy(start_date = '2023-02-01')
+data
+```
+
+
+# Fetch the Raw Data Behind a Colorectal Cancer Screening Summary
+
+
+`get_colorectal_screening_data()` fetches the target population and raw FOBT/colonoscopy data that [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) needs, as a single bundle, without aggregating them. Call this once and pass the result to [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) as many times as you like (e.g. with a different `.by`) without re-fetching from KHIS.
+
+## Usage
+
+```r
+get_colorectal_screening_data(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. Required, in the format `YYYY-MM-dd`. Its calendar year is also used to look up the target ramp for that year. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired level of aggregation: `"country"` (default), `"county"`, `"subcounty"`, `"ward"` or `"facility"`. `target` is only fetched at `"country"` or `"county"`, the levels supported by [`get_colorectal_target_population()`](../target-population/target-population.md); see Details. |
+| `organisations` | A list of organisation unit ids to filter the FOBT/ colonoscopy data to before aggregating. Does not filter the target population; see Details. |
+| `...` | Other analytics query options, forwarded to [`get_colorectal_fobt()`](./get-colorectal-fobt.md) and [`get_colorectal_colonoscopy()`](./get-colorectal-colonoscopy.md) (and from there on to [`get_analytics_formatted()`](../analytics-table-data/get-analytics-formatted.md) and the underlying KHIS analytics call). |
+
+## Value
+
+A list with three tibbles -- `target` (from [`get_colorectal_target_population()`](../target-population/target-population.md), or `NULL` at `level = "subcounty"`, `"ward"` or `"facility"`), `fobt` (from [`get_colorectal_fobt()`](./get-colorectal-fobt.md)) and `colonoscopy` (from [`get_colorectal_colonoscopy()`](./get-colorectal-colonoscopy.md)) -- with the requested `level` recorded in a `"level"` attribute.
+
+## Details
+
+Per the [Kenya National Cancer Screening and Early Diagnosis Guidelines 2024](<https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf>), FOBT and colonoscopy are not two independent, additive screening options: average-risk clients are "offered an annual FOBT," and a positive FOBT is to be followed by colonoscopy (colonoscopy is also the primary test offered directly to increased/high-risk clients). This fetches both, so [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) can follow that structure rather than simply adding the two together.
+
+FOBT/colonoscopy data can be fetched at any `level`, but [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) only provides population projections at `"country"` and `"county"` granularity. So at `level = "subcounty"`, `"ward"` or `"facility"`, `target` is `NULL`, and [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) omits `target`, `months` and `coverage` from its output rather than erroring. The `level` the data was fetched at is recorded in a `"level"` attribute on the returned list, which is how [`summarise_colorectal_screening()`](./summarise-colorectal-screening.md) knows whether to include them.
+
+If `organisations` is used to filter to a subset of facilities, `target` still represents the full country/county population -- it is not reduced to match the filtered organisations -- so `coverage` is only meaningful when `organisations` covers (or is left as) the whole area being summarised.
+
+## Examples
+
+``` r
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+
+# Re-summarise the same fetch different ways, with no further KHIS calls
+summarise_colorectal_screening(colorectal_data)
+summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+
+# Facility-level data has no target population or coverage, only volumes
+facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
+summarise_colorectal_screening(facility_data)
+```
+
+
+# Summarise Colorectal Cancer Screening Data Already Fetched
+
+
+`summarise_colorectal_screening()` does the aggregation, joining and coverage calculation for a bundle fetched with [`get_colorectal_screening_data()`](./get-colorectal-screening-data.md), from Faecal Occult Blood Test (FOBT) and colonoscopy data. FOBT drives `coverage` against the target population, since it is the primary test for the average-risk target population; `colonoscopy_follow_up_rate` reports colonoscopy as a follow-up rate against FOBT positives (see Details), rather than treating the two as independent, additive screening volumes. Fetch once with [`get_colorectal_screening_data()`](./get-colorectal-screening-data.md), then call this as many times as you like -- e.g. with a different `.by` -- without re-fetching from KHIS.
+
+## Usage
+
+```r
+summarise_colorectal_screening(data, .by = NULL, .filter = NULL)
+```
+
+## Arguments
+
+- `data`: A list as returned by [`get_colorectal_screening_data()`](./get-colorectal-screening-data.md): a `target`, `fobt` and `colonoscopy` tibble, with the organisation unit level fetched recorded in a `"level"` attribute.
+- `.by`: Optional, unquoted column name(s) to additionally group by, e.g. `.by = fiscal_year` or `.by = c(fiscal_year, quarter)`. Defaults to `NULL`, which aggregates across the whole range covered by `data`, at the full organisation unit granularity `data` was fetched at (e.g. one row per facility, if fetched at `level = "facility"`), as a single period.
+
+  `.by` can also name organisation unit columns (`county`, `subcounty`, `ward`, `facility`) to re-aggregate `data` at a coarser level than it was fetched at -- e.g. `data` fetched at `level = "facility"`, then `.by = c(county, subcounty, year, month)` to collapse `ward` and `facility` away, grouping by county and subcounty instead.
+
+  Naming `.by` at all but leaving out every organisation unit column -- e.g. `.by = year` alone -- rolls `data` all the way up to a single national total per period, regardless of the level it was fetched at; this is different from leaving `.by` as `NULL`, which keeps the full fetched granularity.
+
+  If `data` already has a `target` (fetched at `level = "country"` or `"county"`), `.by` can still go coarser than that -- e.g. `.by = year` alone, or `.by = country` explicitly, on `data` fetched at `level = "county"` -- and sums the county-level `target` down to a single national total instead of staying at county granularity. It cannot go finer, since kpp2019 has no population data below county level. If `data` has no `target` (fetched at `level = "subcounty"`, `"ward"` or `"facility"`) but `.by` re-aggregates it back up to `country` or `county` level, it is derived on the fly instead -- see Details.
+- `.filter`: Optional, an unquoted logical expression used to filter `fobt` and `colonoscopy` (not `target`) before aggregating, e.g. `.filter = subcounty == 'Hamisi'`. Works like [`dplyr::filter()`](https://rdrr.io/cran/dplyr/man/filter.html)'s condition, evaluated with `data`'s columns in scope (any organisation unit, period, `age_group` or `element` column). `target` is left as-is, matching how the `organisations` argument of [`get_colorectal_screening_data()`](./get-colorectal-screening-data.md) does not reduce it either -- see its Details.
+
+## Value
+
+A tibble with one row per organisation unit grouping (see `.by`), and the following columns: the organisation unit columns present in `data` (`country`, and `county`, `subcounty`, `ward`, `facility` as applicable), any `.by` period columns, `target`, `months`, `fobt_screened`, `coverage`, `fobt_positive`, `fobt_negative`, `fobt_positivity`, `colonoscopy_total`, `colonoscopy_follow_up_rate`, `no_abnormality`, `polyps`, `cancer`, `other_abnormalities`. `target`, `months` and `coverage` are omitted only when `data` has no `target` and `.by` does not narrow the organisation unit grouping down to `country` or `county` either (see `.by` and Details).
+
+## Details
+
+- `coverage` = `fobt_screened / (target / 12 * months)`, where `target` is [`get_colorectal_target_population()`](../target-population/target-population.md)'s ramped annual target and `months` is the number of distinct months of data underlying the row -- so a range shorter than a year is compared against a proportionally smaller target rather than the full annual one.
+- `colonoscopy_follow_up_rate` = `colonoscopy_total / fobt_positive`: of those with a positive FOBT, how many received a follow-up colonoscopy. `colonoscopy_total` also includes colonoscopies for increased/high-risk clients screened directly (not preceded by an FOBT), so this rate can exceed 1.
+
+When `data` has no `target` but `.by` narrows the organisation unit grouping down to `country` or `county` (see `.by`), the target population is fetched lazily via [`get_colorectal_target_population()`](../target-population/target-population.md): a single target, anchored to the earliest year present in `data`, unless `year` is itself one of the columns named in `.by` -- in which case a separate target is derived for each year present.
+
+## Examples
+
+``` r
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31')
+summarise_colorectal_screening(colorectal_data, .by = fiscal_year)
+
+# Fetched at facility level, then re-aggregated up to county/subcounty
+facility_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'facility')
+summarise_colorectal_screening(facility_data, .by = c(county, subcounty, year, month))
+
+# Re-aggregated up to county instead -- target/coverage are derived on
+# the fly, even though facility_data itself has no target
+summarise_colorectal_screening(facility_data, .by = c(county, year, month))
+
+# Restrict to one subcounty, instead of filtering the result afterwards
+summarise_colorectal_screening(
+  facility_data,
+  .by = c(county, subcounty, year, month),
+  .filter = subcounty == 'Hamisi'
+)
+```
+
+
+# Visualizing colorectal cancer screening
+
+
+Plotting the output of summarise_colorectal_screening()
+
+| Topic | Description |
+|---|---|
+| [`plot_colorectal_fobt_trend()`](./plot-colorectal-fobt-trend.md) | Plot Colorectal Cancer FOBT Screening Volume and Coverage Over Time |
+| [`plot_colorectal_fobt_county_coverage()`](./plot-colorectal-fobt-county-coverage.md) | Plot Colorectal Cancer FOBT Screening Coverage by County |
+| [`plot_colorectal_colonoscopy_rate()`](./plot-colorectal-colonoscopy-rate.md) | Plot Colorectal Cancer Colonoscopy Follow-Up Rate Over Time |
+| [`plot_colorectal_colonoscopy_rate_by_county()`](./plot-colorectal-colonoscopy-rate-by-county.md) | Plot Colorectal Cancer Colonoscopy Follow-Up Rate by County |
+
+
+# Plot Colorectal Cancer FOBT Screening Volume and Coverage Over Time
+
+
+`plot_colorectal_fobt_trend()` draws a single combination chart: FOBT coverage as a line against `target`, and the number of women screened as labelled bars compressed into a band along the bottom, over the period column present in `data`.
+
+## Usage
+
+```r
+plot_colorectal_fobt_trend(data, target = 1, bar_height = 0.4)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_colorectal_screening()`](../colorectal-cancer-screening/summarise-colorectal-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). Must have a `coverage` column, so `data` needs to have come from `level = "country"` or `"county"`. |
+| `target` | Coverage value the dashed reference line is drawn at, and the top of the percentage axis (see Details). Defaults to `1` (100% of that year's phased target). |
+| `bar_height` | Fraction of the percentage axis (0 to `target`) the tallest bar may occupy, keeping bars in a low band so the coverage line reads clearly above them. Defaults to `0.4`. |
+
+## Value
+
+A ggplot object
+
+## Details
+
+`coverage` (from [`summarise_colorectal_screening()`](../colorectal-cancer-screening/summarise-colorectal-screening.md)) is already a ratio against that year's phased target population (see [`get_colorectal_target_population()`](../target-population/target-population.md): the eligible population targeted ramps from 5% in 2021 to 42% by 2030) -- so `target = 1` means "reached the phased target for that year," not a fixed share of the whole eligible population. Volume and coverage otherwise have no fixed relationship to each other from one period to the next, so bars are capped to `bar_height` of the `c(0, target)` axis rather than scaled to align with any particular coverage value, for the same reason described in [`plot_cervical_trend()`](../visualizing-cervical-cancer-screening/plot-cervical-trend.md)'s Details.
+
+## Examples
+
+``` r
+colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31')
+colorectal_summary <- summarise_colorectal_screening(colorectal_data, .by = year)
+plot_colorectal_fobt_trend(colorectal_summary)
+```
+
+
+# Plot Colorectal Cancer FOBT Screening Coverage by County
+
+
+`plot_colorectal_fobt_county_coverage()` draws a horizontal bar chart of FOBT coverage by county for a single year, colour-coded by performance tier (green, yellow, red) -- the by-county counterpart to [`plot_colorectal_fobt_trend()`](./plot-colorectal-fobt-trend.md), mirroring [`plot_cervical_county_coverage()`](../visualizing-cervical-cancer-screening/plot-cervical-county-coverage.md).
+
+## Usage
+
+```r
+plot_colorectal_fobt_county_coverage(
+  data,
+  green = 1,
+  yellow = 0.5,
+  year = NULL
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_colorectal_screening()`](../colorectal-cancer-screening/summarise-colorectal-screening.md), called with `level = 'county'`. |
+| `green` | Coverage at or above which a county is coloured green (on target). Defaults to `1` (100% of that year's phased target; see [`plot_colorectal_fobt_trend()`](./plot-colorectal-fobt-trend.md)'s Details). |
+| `yellow` | Coverage at or above which (and below `green`) a county is coloured yellow, rather than red. Defaults to `0.5`. |
+| `year` | If `data` has a `year` column (i.e. `.by` included `year`), which year to plot. Defaults to the most recent year present. Ignored if `data` has no `year` column (e.g. it already covers a single year). |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_summary <- summarise_colorectal_screening(colorectal_data)
+plot_colorectal_fobt_county_coverage(colorectal_summary)
+```
+
+
+# Plot Colorectal Cancer Colonoscopy Follow-Up Rate Over Time
+
+
+`plot_colorectal_colonoscopy_rate()` draws a single combination chart, built the same way as [`plot_cervical_treatment_rate()`](../visualizing-cervical-cancer-screening/plot-cervical-treatment-rate.md): colonoscopy follow-up rate (colonoscopies / FOBT-positive) as a line against a target, and the number of colonoscopies performed as labelled bars compressed into a band along the bottom, over the period column present in `data`. Unlike the FOBT charts, this needs no target population -- `colonoscopy_follow_up_rate` is colonoscopies divided by FOBT positives, not compared against a population estimate -- so it works at any `level`, as long as `data` is aggregated to a single place over time.
+
+## Usage
+
+```r
+plot_colorectal_colonoscopy_rate(data, target = 0.9, bar_height = 0.4)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_colorectal_screening()`](../colorectal-cancer-screening/summarise-colorectal-screening.md), called with `.by` set to a period column and aggregated to a single `level` (no `county` breakdown; summarise across counties first if needed). Must have a `coverage` column, so `data` needs to have come from `level = "country"` or `"county"`. |
+| `target` | Follow-up rate value the dashed reference line is drawn at, and the top of the percentage axis (see [`plot_cervical_trend()`](../visualizing-cervical-cancer-screening/plot-cervical-trend.md)'s Details for why bars are capped rather than scaled to this axis). Defaults to `0.90`. The national guidelines call for a positive FOBT to be followed by colonoscopy but do not specify a target percentage, so treat this default as a reasonable aspiration (matching the "90" in the WHO 90-70-90 cervical strategy), not an official colorectal figure. |
+| `bar_height` | Fraction of the percentage axis (0 to `target`) the tallest bar may occupy, keeping bars in a low band so the coverage line reads clearly above them. Defaults to `0.4`. |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+colorectal_data <- get_colorectal_screening_data('2019-01-01', '2025-12-31')
+colorectal_summary <- summarise_colorectal_screening(colorectal_data, .by = year)
+plot_colorectal_colonoscopy_rate(colorectal_summary)
+```
+
+
+# Plot Colorectal Cancer Colonoscopy Follow-Up Rate by County
+
+
+`plot_colorectal_colonoscopy_rate_by_county()` draws a horizontal bar chart of colonoscopy follow-up rate by county for a single year, colour-coded by performance tier -- the by-county counterpart to [`plot_colorectal_colonoscopy_rate()`](./plot-colorectal-colonoscopy-rate.md), mirroring [`plot_cervical_treatment_rate_by_county()`](../visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county.md). Unlike the FOBT county chart, this needs no target population, so it works even on data fetched below county level, as long as a `county` column is present.
+
+## Usage
+
+```r
+plot_colorectal_colonoscopy_rate_by_county(
+  data,
+  green = 0.9,
+  yellow = 0.6,
+  year = NULL
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `data` | A tibble from [`summarise_colorectal_screening()`](../colorectal-cancer-screening/summarise-colorectal-screening.md), called with `level = 'county'`. |
+| `green` | Follow-up rate at or above which a county is coloured green (on target). Defaults to `0.90` (see [`plot_colorectal_colonoscopy_rate()`](./plot-colorectal-colonoscopy-rate.md)'s `target` for why). |
+| `yellow` | Follow-up rate at or above which (and below `green`) a county is coloured yellow, rather than red. Defaults to `0.60`. |
+| `year` | If `data` has a `year` column (i.e. `.by` included `year`), which year to plot. Defaults to the most recent year present. Ignored if `data` has no `year` column (e.g. it already covers a single year). |
+
+## Value
+
+A ggplot object
+
+## Examples
+
+``` r
+colorectal_data <- get_colorectal_screening_data('2025-01-01', '2025-12-31', level = 'county')
+colorectal_summary <- summarise_colorectal_screening(colorectal_data)
+plot_colorectal_colonoscopy_rate_by_county(colorectal_summary)
+```
+
+
+# Download laboratory diagnostic data
+
+
+Download laboratory diagnostics data
+
+| Topic | Description |
+|---|---|
+| [`get_lab_fluid_cytology()`](./get-lab-fluid-cytology.md) | Retrieves the Fluid Cytology Data |
+| [`get_lab_tissue_histology()`](./get-lab-tissue-histology.md) | Retrieves the Tissue Histology Laboratory Data |
+| [`get_lab_bone_marrow()`](./get-lab-bone-marrow.md) | Retrieves the Bone Marrow Laboratory Data |
+| [`get_lab_fna()`](./get-lab-fna.md) | Retrieves the Fine-Needle Aspiration Laboratory Data |
+| [`get_lab_smears()`](./get-lab-smears.md) | Retrieves the Cytology Smears Laboratory Data |
+
+
+# Retrieves the Fluid Cytology Data
+
+
+`get_lab_fluid_cytology()` retrieves fluid cytology lab data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_lab_fluid_cytology(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing fluid cytology lab data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- category - The age group category of the report
+- element - The data element.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_lab_fluid_cytology(start_date = '2023-02-01')
+data
+```
+
+
+# Retrieves the Tissue Histology Laboratory Data
+
+
+`get_lab_tissue_histology()` retrieves tissue histology lab data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_lab_tissue_histology(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing tissue histology lab data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- category - The age group category of the report
+- element - The data element.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_lab_tissue_histology(start_date = '2023-02-01')
+data
+```
+
+
+# Retrieves the Bone Marrow Laboratory Data
+
+
+`get_lab_bone_marrow()` retrieves bone marrow lab data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_lab_bone_marrow(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing bone marrow lab data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- category - The age group category of the report
+- element - The data element.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_lab_bone_marrow(start_date = '2023-02-01')
+data
+```
+
+
+# Retrieves the Fine-Needle Aspiration Laboratory Data
+
+
+`get_lab_fna()` retrieves fine-needle aspiration lab data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_lab_fna(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing fine-needle aspiration lab data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- category - The age group category of the report
+- element - The data element.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_lab_fna(start_date = '2023-02-01')
+data
+```
+
+
+# Retrieves the Cytology Smears Laboratory Data
+
+
+`get_lab_smears()` retrieves cytology smears lab data for a specified period from the KHIS API server.
+
+## Usage
+
+```r
+get_lab_smears(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble containing cytology smears lab data with the following columns:
+
+- country - Name of the country.
+- county - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
+- subcounty - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
+- ward - Name of the ward. Optional if the level is `ward` or `facility`.
+- facility - Name of the health facility. Optional if the level `facility`.
+- period - The month and year of the data.
+- fiscal_year- The financial year of the report(July-June Cycle).
+- year - The calendar year of the report.
+- month - The month name of the report.
+- category - The age group category of the report
+- element - The data element.
+- value - The number reported.
+
+## Examples
+
+``` r
+# Download data from February 2023 to current date
+data <- get_lab_smears(start_date = '2023-02-01')
+data
+```
+
+
+# Authorization Credentials
+
+
+Take and securely store the KHIS authorization credentials
+
+| Topic | Description |
+|---|---|
+| [`khis_login()`](./khis-login.md) | Log in to the Kenya Health Information System |
+| [`reexports`](./reexports.md) | Objects exported from other packages |
+| [`cancerscreening-configuration`](./cancerscreening-configuration.md) | cancerscreening configuration |
+
+
+# Log in to the Kenya Health Information System
+
+
+`khis_login()` sets the credentials for accessing the Kenya Health Information System (KHIS), the only DHIS2 instance cancerscreening works with. It wraps [`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html), which does all of the actual credential handling and storage, and is the recommended way to authenticate with cancerscreening.
+
+## Usage
+
+```r
+khis_login(
+  username = NULL,
+  password = NULL,
+  token = NULL,
+  server = .khis_server,
+  api_version = NULL,
+  config_path = NULL
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `username` | The DHIS2 username. Only required if neither `config_path` nor `token` is provided. |
+| `password` | The DHIS2 password. Only required if neither `config_path` nor `token` is provided. |
+| `token` | A DHIS2 Personal Access Token, as an alternative to `username`/`password`. |
+| `server` | The server URL of the DHIS2 instance. Defaults to the current KHIS server, `"https://hiskenya.dha.go.ke"`. |
+| `api_version` | Optional. Pins requests to a specific DHIS2 API version, e.g. `"40"`. |
+| `config_path` | An optional path to a configuration file containing either `username`/`password` or a `token`, and optionally `server`. If the file specifies its own `server`, that takes precedence over the `server` argument. |
+
+## Value
+
+Auth object, invisibly. Called for side effects.
+
+## Details
+
+Unlike [`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html), `server` defaults to the current KHIS server, `"https://hiskenya.dha.go.ke"`, so you do not need to pass it yourself. This also future-proofs your code: khisr currently falls back to a deprecated default server if `server` is omitted, but that fallback (and the older `base_url` argument it replaced) will eventually be removed, at which point `server` becomes mandatory for [`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html). Code using `khis_login()` is unaffected either way.
+
+[`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html) is still re-exported and works exactly as documented there; use it directly only if you have a specific reason to point cancerscreening at a different DHIS2 instance. The data-retrieval functions in this package rely on data element and dataset ids specific to KHIS, so results retrieved from another instance may come back empty or incorrect; they will warn you if the configured server does not look like KHIS, regardless of which of the two functions set the credentials.
+
+## See also
+
+[`khisr::khis_cred()`](https://rdrr.io/cran/khisr/man/khis_cred.html), which this wraps.
+
+## Examples
+
+```r
+# Uses https://hiskenya.dha.go.ke by default
+khis_login(username = 'KHIS username', password = 'KHIS password')
+
+# Personal access token, as an alternative to username/password
+khis_login(token = 'd2pat_...')
+
+# Set credentials using a configuration path
+khis_login(config_path = 'path/to/secret.json')
+```
+
+
+# Objects exported from other packages
+
+
+These objects are imported from other packages. Follow the links below to see their documentation.
+
+- **khisr**: [`get_category_option_combos`](https://rdrr.io/cran/khisr/man/metadata-helpers.html), [`get_data_elements`](https://rdrr.io/cran/khisr/man/metadata-helpers.html), [`get_data_sets`](https://rdrr.io/cran/khisr/man/metadata-helpers.html), [`get_metadata`](https://rdrr.io/cran/khisr/man/get_metadata.html), [`get_organisation_units`](https://rdrr.io/cran/khisr/man/metadata-helpers.html), [`khis_base_url`](https://rdrr.io/cran/khisr/man/khis_base_url.html), [`khis_cred`](https://rdrr.io/cran/khisr/man/khis_cred.html), [`khis_cred_clear`](https://rdrr.io/cran/khisr/man/khis_cred_clear.html), [`khis_has_cred`](https://rdrr.io/cran/khisr/man/khis_has_cred.html), [`khis_username`](https://rdrr.io/cran/khisr/man/khis_username.html), [`metadata_filter`](https://rdrr.io/cran/khisr/man/metadata-filter.html)
+- **magrittr**: [`%>%`](https://rdrr.io/cran/magrittr/man/pipe.html)
+
+
+# cancerscreening configuration
+
+
+Some aspects of cancerscreening behaviour can be controlled via an option.
+
+## Usage
+
+```r
+with_cancerscreening_quiet(code)
+
+local_cancerscreening_quiet(env = parent.frame())
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `code` | Code to execute quietly |
+| `env` | The environment to use for scoping |
+
+## Value
+
+No return value, called for side effects
+
+No return value, called for side effects
+
+No return value, called for side effects
+
+## Messages
+
+The `cancerscreening_quiet` option can be used to suppress messages form cancerscreening. By default, cancerscreening always messages, i.e. it is *not* quiet.
+
+set `cancerscreening_quiet` to `TRUE` to suppress message, by one of these means, in order of decreasing scope:
+
+- Put `options(cancerscreening_quiet = TRUE)` in the start-up file, such as `.Rprofile`, or in your R script
+- Use `local_cancerscreening_quiet()` to silence cancerscreening in a specific scope
+- Use `with_cancerscreening_quite` to run small bit of code silently
+
+`local_cancerscreening_quiet` and `with_cancerscreening` follow the conventions of the withr package (<https://withr.r-lib.org>).
+
+## Examples
+
+```r
+  # message: "The credentials have been set."
+  khis_cred(username = 'username', password = 'password')
+
+  # suppress messages for a small amount of code
+  with_cancerscreening_quiet(
+    khis_cred(username = 'username', password = 'password')
+  )
+
+  # message: "The credentials have been set."
+  khis_cred(username = 'username', password = 'password')
+
+  # suppress messages for a in a specific scope
+  local_cancerscreening_quiet()
+
+  # no message
+  khis_cred(username = 'username', password = 'password')
+
+  # clear credentials
+  khis_cred_clear()
+```
+
+
+# Target population
+
+
+Fetches the target population for the different screening programs
+
+| Topic | Description |
+|---|---|
+| [`target_population()`](./target-population.md) | Screening Target Populations |
+| [`get_filtered_population()`](./get-filtered-population.md) | Filters the Population |
+
+
+# Screening Target Populations
+
+
+These functions subsets the Kenyan population to the desirable screening population.
+
+## Usage
+
+```r
+get_cervical_target_population(year, level = c("country", "county"))
+
+get_breast_cbe_target_population(year, level = c("country", "county"))
+
+get_breast_mammogram_target_population(year, level = c("country", "county"))
+
+get_colorectal_target_population(year, level = c("country", "county"))
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `year` | Year for which to estimate population. |
+| `level` | The desired level of the organization unit hierarchy to retrieve data for: `"country"` (default) or `"county"`. |
+
+## Value
+
+A tibble containing the target screening population
+
+- country - name of the country, always `"Kenya"`
+- county - name of the county. Only present if the level is county
+- target - number to be screened
+
+A tibble containing the target screening population
+
+A tibble containing the target screening population
+
+A tibble containing the target screening population
+
+## Details
+
+`get_cervical_target_population()` subsets the target population for cervical cancer screening: females aged between 25 years and 50 years
+
+`get_breast_cbe_target_population()` subsets the target population for clinical breast examination: females aged between 25 years and 74 years
+
+`get_breast_mammogram_target_population()` subsets the target population for breast cancer screening through mammography: females aged between 40 years to 74 years
+
+`get_colorectal_target_population()` subsets the target population for colorectal cancer screening: males and females aged between 45 years to 75 years
+
+These target populations are guided by the [Kenya National Cancer Screening and Early Diagnosis Guidelines 2024](<https://www.afro.who.int/sites/default/files/2025-03/National%20Cancer%20Screening%20Guidelines%202024.pdf>). The population projections for the country and counties are sourced from the [kpp2019](<https://cran.r-project.org/package=kpp2019>) package, which provides the Kenya National Bureau of Statistics' 2019 census-based population projections by county, age and sex. Projections are available for the years 2020 to 2035; years outside this range are clamped to the nearest bound.
+
+Cervical cancer screening follows the WHO Cervical Cancer Elimination Strategy 2030 target: every eligible woman screened once every 5 years, so the annual target is the female population aged 25-49 divided by 5. The population snapshot used steps in two bands rather than growing smoothly year by year: requests for 2025 and earlier use the population projected for 2025, and requests for 2026 and later use the population projected for 2030 -- so, for example, `year = 2021` and `year = 2025` return the same target, as do `year = 2026` and `year = 2030`.
+
+Breast and colorectal cancer targets ramp up over the years 2021-2030 as a proportion of the eligible population (5% in 2021 rising to 42% in 2030), reflecting the phased scale-up of these screening programmes; years outside 2021-2030 are clamped to the nearest bound.
+
+## Examples
+
+``` r
+# Get the country projection for cervical cancer screening for the year 2024
+target_population <- get_cervical_target_population(2024)
+target_population
+```
+
+```output
+# A tibble: 1 × 2
+  country   target
+  <chr>      <dbl>
+1 Kenya   1783454.
+```
+
+``` r
+# Get the projection for cervical cancer screening for 2022 by county
+target_population <- get_cervical_target_population(2022, level = 'county')
+target_population
+```
+
+```output
+# A tibble: 47 × 3
+   country county       target
+   <chr>   <fct>         <dbl>
+ 1 Kenya   Mombasa      53179.
+ 2 Kenya   Kwale        26683.
+ 3 Kenya   Kilifi       49226.
+ 4 Kenya   Tana River    9388.
+ 5 Kenya   Lamu          5170.
+ 6 Kenya   Taita-Taveta 11728.
+ 7 Kenya   Garissa      28986.
+ 8 Kenya   Wajir        25231.
+ 9 Kenya   Mandera      26940.
+10 Kenya   Marsabit     14284.
+# ℹ 37 more rows
+```
+
+``` r
+# Get the projection for CBE for 2022 by county
+target_population <- get_breast_cbe_target_population(2022, level = 'county')
+target_population
+```
+
+```output
+# A tibble: 47 × 3
+   country county       target
+   <chr>   <fct>         <dbl>
+ 1 Kenya   Mombasa      23368.
+ 2 Kenya   Kwale        12529.
+ 3 Kenya   Kilifi       26931.
+ 4 Kenya   Tana River    4332.
+ 5 Kenya   Lamu          2478.
+ 6 Kenya   Taita-Taveta  6885.
+ 7 Kenya   Garissa      13166.
+ 8 Kenya   Wajir        10090.
+ 9 Kenya   Mandera      10478.
+10 Kenya   Marsabit      6131.
+# ℹ 37 more rows
+```
+
+``` r
+# Get the country projection of women to perform mammogram for the year 2024
+target_population <- get_breast_mammogram_target_population(2024)
+target_population
+```
+
+```output
+# A tibble: 1 × 2
+  country  target
+  <chr>     <dbl>
+1 Kenya   753152.
+```
+
+``` r
+# Get the country projection colorectal cancer screening for the year 2024
+target_population <- get_colorectal_target_population(2024)
+target_population
+```
+
+```output
+# A tibble: 1 × 2
+  country   target
+  <chr>      <dbl>
+1 Kenya   1064810.
+```
+
+
+# Filters the Population
+
+
+`get_filtered_population()` filters the [kpp2019](https://rdrr.io/cran/kpp2019/man/pop1.html) county population projections based on age and level for the given year
+
+## Usage
+
+```r
+get_filtered_population(
+  year,
+  min_age,
+  max_age,
+  modifier = 1,
+  level = c("country", "county"),
+  pop_sex = c("female", "male", "both")
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `year` | The year to project the population for. Projections are only available for 2020 to 2035; values outside this range are clamped to the nearest bound. |
+| `min_age` | The minimum age to include in the filtered data |
+| `max_age` | The maximum age to include in the filtered data |
+| `modifier` | A multiplier that affect the population projection. Default 1 |
+| `level` | The desired level of the organization unit hierarchy to retrieve data for: `"country"` or `"county"`. |
+| `pop_sex` | The desired population sex: `"male"`, `"female"` (default), `"both"` |
+
+## Value
+
+A tibble containing the target population
+
+## Examples
+
+``` r
+# Get the female population in 2022 aged 25-49 years
+filtered_population <- get_filtered_population(2022, 25, 49, pop_sex = 'female')
+filtered_population
+```
+
+```output
+# A tibble: 1 × 2
+  country   target
+  <chr>      <dbl>
+1 Kenya   8162084.
+```
+
+``` r
+# Get 5% male population in 2022 aged 40-75 years
+filtered_population <- get_filtered_population(2022, 40, 75, modifier = 0.05, pop_sex = 'male')
+filtered_population
+```
+
+```output
+# A tibble: 1 × 2
+  country  target
+  <chr>     <dbl>
+1 Kenya   225239.
+```
+
+
+# Analytics table data
+
+
+Functions for retrieving information from the analytics table
+
+| Topic | Description |
+|---|---|
+| [`get_screening_reporting_analytics()`](./get-screening-reporting-analytics.md) | Retrieves Reporting Metrics for Screening Tool |
+| [`get_analytics_formatted()`](./get-analytics-formatted.md) | Retrieves Analytics Table Data from KHIS |
+
+
+# Retrieves Reporting Metrics for Screening Tool
+
+
+`get_screening_reporting_analytics()` It fetches the reporting metrics for the screening tool (MOH 745).
+
+## Usage
+
+```r
+get_screening_reporting_analytics(
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble with the reporting metrics.
+
+## Examples
+
+``` r
+# Download screening metric from February 2023 to current date
+data <- get_screening_reporting_analytics(start_date = '2023-02-01')
+data
+```
+
+
+# Retrieves Analytics Table Data from KHIS
+
+
+`get_analytics_formatted()` fetches data from the KHIS analytics data tables for a given period and data element(s), without performing any aggregation.
+
+## Usage
+
+```r
+get_analytics_formatted(
+  element_ids,
+  start_date,
+  end_date = NULL,
+  level = c("country", "county", "subcounty", "ward", "facility"),
+  organisations = NULL,
+  ...
+)
+```
+
+## Arguments
+
+| Argument | Description |
+|---|---|
+| `element_ids` | A vector of data element IDs for which to retrieve data. Required. |
+| `start_date` | The start date to retrieve data. It is required and in the format `YYYY-MM-dd`. |
+| `end_date` | The ending date for data retrieval (default is the current date). |
+| `level` | The desired data granularity: `"country"` (the default), `"county"`, `"subcounty"`, `"ward"`, or `"facility"`. |
+| `organisations` | A list of organization units ids to be filtered. |
+| `...` | Other options that can be passed onto KHIS API. |
+
+## Value
+
+A tibble with detailed information, including:
+
+- Geographical identifiers (country, county, subcounty, ward, facility, depending on level)
+- Reporting period (month, year, fiscal year)
+- Data element names
+- Category options
+- Reported values
+
+## Details
+
+- Retrieves data directly from KHIS analytics tables.
+- Supports optional arguments for providing organization lists, data elements, and categories.
+- Allows specifying KHIS session objects, retry attempts, and logging verbosity.
+
+## Examples
+
+``` r
+# Clinical Breast Examination data elements
+# XEX93uLsAm2 = CBE Abnormal
+# cXe64Yk0QMY = CBE Normal
+element_id = c('cXe64Yk0QMY', 'XEX93uLsAm2')
+
+# Download data from February 2023 to current date
+data <- get_analytics_formatted(element_ids = element_id,
+                                start_date = '2023-02-01')
+data
+```
+
+
+# About
+
+
+Retrieve cancer screening data for cervical, breast and colorectal cancers from the Kenya Health Information System <https://hiskenya.dha.go.ke> in a consistent way.
+
+|  |  |
+| --- | --- |
+| **Version** | 1.1.1.9000 |
+| **License** | [MIT](<https://www.r-project.org/Licenses/MIT>) |
+| **Needs** | R 3.3 or later |
+| **Maintainer** | David Kariuki |
+
+## Links
+
+- [Source code](<https://github.com/damurka/cancerscreening>)
+- [Report a problem](<https://github.com/damurka/cancerscreening/issues>)
+
+## Pages
+
+- [Authors](https://cancerscreening.damurka.com/about/authors.md)
+- [Citation](https://cancerscreening.damurka.com/about/citation.md)
+- [License](https://cancerscreening.damurka.com/about/license.md)
+- [Code of conduct](https://cancerscreening.damurka.com/about/code-of-conduct.md)
+
+
+# Authors
+
+
+| Name | Role | More |
+| --- | --- | --- |
+| David Kariuki | Author, maintainer, copyright holder | [ORCID](<https://orcid.org/0009-0003-6159-1107>) |
+
+
+# Citation
+
+How to cite cancerscreening in your work.
+
+Kariuki D (2026). *cancerscreening: Streamline Access to Cancer Screening Data*. R package version 1.1.1.9000. [https://cancerscreening.damurka.com](<https://cancerscreening.damurka.com>).
+
+```bibtex
+@Manual{,
+  title = {cancerscreening: Streamline Access to Cancer Screening Data},
+  author = {David Kariuki},
+  year = {2026},
+  note = {R package version 1.1.1.9000},
+  url = {https://cancerscreening.damurka.com},
+}
+```
+
+In R, get it with:
+
+```r
+citation("cancerscreening")
+```
+
+
+# License
+
+
+cancerscreening is under the [MIT](<https://www.r-project.org/Licenses/MIT>) license.
+
+Copyright (c) 2024 cancerscreening authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+# Contributor Covenant Code of Conduct
+
+
+## Our Pledge
+
+We as members, contributors, and leaders pledge to make participation in our
+community a harassment-free experience for everyone, regardless of age, body
+size, visible or invisible disability, ethnicity, sex characteristics, gender
+identity and expression, level of experience, education, socio-economic status,
+nationality, personal appearance, race, caste, color, religion, or sexual
+identity and orientation.
+
+We pledge to act and interact in ways that contribute to an open, welcoming,
+diverse, inclusive, and healthy community.
+
+## Our Standards
+
+Examples of behavior that contributes to a positive environment for our
+community include:
+
+* Demonstrating empathy and kindness toward other people
+* Being respectful of differing opinions, viewpoints, and experiences
+* Giving and gracefully accepting constructive feedback
+* Accepting responsibility and apologizing to those affected by our mistakes,
+  and learning from the experience
+* Focusing on what is best not just for us as individuals, but for the overall
+  community
+
+Examples of unacceptable behavior include:
+
+* The use of sexualized language or imagery, and sexual attention or advances of
+  any kind
+* Trolling, insulting or derogatory comments, and personal or political attacks
+* Public or private harassment
+* Publishing others' private information, such as a physical or email address,
+  without their explicit permission
+* Other conduct which could reasonably be considered inappropriate in a
+  professional setting
+
+## Enforcement Responsibilities
+
+Community leaders are responsible for clarifying and enforcing our standards of
+acceptable behavior and will take appropriate and fair corrective action in
+response to any behavior that they deem inappropriate, threatening, offensive,
+or harmful.
+
+Community leaders have the right and responsibility to remove, edit, or reject
+comments, commits, code, wiki edits, issues, and other contributions that are
+not aligned to this Code of Conduct, and will communicate reasons for moderation
+decisions when appropriate.
+
+## Scope
+
+This Code of Conduct applies within all community spaces, and also applies when
+an individual is officially representing the community in public spaces.
+Examples of representing our community include using an official e-mail address,
+posting via an official social media account, or acting as an appointed
+representative at an online or offline event.
+
+## Enforcement
+
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported to the community leaders responsible for enforcement at codeofconduct@damurka.com. 
+All complaints will be reviewed and investigated promptly and fairly.
+
+All community leaders are obligated to respect the privacy and security of the
+reporter of any incident.
+
+## Enforcement Guidelines
+
+Community leaders will follow these Community Impact Guidelines in determining
+the consequences for any action they deem in violation of this Code of Conduct:
+
+### 1. Correction
+
+**Community Impact**: Use of inappropriate language or other behavior deemed
+unprofessional or unwelcome in the community.
+
+**Consequence**: A private, written warning from community leaders, providing
+clarity around the nature of the violation and an explanation of why the
+behavior was inappropriate. A public apology may be requested.
+
+### 2. Warning
+
+**Community Impact**: A violation through a single incident or series of
+actions.
+
+**Consequence**: A warning with consequences for continued behavior. No
+interaction with the people involved, including unsolicited interaction with
+those enforcing the Code of Conduct, for a specified period of time. This
+includes avoiding interactions in community spaces as well as external channels
+like social media. Violating these terms may lead to a temporary or permanent
+ban.
+
+### 3. Temporary Ban
+
+**Community Impact**: A serious violation of community standards, including
+sustained inappropriate behavior.
+
+**Consequence**: A temporary ban from any sort of interaction or public
+communication with the community for a specified period of time. No public or
+private interaction with the people involved, including unsolicited interaction
+with those enforcing the Code of Conduct, is allowed during this period.
+Violating these terms may lead to a permanent ban.
+
+### 4. Permanent Ban
+
+**Community Impact**: Demonstrating a pattern of violation of community
+standards, including sustained inappropriate behavior, harassment of an
+individual, or aggression toward or disparagement of classes of individuals.
+
+**Consequence**: A permanent ban from any sort of public interaction within the
+community.
+
+## Attribution
+
+This Code of Conduct is adapted from the [Contributor Covenant][homepage],
+version 2.1, available at
+<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+
+Community Impact Guidelines were inspired by
+[Mozilla's code of conduct enforcement ladder][https://github.com/mozilla/inclusion].
+
+For answers to common questions about this code of conduct, see the FAQ at
+<https://www.contributor-covenant.org/faq>. Translations are available at <https://www.contributor-covenant.org/translations>.
+
+[homepage]: https://www.contributor-covenant.org
+
+
+# Glossary
+
+What the medical and reporting words in cancerscreening mean, in plain English.
+
+Words from the clinic, and from the reports they send in.
+
+## Screening
+
+Testing people who feel well, to find a problem early.
+
+## Coverage
+
+The people screened, as a share of those who should be.
+
+## Target population
+
+How many people should be screened in a year.
+
+## Positivity
+
+How many tests out of a hundred find something.
+
+## VIA
+
+Looking at the cervix after putting on vinegar. Cheap, and gives an answer at once.
+
+## HPV
+
+A virus that causes most cervical cancer. The test looks for the virus.
+
+## Pap smear
+
+Cells taken from the cervix and looked at in a laboratory.
+
+## Thermoablation
+
+Treating early changes in the cervix with heat.
+
+## Cryotherapy
+
+Treating early changes in the cervix by freezing them.
+
+## LEEP
+
+Cutting out the changed part of the cervix with a thin wire.
+
+## CBE
+
+Clinical breast examination. A health worker checks the breasts by hand.
+
+## Mammogram
+
+An X-ray of the breast.
+
+## BI-RADS
+
+A score for breast pictures, from 0 to 6. From 4 up, it may be cancer.
+
+## FOBT
+
+A test that looks for hidden blood in stool.
+
+## Colonoscopy
+
+Looking inside the bowel with a small camera.
+
+## Cytology
+
+Looking at single cells.
+
+## Histology
+
+Looking at a piece of tissue.
+
+## Fine-needle aspiration
+
+Taking a few cells from a lump with a thin needle.
+
+## KHIS
+
+The Kenya Health Information System, where clinics send their monthly numbers.
+
+## MOH 745
+
+The monthly form for cancer screening.
+
+## MOH 711
+
+The monthly form that sums up a clinic's work. Some screening is reported there.
+
+## MOH 706
+
+The monthly form for laboratories.
+
+
+# Changelog
+
+## cancerscreening (development version)
+
+### Breaking changes
+
+* Population projections for [`get_cervical_target_population()`](/reference/target-population/target-population),
+  [`get_breast_cbe_target_population()`](/reference/target-population/target-population),
+  [`get_breast_mammogram_target_population()`](/reference/target-population/target-population),
+  [`get_colorectal_target_population()`](/reference/target-population/target-population) and [`get_filtered_population()`](/reference/target-population/get-filtered-population) now
+  come from the [kpp2019](https://cran.r-project.org/package=kpp2019)
+  package's county-level KNBS projections, replacing the previous bundled
+  2019 census data grown with a fixed annual growth formula. Projections
+  are only available for 2020-2035; years outside that range are clamped
+  to the nearest bound. One consequence: [`get_cervical_target_population()`](/reference/target-population/target-population)'s
+  `year` argument no longer changes the result -- it always targets the
+  female population aged 25-49 projected for 2030, per the WHO Cervical
+  Cancer Elimination Strategy 2030 goal.
+
+* `level = 'subcounty'` is no longer supported by the target population
+  functions or [`get_filtered_population()`](/reference/target-population/get-filtered-population), since kpp2019 has no
+  subcounty-level projections; only `'country'` and `'county'` remain.
+  Data-retrieval functions such as [`get_cervical_screened()`](/reference/cervical-cancer-screening/get-cervical-screened) are
+  unaffected and still support `subcounty`, `ward` and `facility` via the
+  live KHIS API.
+
+* [`get_filtered_population()`](/reference/target-population/get-filtered-population) no longer accepts a `rate` argument, since
+  projections now come directly from kpp2019 instead of being computed
+  from a growth formula.
+
+* KHIS moved to a new server, <https://hiskenya.dha.go.ke>. [`khis_login()`](/reference/authorization-credentials/khis-login)
+  (see below) already defaults to it.
+
+### New features
+
+* New plotting functions covering all three cancer types, all built on
+  `summarise_*_screening()`'s output:
+  - Cervical: [`plot_cervical_trend()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-trend), [`plot_cervical_county_coverage()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-county-coverage),
+    [`plot_cervical_method_mix()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-method-mix), [`plot_cervical_positivity()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-positivity),
+    [`plot_cervical_treatment_rate()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate) and
+    [`plot_cervical_treatment_rate_by_county()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-treatment-rate-by-county) -- teal, the international
+    cervical cancer awareness colour, with VIA/HPV/Pap Smear in three
+    clearly distinct hues. [`plot_cervical_trend()`](/reference/visualizing-cervical-cancer-screening/plot-cervical-trend) puts coverage on the
+    primary axis against a dashed WHO-target reference line (`0.70` by
+    default), with screening volume as bars deliberately compressed into
+    a band along the bottom so a bar's height is never mistaken for
+    meaning something about that period's coverage.
+  - Breast: [`plot_breast_cbe_trend()`](/reference/visualizing-breast-cancer-screening/plot-breast-cbe-trend), [`plot_breast_cbe_county_coverage()`](/reference/visualizing-breast-cancer-screening/plot-breast-cbe-county-coverage),
+    [`plot_breast_mammogram_trend()`](/reference/visualizing-breast-cancer-screening/plot-breast-mammogram-trend), [`plot_breast_mammogram_county_coverage()`](/reference/visualizing-breast-cancer-screening/plot-breast-mammogram-county-coverage)
+    and [`plot_breast_abnormal_rate()`](/reference/visualizing-breast-cancer-screening/plot-breast-abnormal-rate) -- pink, the international breast
+    cancer awareness colour. There is no `plot_breast_ultrasound_*()`: per
+    the national screening guidelines, ultrasound has no population-level
+    target and is not recommended for routine screening, so it isn't
+    fetched or aggregated at all.
+  - Colorectal: [`plot_colorectal_fobt_trend()`](/reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-trend),
+    [`plot_colorectal_fobt_county_coverage()`](/reference/visualizing-colorectal-cancer-screening/plot-colorectal-fobt-county-coverage),
+    [`plot_colorectal_colonoscopy_rate()`](/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate) and
+    [`plot_colorectal_colonoscopy_rate_by_county()`](/reference/visualizing-colorectal-cancer-screening/plot-colorectal-colonoscopy-rate-by-county) -- blue, the
+    international colorectal cancer awareness colour.
+
+  CBE/mammogram/FOBT coverage is already a ratio against that year's
+  *phased* target population (5% of the eligible population targeted in
+  2021, ramping to 42% by 2030), so their reference line/tier cut-off
+  defaults to `1` (100% of that year's phased target) rather than a fixed
+  percentage the way cervical's charts default to the WHO 70%/90%
+  targets.
+
+  All of these give an actionable error rather than a cryptic one if
+  `data` covers more than one place, or is missing a `coverage` column
+  (e.g. it was fetched below county level, where there's no population to
+  compute coverage against), and name the place and year in the title
+  when it's unambiguous -- e.g. "Positivity rate by screening method --
+  Hamisi (2025)".
+
+* Three new pkgdown articles -- "Cervical Cancer Screening Charts",
+  "Breast Cancer Screening Charts" and "Colorectal Cancer Screening
+  Charts" -- each walking through that cancer type's `plot_*()` functions
+  with example output and the code to produce it.
+
+* New [`get_cervical_screening_data()`](/reference/cervical-cancer-screening/get-cervical-screening-data), [`get_breast_screening_data()`](/reference/breast-cancer-screening/get-breast-screening-data) and
+  [`get_colorectal_screening_data()`](/reference/colorectal-cancer-screening/get-colorectal-screening-data), which fetch once from KHIS and pair
+  with [`summarise_cervical_screening()`](/reference/cervical-cancer-screening/summarise-cervical-screening)/[`summarise_breast_screening()`](/reference/breast-cancer-screening/summarise-breast-screening)/
+  [`summarise_colorectal_screening()`](/reference/colorectal-cancer-screening/summarise-colorectal-screening) to reshape the same fetch as many
+  ways as you like (a different `.by`, say) without re-fetching. They
+  work at `level = "subcounty"` and `"ward"`/`"facility"` too, not just
+  `"country"`/`"county"`; target population and coverage are only
+  available at `"country"` or `"county"` (kpp2019 has no population below
+  county level), so at finer levels the summary is screening
+  volumes/rates only -- unless `.by` re-aggregates the data back up to
+  `country` or `county` (e.g. `.by = c(county, year, month)`), in which
+  case target/coverage are derived on the fly for the counties present.
+  `.by` doesn't have to name an organisation unit column at all: leaving
+  it out entirely (`.by = NULL`, the default) keeps the full granularity
+  the data was fetched at, but naming period columns only -- e.g. `.by =
+  year` on data fetched at `level = "county"` -- rolls it all the way up
+  to a single national total per period instead, summing a pre-fetched
+  county-level target down to match. Whenever `.by` includes `year`, the
+  target is also re-derived separately for each year present rather than
+  reusing a single pre-fetched snapshot for every year -- a pre-fetched
+  target is always anchored to just the calendar year of the `start_date`
+  it was fetched with, so without this it would otherwise silently
+  understate or overstate coverage for every year but that one. A new
+  `.filter` argument on each `summarise_*_screening()` -- an unquoted
+  logical expression, like `dplyr::filter()`'s condition -- restricts the
+  raw data before aggregating rather than the aggregated result
+  afterwards, e.g. `.filter = subcounty == 'Hamisi'`.
+
+* New [`khis_login()`](/reference/authorization-credentials/khis-login), now the recommended way to authenticate. It wraps
+  `khisr::khis_cred()` and defaults `server` to the current KHIS server,
+  so you no longer need to pass it yourself. [`khis_cred()`](/reference/authorization-credentials/reexports) is still
+  re-exported, unmodified, for pointing cancerscreening at a different
+  DHIS2 instance.
+
+* cancerscreening now re-exports several general-purpose metadata lookup
+  functions from khisr: [`get_metadata()`](/reference/authorization-credentials/reexports), [`get_organisation_units()`](/reference/authorization-credentials/reexports),
+  [`get_data_elements()`](/reference/authorization-credentials/reexports), [`get_data_sets()`](/reference/authorization-credentials/reexports), [`get_category_option_combos()`](/reference/authorization-credentials/reexports)
+  and [`metadata_filter()`](/reference/authorization-credentials/reexports) -- use these to look up ids to pass to arguments
+  like `organisations`, without separately loading khisr.
+
+* The pkgdown site now has a light/dark mode switch, and uses Inter
+  (headings/body) and JetBrains Mono (code) from Google Fonts.
+
+### Improvements
+
+* The data-retrieval functions now warn (without blocking the call) if
+  the credentials in use were set for a server other than KHIS, since the
+  data element and dataset ids they use are specific to KHIS.
+
+### Bug fixes
+
+* Fixed a bug where five counties' target population went silently
+  missing (`NA` target, `NA` coverage) at `level = 'county'`, because
+  kpp2019 and KHIS spell some county names differently (hyphens vs
+  spaces, and "Nairobi" vs "Nairobi City"). County names are now aligned
+  before joining, matched on letters only so punctuation/spacing
+  differences don't matter.
+
+## cancerscreening 1.1.1
+
+* This release streamlines the `khisr` package by focusing on its core functionality: 
+  retrieving screening data for the MOH 745 screening tool.
+
+* **Refactored Functionality:** Previously available functions for retrieving data 
+  element metadata, organization unit metadata, and formatted datasets have been 
+  migrated to the dedicated `khisr` package. This enhances code organization and 
+  avoids redundancy.
+  
+* **New Function:** We've introduced the [`get_screening_reporting_analytics()`](/reference/analytics-table-data/get-screening-reporting-analytics)
+  function to retrieve reporting metrics associated with the MOH 745 screening 
+  tool.
+
+## cancerscreening 1.1.0
+
+#### Improved data retrieval efficiency
+
+* Updated `get_data_elements_metadata()` and `get_organisation_units_metadata()` to retrieve only necessary data, enhancing performance.
+ 
+* Introduced levels (`country`, `county`, `subcounty`, `ward`, `facility`) to functions, allowing users to specify the scope of data retrieval.
+
+#### Enhanced functionality:
+
+* Upgraded the package to utilize the `khisr` package for data retrieval.
+
+* Renamed `get_analytics()` to [`get_analytics_formatted()`](/reference/analytics-table-data/get-analytics-formatted) to avoid conflicts with `khisr`.
+
+* Added `get_data_sets_formatted()` for data set reporting metrics retrieval.
+
+* Consolidated functionalities in `get_data_elements_metadata()`: retrieves data elements, categories, and removes the need for `get_category_options_metadata()`.
+
+* Implemented functions to retrieve laboratory diagnostics data:
+  - [`get_lab_fluid_cytology()`](/reference/download-laboratory-diagnostic-data/get-lab-fluid-cytology)
+  - [`get_lab_tissue_histology()`](/reference/download-laboratory-diagnostic-data/get-lab-tissue-histology)
+  - [`get_lab_bone_marrow()`](/reference/download-laboratory-diagnostic-data/get-lab-bone-marrow)
+  - [`get_lab_fna()`](/reference/download-laboratory-diagnostic-data/get-lab-fna)
+  - [`get_lab_smears()`](/reference/download-laboratory-diagnostic-data/get-lab-smears)
+  
+#### Streamlined API:
+
+* Removed unnecessary `elements` and `categories` parameters from functions due to optimized data retrieval.
+
+* Repurposed `organizations` parameter to control the retrieved organizations using organization IDs.
+
+## cancerscreening 1.0.2
+
+* Initial CRAN submission.

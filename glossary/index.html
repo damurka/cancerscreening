@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary | cancerscreening</title>
+  <meta name="description" content="What the medical and reporting words in cancerscreening mean, in plain English.">
+  <link rel="canonical" href="https://cancerscreening.damurka.com/glossary/">
+  <meta property="og:title" content="Glossary | cancerscreening">
+  <meta property="og:description" content="What the medical and reporting words in cancerscreening mean, in plain English.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cancerscreening.damurka.com/glossary/">
+  <meta property="og:site_name" content="cancerscreening">
+  <link rel="alternate" type="text/markdown" href="/glossary.md">
+  <link rel="icon" href="/man/figures/logo.png">
+  <script>window.__DOCLY__ = {"title":"cancerscreening","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/cancerscreening","primary":false,"icon":"github"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/cancerscreening/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [MIT](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"1.1.1.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"glossary","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}};</script>
+  <script>
+    // Apply the theme (and a collapsed guides sidebar) before first paint so server-rendered pages don't flash.
+    (function () {
+      var c = window.__DOCLY__ || {}, d = document.documentElement, t = null;
+      try { t = localStorage.getItem("docly:theme"); if (localStorage.getItem("docly:sidebar") === "collapsed") d.classList.add("side-collapsed"); } catch (e) {}
+      t = t || c.theme;
+      if (!t || t === "system") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
+    })();
+  </script>
+  <link rel="stylesheet" href="/_assets/styles.css?v=9B18043561E2F512">
+  <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
+   Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
+:root {
+  --accent: #6a42b8; --bg: #fff; --text: #221833; --band: var(--bg);
+  --cervical: #1c7a6f; --breast: #c2255c; --colorectal: #1d6fa5;
+  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 750; --brand-size: 18px;
+  --hero-bg: linear-gradient(120deg, #2c1a4f, #54309a); --hero-text: #fff; --hero-link: #fff;
+  --hero-button: #fff; --hero-button-text: #3b2173; --hero-size: clamp(38px, 4.4vw, 56px);
+}
+:root[data-theme="dark"] {
+  --accent: #b79bf2; --bg: #15111d; --cervical: #5cc9bb; --breast: #f783ac; --colorectal: #74bdeb;
+  --hero-bg: linear-gradient(120deg, #1c1230, #3a2270);
+}
+.brand img { height: 34px; }
+
+/* a line in the three colours under the banner */
+.hero-top { position: relative; }
+.hero-top::after {
+  content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 6px;
+  background: linear-gradient(90deg, var(--cervical) 0 33.4%, var(--breast) 0 66.7%, var(--colorectal) 0);
+}
+
+/* the picture sits on the banner, without a frame */
+.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+/* the three figures, each in its cancer's colour */
+.full-page .facts strong { display: block; font-size: 34px; font-weight: 750; line-height: 1.15; }
+.full-page .fact { border-top-width: 5px; }
+.full-page .fact:nth-child(1) { border-color: var(--cervical); } .full-page .fact:nth-child(1) strong { color: var(--cervical); }
+.full-page .fact:nth-child(2) { border-color: var(--breast); } .full-page .fact:nth-child(2) strong { color: var(--breast); }
+.full-page .fact:nth-child(3) { border-color: var(--colorectal); } .full-page .fact:nth-child(3) strong { color: var(--colorectal); }
+</style>
+  <script>
+    // The site's colours. Those it set only for the light theme get a dark version, in a style before the site's own
+    // CSS, so any dark colour set there wins.
+    (function () {
+      var accent = (window.__DOCLY__ || {}).accentColor, site = document.getElementById("site-css"), d = document.documentElement, css = getComputedStyle(d);
+      if (!accent && !site.textContent) return;
+      var own = site.parentNode.insertBefore(document.createElement("style"), site), theme = d.getAttribute("data-theme");
+      own.textContent = ":root {} :root[data-theme=dark] {}";
+      var light = own.sheet.cssRules[0].style, dark = own.sheet.cssRules[1].style;
+      function read() { return ["--accent", "--bg", "--text"].map(function (name) { return css.getPropertyValue(name).trim(); }); }
+      d.setAttribute("data-theme", "light");
+      site.sheet.disabled = true; var before = read(); site.sheet.disabled = false;
+      if (accent) light.setProperty("--accent", accent);
+      var now = read();
+      d.setAttribute("data-theme", theme);
+      var can = window.CSS && CSS.supports("color", "oklch(from red l c h)");
+      if (now[0] !== before[0]) dark.setProperty("--accent", can ? "oklch(from " + now[0] + " max(l, .74) min(c, .16) h)" : now[0]);
+      if (can && (now[1] !== before[1] || now[2] !== before[2])) {
+        dark.setProperty("--bg", "oklch(from " + now[2] + " .18 min(c, .035) h)");
+        dark.setProperty("--text", "oklch(from " + now[2] + " .93 min(c, .012) h)");
+      }
+    })();
+  </script>
+  
+</head>
+<body>
+  <div id="app" data-ssr="1" data-kind="guide" data-route="glossary"><a class="skip-link" href="#docly-main">Skip to content</a>
+      <header class="header header-docs header-named">
+        <div class="header-left">
+          <button class="menu-btn" aria-label="Menu: Glossary" aria-haspopup="dialog" aria-expanded="false" data-action="menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14" stroke-linecap="round"/></svg><span class="menu-page">Glossary</span></button>
+          <a class="brand" href="/">
+            <img src="/man/figures/logo.png" alt="">
+            <span>cancerscreening</span><span class="tag tag-dev">1.1.1.9000</span>
+          </a>
+          <button class="theme-switch" data-action="theme" role="switch" aria-label="Dark mode"><span class="knob"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <div class="header-center">
+          <button class="search-btn" data-action="search" aria-label="Search">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd>
+          </button>
+        </div>
+        <div class="header-right">
+          
+          
+          
+          
+          
+          <a class="header-link header-icon" href="https://github.com/damurka/cancerscreening" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" transform="scale(1.5)" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          
+          
+          
+        </div>
+      </header><nav class="subnav" aria-label="Sections"><div class="subnav-main"><a class="subnav-tab" href="/articles/">Articles</a><a class="subnav-tab" href="/reference/">Reference</a><a class="subnav-tab" href="/about/">About</a><a class="subnav-tab active" href="/glossary/" title="What the medical and reporting words in cancerscreening mean, in plain English.">Glossary</a></div><div class="subnav-end"><details class="menu"><summary class="subnav-tab">More<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-pop"><a class="menu-item" href="/changelog/">Changelog</a><div class="menu-sep" role="separator"></div><a class="menu-item" href="/llms.txt">llms.txt</a></div></details><details class="menu"><summary class="subnav-tab">Help<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-pop"><a class="menu-item" href="https://github.com/damurka/cancerscreening/issues" target="_blank" rel="noopener">Report a problem<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5L8 8M12 9.5v3a1 1 0 01-1 1H3.5a1 1 0 01-1-1V5a1 1 0 011-1h3"/></svg></a></div></details></div></nav><nav class="sidebar" id="docly-nav" aria-label="Guides"><div class="side-root" data-current="glossary" hidden><ul class="nav-items"><li data-section="@home"><a class="nav-link" href="/"><span class="label">Home</span></a></li><li data-section="articles" data-level="/articles"><a class="nav-link" href="/articles/"><span class="label">Articles</span></a></li><li data-section="reference" data-level="/reference"><a class="nav-link" href="/reference/"><span class="label">Reference</span></a></li><li data-section="about" data-level="/about"><a class="nav-link" href="/about/"><span class="label">About</span></a></li><li data-section="glossary"><a class="nav-link active" href="/glossary/"><span class="label">Glossary</span></a></li><li data-section="@changelog"><a class="nav-link" href="/changelog/"><span class="label">Changelog</span></a></li></ul><ul class="nav-items"><li><a class="nav-link" href="https://github.com/damurka/cancerscreening" target="_blank" rel="noopener"><span class="label">GitHub</span></a></li><li><a class="nav-link" href="https://github.com/damurka/cancerscreening/issues" target="_blank" rel="noopener"><span class="label">Report a problem</span></a></li><li><a class="nav-link" href="/llms.txt"><span class="label">llms.txt</span></a></li></ul></div><div class="side-top"><ul class="nav-items"><li><a class="nav-link active" href="/glossary/" data-route="glossary"><span class="label">Glossary</span></a></li></ul><button class="icon-btn side-collapse" data-action="side-collapse" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3v10M10 8H2.5M5.5 5L2.5 8l3 3"/></svg></button></div></nav><div class="side-rail"><button class="icon-btn side-expand" data-action="side-collapse" aria-label="Show sidebar" title="Show sidebar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3v10M6 8h7.5M10.5 5l3 3-3 3"/></svg></button></div><main id="docly-main" tabindex="-1" class="main main-guide">
+      <div class="guide-layout no-toc" data-spy-root>
+        <article class="guide" id="guide" data-route="glossary">
+          
+          <nav class="breadcrumbs" aria-label="Breadcrumbs"><a href="/">Home</a><span aria-hidden="true">/</span>Glossary</nav>
+          
+          <h1>Glossary</h1>
+          <p class="lead">What the medical and reporting words in cancerscreening mean, in plain English.</p>
+          <div class="sec-actions page-actions">
+        
+        <button class="sec-act" data-action="copy-md" data-ctx="guide:glossary"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 009.5 2h-6A1.5 1.5 0 002 3.5v6A1.5 1.5 0 003.5 11H5"/></svg><span>Copy for LLM</span></button>
+        <button class="sec-act" data-action="view-md" data-ctx="guide:glossary"><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x=".7" y=".7" width="18.6" height="12.6" rx="2"/><path d="M4 10V4l2.5 3L9 4v6M14 4v6M11.8 7.8L14 10l2.2-2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>View as Markdown</span></button>
+        <button class="sec-act" data-action="pdf"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>Download PDF</span></button>
+        
+      </div>
+          <div class="md guide-body"><p>Words from the clinic, and from the reports they send in.</p>
+
+          <div class="table-wrap glossary"><table class="glossary-table"><thead><tr><th>Term</th><th>Definition</th></tr>
+          <tr class="glossary-filter-row"><td colspan="2"><input type="search" class="glossary-filter" placeholder="Filter…" aria-label="Filter…" data-glossary-filter></td></tr></thead>
+          <tbody><tr id="screening" data-term><th scope="row"><a class="glossary-term" href="#screening">Screening</a></th><td><p>Testing people who feel well, to find a problem early.</p>
+</td></tr><tr id="coverage" data-term><th scope="row"><a class="glossary-term" href="#coverage">Coverage</a></th><td><p>The people screened, as a share of those who should be.</p>
+</td></tr><tr id="target-population" data-term><th scope="row"><a class="glossary-term" href="#target-population">Target population</a></th><td><p>How many people should be screened in a year.</p>
+</td></tr><tr id="positivity" data-term><th scope="row"><a class="glossary-term" href="#positivity">Positivity</a></th><td><p>How many tests out of a hundred find something.</p>
+</td></tr><tr id="via" data-term><th scope="row"><a class="glossary-term" href="#via">VIA</a></th><td><p>Looking at the cervix after putting on vinegar. Cheap, and gives an answer at once.</p>
+</td></tr><tr id="hpv" data-term><th scope="row"><a class="glossary-term" href="#hpv">HPV</a></th><td><p>A virus that causes most cervical cancer. The test looks for the virus.</p>
+</td></tr><tr id="pap-smear" data-term><th scope="row"><a class="glossary-term" href="#pap-smear">Pap smear</a></th><td><p>Cells taken from the cervix and looked at in a laboratory.</p>
+</td></tr><tr id="thermoablation" data-term><th scope="row"><a class="glossary-term" href="#thermoablation">Thermoablation</a></th><td><p>Treating early changes in the cervix with heat.</p>
+</td></tr><tr id="cryotherapy" data-term><th scope="row"><a class="glossary-term" href="#cryotherapy">Cryotherapy</a></th><td><p>Treating early changes in the cervix by freezing them.</p>
+</td></tr><tr id="leep" data-term><th scope="row"><a class="glossary-term" href="#leep">LEEP</a></th><td><p>Cutting out the changed part of the cervix with a thin wire.</p>
+</td></tr><tr id="cbe" data-term><th scope="row"><a class="glossary-term" href="#cbe">CBE</a></th><td><p>Clinical breast examination. A health worker checks the breasts by hand.</p>
+</td></tr><tr id="mammogram" data-term><th scope="row"><a class="glossary-term" href="#mammogram">Mammogram</a></th><td><p>An X-ray of the breast.</p>
+</td></tr><tr id="bi-rads" data-term><th scope="row"><a class="glossary-term" href="#bi-rads">BI-RADS</a></th><td><p>A score for breast pictures, from 0 to 6. From 4 up, it may be cancer.</p>
+</td></tr><tr id="fobt" data-term><th scope="row"><a class="glossary-term" href="#fobt">FOBT</a></th><td><p>A test that looks for hidden blood in stool.</p>
+</td></tr><tr id="colonoscopy" data-term><th scope="row"><a class="glossary-term" href="#colonoscopy">Colonoscopy</a></th><td><p>Looking inside the bowel with a small camera.</p>
+</td></tr><tr id="cytology" data-term><th scope="row"><a class="glossary-term" href="#cytology">Cytology</a></th><td><p>Looking at single cells.</p>
+</td></tr><tr id="histology" data-term><th scope="row"><a class="glossary-term" href="#histology">Histology</a></th><td><p>Looking at a piece of tissue.</p>
+</td></tr><tr id="fine-needle-aspiration" data-term><th scope="row"><a class="glossary-term" href="#fine-needle-aspiration">Fine-needle aspiration</a></th><td><p>Taking a few cells from a lump with a thin needle.</p>
+</td></tr><tr id="khis" data-term><th scope="row"><a class="glossary-term" href="#khis">KHIS</a></th><td><p>The Kenya Health Information System, where clinics send their monthly numbers.</p>
+</td></tr><tr id="moh-745" data-term><th scope="row"><a class="glossary-term" href="#moh-745">MOH 745</a></th><td><p>The monthly form for cancer screening.</p>
+</td></tr><tr id="moh-711" data-term><th scope="row"><a class="glossary-term" href="#moh-711">MOH 711</a></th><td><p>The monthly form that sums up a clinic's work. Some screening is reported there.</p>
+</td></tr><tr id="moh-706" data-term><th scope="row"><a class="glossary-term" href="#moh-706">MOH 706</a></th><td><p>The monthly form for laboratories.</p>
+</td></tr></tbody></table><p class="glossary-empty" hidden>No term matches.</p></div></div>
+          
+          
+          <nav class="pager"><a class="pager-link prev" href="/about/code-of-conduct/"><span>Previous</span>Contributor Covenant Code of Conduct</a></nav>
+          
+          <footer class="page-footer"><ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><path d="M3.6 3.6l2.6 2.6M9.8 9.8l2.6 2.6M12.4 3.6L9.8 6.2M6.2 9.8l-2.6 2.6"/></svg><a href="https://github.com/damurka/cancerscreening/issues" target="_blank" rel="noopener">Report a problem</a></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13M6 8.5h5M6 11h5" stroke-linejoin="round"/></svg><span>See what's new in the <a href="/changelog/">changelog</a>.</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 1.5l1.4 3.6L12 6.5 8.4 7.9 7 11.5 5.6 7.9 2 6.5l3.6-1.4z"/><path d="M12.5 10l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg><span>Using an LLM? Read <a href="/llms.txt">llms.txt</a>.</span></li></ul><p class="footer-text">By <a href="/about/authors/">David Kariuki</a> · <a href="/about/license/">MIT</a> license · <a href="/about/citation/">Cite this package</a> · <a href="/about/code-of-conduct/">Code of conduct</a></p><p class="powered-by">Powered by <a href="https://docly.damurka.com" target="_blank" rel="noopener">Docly</a>.</p></footer>
+        </article>
+        <aside class="toc" id="docly-toc"><div class="sticky">
+          
+        </div></aside>
+      </div></main></div>
+  <script src="/_assets/core-text.js?v=ED4B43B20CA8ACD3"></script>
+  <script src="/_assets/core.js?v=8D1B439A310C3DD0"></script>
+  <script src="/_assets/app.js?v=A3528F1679E1AB97"></script>
+</body>
+</html>
