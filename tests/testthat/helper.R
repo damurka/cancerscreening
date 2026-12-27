@@ -1,16 +1,11 @@
-auth_sucess <- tryCatch(
-  khisr:::khis_cred_testing(),
-  khis_cred_internal_error = function(e) NULL
-)
-if(!isTRUE(auth_sucess)) {
-  cancerscreening:::cancerscreening_bullets(c(
-    "!" = "Internal auth failed; calling {.fun khis_cred_clear}."
-  ))
-  khis_cred_clear()
-}
-
-skip_if_no_cred <- function() {
-  testthat::skip_if_not(khisr::khis_has_cred(), "No KHIS credentials")
+# For tests that get data from KHIS. They run only when the environment variable
+# KHIS_TOKEN has a personal access token. Each one signs in for itself, because
+# other tests sign out.
+skip_if_no_cred <- function(env = parent.frame()) {
+  token <- Sys.getenv("KHIS_TOKEN")
+  testthat::skip_if_not(nzchar(token), "No KHIS credentials")
+  khisr::with_khis_quiet(khis_login(token = token))
+  withr::defer(khis_cred_clear(), envir = env)
 }
 
 # A stand-in for what get_analytics_formatted() returns, used to unit test

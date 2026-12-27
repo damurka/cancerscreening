@@ -8,29 +8,16 @@ vignette: >
 ---
 
 ```{r setup, include = FALSE}
-auth_success <- tryCatch(
-  khisr:::khis_cred_docs(),
-  khis_cred_internal_error = function(e) e
-)
-
+# Code that needs a KHIS account is shown without its results.
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  error = TRUE,
-  purl = khisr::khis_has_cred(),
-  eval = khisr::khis_has_cred()
+  purl = FALSE,
+  eval = FALSE
 )
 ```
 
-```{r eval = !khisr::khis_has_cred(), echo = FALSE, comment = NA}
-cancerscreening:::cancerscreening_bullets(c(
-  "Code chunks will not be evaluated, because:",
-  strsplit(auth_success$message, split = "\n")[[1]]
-))
-khisr::khis_cred_clear()
-```
-
-```{r, include = FALSE}
+```{r, include = FALSE, eval = TRUE}
 library(cancerscreening)
 ```
 

@@ -21,7 +21,6 @@ jobs:
     permissions:
       contents: write
     env:
-      KHIS_KEY: ${{ secrets.KHIS_KEY }}
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v6
