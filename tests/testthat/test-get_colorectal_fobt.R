@@ -9,3 +9,14 @@ test_that("get_colorectal_fobt works", {
   expect_no_error(get_colorectal_fobt(start_date = '2023-07-01'))
 
 })
+
+test_that("get_colorectal_fobt recodes element to Positive/Negative", {
+  testthat::local_mocked_bindings(
+    get_analytics_formatted = function(...) fake_analytics_rows(c('FOBT-Negative', 'FOBT-Positive')),
+    .package = 'cancerscreening'
+  )
+
+  result <- get_colorectal_fobt(start_date = '2023-01-01')
+
+  expect_equal(as.character(result$element), c('Negative', 'Positive'))
+})

@@ -19,17 +19,27 @@
 #'
 #' @keywords internal
 #' @import dplyr
-#' @import khisr
 #' @import tidyr
 #' @import rlang
+#' @import ggplot2
 "_PACKAGE"
 
 ## usethis namespace: start
+#' @importFrom cli cli_abort
+#' @importFrom cli cli_bullets
+#' @importFrom cli cli_div
+#' @importFrom cli cli_warn
+#' @importFrom cli symbol
 #' @importFrom lubridate quarter
+#' @importFrom lubridate year
+#' @importFrom scales label_comma
+#' @importFrom scales percent
 #' @importFrom stringr str_c
 #' @importFrom stringr str_detect
 #' @importFrom stringr str_glue
 #' @importFrom stringr str_remove
+#' @importFrom tibble new_tibble
+#' @importFrom tidyselect eval_select
 ## usethis namespace: end
 NULL
 

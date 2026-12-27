@@ -8,6 +8,12 @@
 \alias{khis_cred_clear}
 \alias{khis_username}
 \alias{khis_base_url}
+\alias{get_metadata}
+\alias{get_organisation_units}
+\alias{get_data_elements}
+\alias{get_data_sets}
+\alias{get_category_option_combos}
+\alias{metadata_filter}
 \alias{\%>\%}
 \title{Objects exported from other packages}
 \keyword{internal}
@@ -16,7 +22,7 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{khisr}{\code{\link[khisr]{khis_base_url}}, \code{\link[khisr]{khis_cred}}, \code{\link[khisr]{khis_cred_clear}}, \code{\link[khisr]{khis_has_cred}}, \code{\link[khisr]{khis_username}}}
+  \item{khisr}{\code{\link[khisr:metadata-helpers]{get_category_option_combos}}, \code{\link[khisr:metadata-helpers]{get_data_elements}}, \code{\link[khisr:metadata-helpers]{get_data_sets}}, \code{\link[khisr]{get_metadata}}, \code{\link[khisr:metadata-helpers]{get_organisation_units}}, \code{\link[khisr]{khis_base_url}}, \code{\link[khisr]{khis_cred}}, \code{\link[khisr]{khis_cred_clear}}, \code{\link[khisr]{khis_has_cred}}, \code{\link[khisr]{khis_username}}, \code{\link[khisr:metadata-filter]{metadata_filter}}}
 
   \item{magrittr}{\code{\link[magrittr:pipe]{\%>\%}}}
 }}

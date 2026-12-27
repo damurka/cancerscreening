@@ -16,8 +16,7 @@
 #' * fiscal_year- The financial year of the report(July-June Cycle).
 #' * year       - The calendar year of the report.
 #' * month      - The month name of the report.
-#' * category   - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
-#' * category2  - Additional category if available.
+#' * age_group  - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
 #' * element    - The data element.
 #' * value      - The number reported.
 #'

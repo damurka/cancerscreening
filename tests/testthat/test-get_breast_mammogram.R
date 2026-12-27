@@ -9,3 +9,26 @@ test_that("get_breast_mammogram works", {
   expect_no_error(get_breast_mammogram(start_date = '2023-07-01'))
 
 })
+
+test_that("get_breast_mammogram recodes element to BIRADS bands and derives Normal/Abnormal", {
+  testthat::local_mocked_bindings(
+    get_analytics_formatted = function(...) fake_analytics_rows(c(
+      'Mammogram - BIRADS-0 to 3',
+      'Mammogram - BIRADS-4',
+      'Mammogram - BIRADS-5',
+      'Mammogram - BIRADS-6'
+    )),
+    .package = 'cancerscreening'
+  )
+
+  result <- get_breast_mammogram(start_date = '2023-01-01')
+
+  expect_equal(
+    as.character(result$element),
+    c('BIRADS 0-3', 'BIRADS 4', 'BIRADS 5', 'BIRADS 6')
+  )
+  expect_equal(
+    as.character(result$category),
+    c('Normal', 'Abnormal', 'Abnormal', 'Abnormal')
+  )
+})

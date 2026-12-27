@@ -8,37 +8,25 @@
 \alias{get_colorectal_target_population}
 \title{Screening Target Populations}
 \usage{
-get_cervical_target_population(
-  year,
-  level = c("country", "county", "subcounty")
-)
+get_cervical_target_population(year, level = c("country", "county"))
 
-get_breast_cbe_target_population(
-  year,
-  level = c("country", "county", "subcounty")
-)
+get_breast_cbe_target_population(year, level = c("country", "county"))
 
-get_breast_mammogram_target_population(
-  year,
-  level = c("country", "county", "subcounty")
-)
+get_breast_mammogram_target_population(year, level = c("country", "county"))
 
-get_colorectal_target_population(
-  year,
-  level = c("country", "county", "subcounty")
-)
+get_colorectal_target_population(year, level = c("country", "county"))
 }
 \arguments{
 \item{year}{Year for which to estimate population.}
 
 \item{level}{The desired level of the organization unit hierarchy to retrieve
-data for: \code{"country"} (default) , \code{"county"} or \code{"subcounty"}.}
+data for: \code{"country"} (default) or \code{"county"}.}
 }
 \value{
 A tibble containing the target screening population
 \itemize{
-\item county     - name of the county. Optional if the level is county or subcounty
-\item subcounty  - name of the county. Optional if the level if subcounty
+\item country    - name of the country, always \code{"Kenya"}
+\item county     - name of the county. Only present if the level is county
 \item target     - number to be screened
 }
 
@@ -65,12 +53,26 @@ breast cancer screening through mammography: females aged between 40 years to 74
 colorectal cancer screening: males and females aged between 45 years to 75 years
 
 These target populations are guided by the
-\href{https://www.iccp-portal.org/system/files/plans/KENYA\%20NATIONAL\%20CANCER\%20CONTROL\%20STRATEGY\%202017-2022_1.pdf}{Kenya National Cancer Screening Guidelines 2018}.
-The population projection for counties and the national level are calculated
-based on population growth 2.2\% obtained from the \href{https://www.knbs.or.ke/}{Kenya National Bureau of Statistics}.
-The annual targets follows the guidance of screening guidelines and for cervical
-cancer it is also guided by the WHO publication 'Planning and implementing
-cervical cancer prevention programs: A manual for managers.'
+\href{https://www.afro.who.int/sites/default/files/2025-03/National\%20Cancer\%20Screening\%20Guidelines\%202024.pdf}{Kenya National Cancer Screening and Early Diagnosis Guidelines 2024}.
+The population projections for the country and counties are sourced from the
+\href{https://cran.r-project.org/package=kpp2019}{kpp2019} package, which provides
+the Kenya National Bureau of Statistics' 2019 census-based population
+projections by county, age and sex. Projections are available for the years
+2020 to 2035; years outside this range are clamped to the nearest bound.
+
+Cervical cancer screening follows the WHO Cervical Cancer Elimination
+Strategy 2030 target: every eligible woman screened once every 5 years, so
+the annual target is the female population aged 25-49 divided by 5.
+The population snapshot used steps in two bands rather than growing
+smoothly year by year: requests for 2025 and earlier use the population
+projected for 2025, and requests for 2026 and later use the population
+projected for 2030 -- so, for example, \code{year = 2021} and \code{year = 2025}
+return the same target, as do \code{year = 2026} and \code{year = 2030}.
+
+Breast and colorectal cancer targets ramp up over the years 2021-2030 as a
+proportion of the eligible population (5\% in 2021 rising to 42\% in 2030),
+reflecting the phased scale-up of these screening programmes; years
+outside 2021-2030 are clamped to the nearest bound.
 }
 \examples{
 # Get the country projection for cervical cancer screening for the year 2024

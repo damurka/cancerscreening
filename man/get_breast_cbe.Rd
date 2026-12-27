@@ -26,7 +26,7 @@ get_breast_cbe(
 \value{
 A tibble containing data for CBE conducted with the following columns:
 \itemize{
-\item country    - Name of the country country
+\item country    - Name of the country
 \item county     - Name of the county. Optional if the level is \code{county}, \code{subcounty}, \code{ward} or \code{facility}.
 \item subcounty  - Name of the subcounty. Optional if the level is \code{subcounty}, \code{ward} or \code{facility}.
 \item ward       - Name of the ward. Optional if the level is \code{ward} or \code{facility}.
@@ -36,8 +36,7 @@ A tibble containing data for CBE conducted with the following columns:
 \item year       - The calendar year of the report.
 \item month      - The month name of the report.
 \item age_group  - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
-\item category   - Additional category if available.
-\item element    - The data element.
+\item element    - The CBE result (Normal, Abnormal).
 \item value      - The number reported.
 }
 }

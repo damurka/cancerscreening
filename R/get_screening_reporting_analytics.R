@@ -30,6 +30,9 @@ get_screening_reporting_analytics <- function(start_date,
   dataset_id = 'WWh5hbCmvND'
 
   level <- arg_match(level)
+
+  .check_khis_server()
+
   ou_level <- switch (level,
                       country = 1,
                       county = 2,
@@ -37,12 +40,16 @@ get_screening_reporting_analytics <- function(start_date,
                       ward = 4,
                       facility = 5)
 
-  data <- get_data_sets_by_level(dataset_ids = dataset_id,
-                                 start_date = start_date,
-                                 end_date = end_date,
-                                 level = ou_level,
-                                 org_ids = organisations,
-                                 ...)
+  # khisr:: kept explicit (not reduced) -- testthat's
+  # local_mocked_bindings(.package = 'khisr') only reliably intercepts an
+  # explicit khisr::get_data_sets_by_level() call site, not a bare one
+  # resolved through cancerscreening's own import binding
+  data <- khisr::get_data_sets_by_level(dataset_ids = dataset_id,
+                                        start_date = start_date,
+                                        end_date = end_date,
+                                        level = ou_level,
+                                        org_ids = organisations,
+                                        ...)
   data %>%
     strip_organisation_suffix(ou_level) %>%
     add_fiscal_year()

@@ -9,13 +9,14 @@ get_filtered_population(
   min_age,
   max_age,
   modifier = 1,
-  level = c("country", "county", "subcounty"),
-  pop_sex = c("female", "male", "both"),
-  rate = 0.022
+  level = c("country", "county"),
+  pop_sex = c("female", "male", "both")
 )
 }
 \arguments{
-\item{year}{The year to project the population}
+\item{year}{The year to project the population for. Projections are only
+available for 2020 to 2035; values outside this range are clamped to the
+nearest bound.}
 
 \item{min_age}{The minimum age to include in the filtered data}
 
@@ -24,18 +25,16 @@ get_filtered_population(
 \item{modifier}{A multiplier that affect the population projection. Default 1}
 
 \item{level}{The desired level of the organization unit hierarchy to retrieve
-data for: \code{"country"}, \code{"county"} or \code{"subcounty"}.}
+data for: \code{"country"} or \code{"county"}.}
 
 \item{pop_sex}{The desired population sex: \code{"male"}, \code{"female"} (default), \code{"both"}}
-
-\item{rate}{The population growth}
 }
 \value{
 A tibble containing the target population
 }
 \description{
-\code{get_filtered_population()} filters the population based on age and level
-and projects the population base on the year provided
+\code{get_filtered_population()} filters the \link[kpp2019:pop1]{kpp2019} county
+population projections based on age and level for the given year
 }
 \examples{
 

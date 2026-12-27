@@ -36,9 +36,9 @@ with the following columns:
 \item fiscal_year- The financial year of the report(July-June Cycle).
 \item year       - The calendar year of the report.
 \item month      - The month name of the report.
-\item category   - The age group category of the report (<25, 25-49, 50+).
-\item category2  - Additional category if available.
-\item element    - The data element (HPV, VIA or Pap Smear).
+\item age_group  - The age group category of the report (<25, 25-49, 50+).
+\item category   - The screening context (Initial Screening, Routine Screening, Post-treatment Screening).
+\item element    - The data element (VIA, HPV, Pap Smear or Suspicious Lesion).
 \item source     - The source report (MOH 711 or MOH 745).
 \item value      - The number reported.
 }

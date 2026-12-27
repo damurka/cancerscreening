@@ -16,8 +16,8 @@
 #' * fiscal_year- The financial year of the report(July-June Cycle).
 #' * year       - The calendar year of the report.
 #' * month      - The month name of the report.
-#' * category   - The age group category of the report (<25, 25-49, 50+).
-#' * category2  - Additional category if available.
+#' * age_group  - The age group category of the report (<25, 25-49, 50+).
+#' * category   - The screening context (Initial Screening, Routine Screening, Post-treatment Screening).
 #' * element    - The data element (HPV, VIA or Pap Smear).
 #' * source     - The source report (MOH 711 or MOH 745).
 #' * value      - The number reported.

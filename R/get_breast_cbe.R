@@ -7,7 +7,7 @@
 #'
 #' @return A tibble containing data for CBE conducted with the following columns:
 #'
-#' * country    - Name of the country country
+#' * country    - Name of the country
 #' * county     - Name of the county. Optional if the level is `county`, `subcounty`, `ward` or `facility`.
 #' * subcounty  - Name of the subcounty. Optional if the level is `subcounty`, `ward` or `facility`.
 #' * ward       - Name of the ward. Optional if the level is `ward` or `facility`.
@@ -17,8 +17,7 @@
 #' * year       - The calendar year of the report.
 #' * month      - The month name of the report.
 #' * age_group  - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
-#' * category   - Additional category if available.
-#' * element    - The data element.
+#' * element    - The CBE result (Normal, Abnormal).
 #' * value      - The number reported.
 #'
 #' @export
@@ -33,8 +32,6 @@ get_breast_cbe <- function(start_date,
                            level =c('country', 'county', 'subcounty', 'ward', 'facility'),
                            organisations = NULL,
                            ...) {
-
-  category2 = NULL # due to NSE notes in R CMD check
 
   # Clinical Breast Examination data elements
   # XEX93uLsAm2 = CBE Abnormal

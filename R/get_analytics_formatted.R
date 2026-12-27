@@ -47,6 +47,8 @@ get_analytics_formatted <- function(element_ids,
 
   level <- arg_match(level)
 
+  .check_khis_server()
+
   ou_level <- switch (level,
                       country = 1,
                       county = 2,
@@ -54,12 +56,16 @@ get_analytics_formatted <- function(element_ids,
                       ward = 4,
                       facility = 5)
 
-  data <- get_analytics_by_level(element_ids = element_ids,
-                                 start_date = start_date,
-                                 end_date = end_date,
-                                 level = ou_level,
-                                 org_ids = organisations,
-                                 ...)
+  # khisr:: kept explicit (not reduced) -- testthat's
+  # local_mocked_bindings(.package = 'khisr') only reliably intercepts an
+  # explicit khisr::get_analytics_by_level() call site, not a bare one
+  # resolved through cancerscreening's own import binding
+  data <- khisr::get_analytics_by_level(element_ids = element_ids,
+                                        start_date = start_date,
+                                        end_date = end_date,
+                                        level = ou_level,
+                                        org_ids = organisations,
+                                        ...)
 
   data %>%
     strip_organisation_suffix(ou_level) %>%
