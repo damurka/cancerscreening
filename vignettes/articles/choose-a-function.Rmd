@@ -1,0 +1,123 @@
+---
+title: Choose a function
+description: Which cancerscreening function gives you what, for each kind of cancer, with the columns you get back.
+---
+
+```{r, include = FALSE}
+library(cancerscreening)
+knitr::opts_chunk$set(eval = FALSE)
+```
+
+Most work goes through three steps:
+
+```mermaid
+flowchart LR
+  A[Get<br>get_…_screening_data] --> B[Sum up<br>summarise_…_screening]
+  B --> C[Draw<br>plot_…]
+```
+
+You get the data once. Then you can sum it up and draw it in as many ways as you like, without asking the server again.
+
+:::tabs
+@tab Cervical
+| You want | Use |
+|---|---|
+| Everything, ready to sum up | `get_cervical_screening_data()` |
+| Women screened | `get_cervical_screened()` |
+| Women with a positive result | `get_cervical_positive()` |
+| Women treated | `get_cervical_treated()` |
+| Women living with HIV | `get_cervical_hiv_screened()` |
+| The target | `get_cervical_target_population()` |
+@tab Breast
+| You want | Use |
+|---|---|
+| Everything, ready to sum up | `get_breast_screening_data()` |
+| Breast examinations | `get_breast_cbe()` |
+| Mammograms | `get_breast_mammogram()` |
+| Ultrasounds | `get_breast_ultrasound()` |
+| The targets | `get_breast_cbe_target_population()`, `get_breast_mammogram_target_population()` |
+
+Ultrasound has no target, because the national guidelines don't use it to screen everybody.
+@tab Colorectal
+| You want | Use |
+|---|---|
+| Everything, ready to sum up | `get_colorectal_screening_data()` |
+| Stool tests | `get_colorectal_fobt()` |
+| Colonoscopies | `get_colorectal_colonoscopy()` |
+| The target | `get_colorectal_target_population()` |
+@tab Laboratory
+| You want | Use |
+|---|---|
+| Fluids, such as urine | `get_lab_fluid_cytology()` |
+| Tissue | `get_lab_tissue_histology()` |
+| Fine-needle samples | `get_lab_fna()` |
+| Smears | `get_lab_smears()` |
+| Bone marrow | `get_lab_bone_marrow()` |
+
+[More on laboratory data](laboratory.Rmd)
+:::
+
+## They all ask the same things
+
+```{r}
+get_cervical_screened(
+  start_date = "2024-01-01",
+  end_date = "2024-12-31",
+  level = "county"
+)
+```
+
+Here is what each part means:
+
+| You give | What it means | If you leave it out |
+|---|---|---|
+| `start_date` | The first day | You have to give it |
+| `end_date` | The last day | Today |
+| `level` | `"country"`, `"county"`, `"subcounty"`, `"ward"` or `"facility"` | The whole country |
+| `organisations` | The IDs of the places you want | Everywhere |
+
+## They give the same columns
+
+| Column | What's in it |
+|---|---|
+| `country`, `county`, `subcounty`, … | The place, down to your level |
+| `period`, `month`, `quarter`, `year` | When |
+| `fiscal_year` | Kenya's financial year, July to June |
+| `age_group` | Such as `25-49` |
+| `element` | The test, the result or the treatment |
+| `category` | Why, such as a first test or a repeat |
+| `value` | How many |
+
+A function leaves out the columns it doesn't need.
+
+:::warning quarter follows the financial year
+`Q1` is July to September, not January to March.
+:::
+
+## Only some places
+
+First, find the ID:
+
+```{r}
+get_organisation_units(metadata_filter("name", "ilike", "nakuru"))
+```
+
+Then give it in `organisations`:
+
+```{r}
+get_cervical_screened(
+  "2024-01-01", "2024-12-31",
+  level = "facility",
+  organisations = "the-id-you-found"
+)
+```
+
+## Who sent in their reports?
+
+Screening is reported on a form called MOH 745. To see how many clinics sent it:
+
+```{r}
+get_screening_reporting_analytics("2024-01-01", "2024-12-31", level = "county")
+```
+
+Look at this before you compare counties. A county with few reports looks as if it screened few people.

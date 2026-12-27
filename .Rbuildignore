@@ -17,3 +17,6 @@
 ^revdep$
 ^doc$
 ^Meta$
+^_docly\.yml$
+^docly$
+^dist$

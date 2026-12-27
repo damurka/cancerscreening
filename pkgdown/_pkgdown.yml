@@ -6,9 +6,13 @@ development:
 template:
   bootstrap: 5
   bslib:
+    light-switch: true
     primary: "#0054AD"
     border-radius: 0.5rem
     btn-border-radius: 0.25rem
+    base_font: {google: "Inter"}
+    heading_font: {google: "Inter"}
+    code_font: {google: "JetBrains Mono"}
 
 articles:
   - title: Common Uses
@@ -16,6 +20,9 @@ articles:
     contents:
     - cancerscreening
     - articles/screening-coverage
+    - articles/cervical-charts
+    - articles/breast-charts
+    - articles/colorectal-charts
 
   - title: Set your credentials
     navbar: Package configuration
@@ -31,6 +38,18 @@ reference:
       - get_cervical_hiv_screened
       - get_cervical_positive
       - get_cervical_treated
+      - get_cervical_screening_data
+      - summarise_cervical_screening
+  - title: "Visualizing cervical cancer screening"
+    desc: >
+      Plotting the output of summarise_cervical_screening()
+    contents:
+      - plot_cervical_trend
+      - plot_cervical_county_coverage
+      - plot_cervical_method_mix
+      - plot_cervical_positivity
+      - plot_cervical_treatment_rate
+      - plot_cervical_treatment_rate_by_county
   - title: "Breast cancer screening"
     desc: >
       Downloads data related to breast cancer screening
@@ -38,12 +57,33 @@ reference:
       - get_breast_cbe
       - get_breast_mammogram
       - get_breast_ultrasound
+      - get_breast_screening_data
+      - summarise_breast_screening
+  - title: "Visualizing breast cancer screening"
+    desc: >
+      Plotting the output of summarise_breast_screening()
+    contents:
+      - plot_breast_cbe_trend
+      - plot_breast_cbe_county_coverage
+      - plot_breast_mammogram_trend
+      - plot_breast_mammogram_county_coverage
+      - plot_breast_abnormal_rate
   - title: "Colorectal cancer screening"
     desc: >
       Downloads data related to colorectal cancer screening
     contents:
       - get_colorectal_fobt
       - get_colorectal_colonoscopy
+      - get_colorectal_screening_data
+      - summarise_colorectal_screening
+  - title: "Visualizing colorectal cancer screening"
+    desc: >
+      Plotting the output of summarise_colorectal_screening()
+    contents:
+      - plot_colorectal_fobt_trend
+      - plot_colorectal_fobt_county_coverage
+      - plot_colorectal_colonoscopy_rate
+      - plot_colorectal_colonoscopy_rate_by_county
   - title: "Download laboratory diagnostic data"
     desc: >
       Download laboratory diagnostics data
@@ -57,11 +97,24 @@ reference:
     desc: >
       Take and securely store the KHIS authorization credentials
     contents:
+      - khis_login
       - khis_cred
       - khis_has_cred
       - khis_cred_clear
       - khis_username
+      - khis_base_url
       - cancerscreening-configuration
+  - title: "KHIS metadata lookup"
+    desc: >
+      Look up organisation units, data elements, datasets and other KHIS
+      metadata, e.g. to find the ids used by the `organisations` argument
+    contents:
+      - get_organisation_units
+      - get_data_elements
+      - get_data_sets
+      - get_category_option_combos
+      - get_metadata
+      - metadata_filter
   - title: "Target population"
     desc: >
       Fetches the target population for the different screening programs
@@ -69,6 +122,7 @@ reference:
       - get_cervical_target_population
       - get_breast_cbe_target_population
       - get_breast_mammogram_target_population
+      - get_colorectal_target_population
       - get_filtered_population
   - title: "Analytics table data"
     desc: >

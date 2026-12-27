@@ -1,0 +1,51 @@
+# Builds the documentation with Docly and puts it on https://cancerscreening.damurka.com
+name: Documentation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    # Only restrict concurrency for non-PR jobs
+    concurrency:
+      group: docs-${{ github.event_name != 'pull_request' || github.run_id }}
+    permissions:
+      contents: write
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: github::damurka/docly-r, local::.
+
+      - name: Build site
+        run: |
+          docly::install_docly()
+          docly::build_site(out = "_site", strict = TRUE, preview = FALSE)
+          # The site's address, and a file that tells GitHub to serve the folders as they are
+          writeLines("cancerscreening.damurka.com", "_site/CNAME")
+          file.create("_site/.nojekyll")
+        shell: Rscript {0}
+
+      # Replaces the whole site.
+      - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: _site

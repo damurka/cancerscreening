@@ -10,7 +10,7 @@ cancerscreening_theme <- function() {
     # the standard bullet should be "normal" color
     ".bullets .bullet-*" = list(
       "text-exdent" = 2,
-      before = function(x) paste0(cli::symbol$bullet, " ")
+      before = function(x) paste0(symbol$bullet, " ")
     )
   )
 }
@@ -24,8 +24,8 @@ cancerscreening_bullets <- function(text, .envir = parent.frame()) {
   if (quiet) {
     return(invisible())
   }
-  cli::cli_div(theme = cancerscreening_theme())
-  cli::cli_bullets(text = text, .envir = .envir)
+  cli_div(theme = cancerscreening_theme())
+  cli_bullets(text = text, .envir = .envir)
 }
 
 #' Abort/Error Message with Bullets
@@ -33,12 +33,20 @@ cancerscreening_bullets <- function(text, .envir = parent.frame()) {
 #' @noRd
 
 cancerscreening_abort <- function(message, ..., .envir = parent.frame(), call = caller_env()) {
-  cli::cli_div(theme = cancerscreening_theme())
-  cli::cli_abort(message = message, ..., .envir = .envir, call = call)
+  cli_div(theme = cancerscreening_theme())
+  cli_abort(message = message, ..., .envir = .envir, call = call)
+}
+
+#' Warning Message with Bullets
+#'
+#' @noRd
+
+cancerscreening_warn <- function(message, ..., .envir = parent.frame(), call = caller_env()) {
+  cli_div(theme = cancerscreening_theme())
+  cli_warn(message = message, ..., .envir = .envir, call = call)
 }
 
 single_quote_if_no_color <- function(x) quote_if_no_color(x, "'")
-double_quote_if_no_color <- function(x) quote_if_no_color(x, '"')
 
 quote_if_no_color <- function(x, quote = "'") {
   # TODO: if a better way appears in cli, use it
@@ -46,6 +54,10 @@ quote_if_no_color <- function(x, quote = "'") {
   # only, we can have a selector for that, such as:
   # span.field::no-color
   # (but, at the time I write this, cli does not support this yet)
+  # cli:: kept explicit (not reduced) -- testthat's
+  # local_mocked_bindings(.package = 'cli') only reliably intercepts an
+  # explicit cli::num_ansi_colors() call site, not a bare one resolved
+  # through cancerscreening's own import binding
   if (cli::num_ansi_colors() > 1) {
     x
   } else {
@@ -82,6 +94,8 @@ cancerscreening_quiet <- function() {
 #' }
 
 with_cancerscreening_quiet <- function(code) {
+  # withr::, not rlang:: -- both packages export with_options() with
+  # different semantics, and rlang is fully imported
   withr::with_options(list(cancerscreening_quiet = TRUE), code = code)
 }
 
@@ -106,10 +120,8 @@ with_cancerscreening_quiet <- function(code) {
 #' }
 
 local_cancerscreening_quiet <- function(env = parent.frame()) {
+  # withr::, not rlang:: -- both packages export local_options() with
+  # different semantics, and rlang is fully imported
   withr::local_options(list(cancerscreening_quiet = TRUE), .local_envir = env)
-}
-
-local_cancerscreening_loud <- function(env = parent.frame()) {
-  withr::local_options(list(cancerscreening_quiet = FALSE), .local_envir = env)
 }
 

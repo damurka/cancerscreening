@@ -1,0 +1,190 @@
+---
+title: Breast charts
+description: Every chart for breast cancer screening, with the line of code that draws it.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  error = TRUE,
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 110
+)
+library(cancerscreening)
+```
+
+cancerscreening has five `plot_breast_*()` functions, all built on the
+output of `summarise_breast_screening()`, for tracking Kenya's progress
+against the phased CBE/mammography screening targets (5% of the eligible
+population targeted in 2021, ramping to 42% by 2030 -- see
+`get_breast_cbe_target_population()`). This article shows each chart
+alongside the code that produces it.
+
+```{r, include = FALSE}
+# Example data with the shape summarise_breast_screening() returns, used
+# to render the charts below without a live KHIS connection at build time.
+national <- tibble::tibble(
+  year = 2021:2025,
+  # cbe_target/mammogram_target ramp with the eligible population, per
+  # get_breast_cbe_target_population()/get_breast_mammogram_target_population()
+  # -- they are not flat from one year to the next.
+  cbe_target = c(509000, 842000, 1086000, 1679000, 2306000),
+  cbe_screened = c(204000, 505000, 923000, 1679000, 2537000),
+  cbe_coverage = c(0.40, 0.60, 0.85, 1.00, 1.10),
+  cbe_abnormal_rate = c(0.050, 0.060, 0.055, 0.050, 0.048),
+  mammogram_target = c(226000, 375000, 485000, 753000, 1038000),
+  mammogram_screened = c(67800, 168800, 291000, 564800, 934200),
+  mammogram_coverage = c(0.30, 0.45, 0.60, 0.75, 0.90),
+  mammogram_abnormal_rate = c(0.080, 0.075, 0.070, 0.065, 0.060)
+)
+
+by_county <- tibble::tibble(
+  county = c(
+    "Migori", "Kisumu", "Nyeri", "Siaya", "Kericho", "Nakuru",
+    "Kisii", "Mombasa", "Kirinyaga", "Vihiga", "Kakamega", "Nairobi",
+    "Kitui", "Laikipia", "Kwale", "Bungoma", "Machakos", "Kilifi"
+  ),
+  cbe_coverage = c(
+    1.20, 1.05, 0.95, 0.90, 0.82, 0.75, 0.68, 0.62, 0.58, 0.52, 0.48,
+    0.44, 0.40, 0.36, 0.32, 0.28, 0.22, 0.16
+  ),
+  mammogram_coverage = c(
+    1.10, 0.92, 0.85, 0.78, 0.70, 0.63, 0.55, 0.50, 0.46, 0.40, 0.36,
+    0.32, 0.28, 0.24, 0.20, 0.16, 0.12, 0.08
+  )
+)
+```
+
+:::note Example data
+The charts here show example data, so this page can be built without signing in. Don't quote them as Kenya's figures.
+:::
+
+## Get the data
+
+Log in once per session, then fetch once with `get_breast_screening_data()`
+and shape it with `summarise_breast_screening()` -- over time for one
+place, or across counties for one year. Because the fetch and the shaping
+are separate steps, you can reshape the same fetch as many ways as you
+like (a different `.by`, say) without re-downloading from KHIS:
+
+```{r eval=FALSE}
+khis_login(config_path = "path/to/credentials.json")
+
+# fetch once, 2021-2025
+breast_data <- get_breast_screening_data("2021-01-01", "2025-12-31")
+
+# national, one row per year
+national <- summarise_breast_screening(breast_data, .by = year)
+
+# every county, one row each, for the whole range fetched
+by_county_data <- get_breast_screening_data("2025-01-01", "2025-12-31", level = "county")
+by_county <- summarise_breast_screening(by_county_data)
+```
+
+`national` comes back with one row per year -- separate target, coverage
+and abnormal rate for CBE and mammogram, since they cover different
+eligible age ranges and there is no single combined coverage figure:
+
+```{r echo=FALSE}
+national
+```
+
+## CBE coverage over time
+
+`plot_breast_cbe_trend()` draws Clinical Breast Examination (CBE) coverage
+as a line against `target`, with screening volume as bars kept in a low
+band underneath. `cbe_coverage` is already a ratio against that year's
+*phased* target (not a fixed percentage of the whole eligible population),
+so `target = 1` -- the default -- means "reached the phased target for
+that year."
+
+```{r}
+plot_breast_cbe_trend(national)
+```
+
+## CBE coverage by county
+
+`plot_breast_cbe_county_coverage()` shows every county's CBE coverage for
+one year, sorted low to high and colour-coded by performance tier against
+`green` (default `1`, i.e. 100% of that year's phased target).
+
+```{r}
+plot_breast_cbe_county_coverage(by_county)
+```
+
+`year` picks which year to plot (defaulting to the most recent present),
+and `green`/`yellow` move the tier cut-offs:
+
+```{r eval=FALSE}
+plot_breast_cbe_county_coverage(by_county, year = 2024, green = 0.9, yellow = 0.4)
+```
+
+## Mammogram coverage over time
+
+`plot_breast_mammogram_trend()` is `plot_breast_cbe_trend()`'s counterpart
+for mammography, in a different pink shade so the two stay visually
+distinct when shown side by side.
+
+```{r}
+plot_breast_mammogram_trend(national)
+```
+
+## Mammogram coverage by county
+
+`plot_breast_mammogram_county_coverage()` is
+`plot_breast_cbe_county_coverage()`'s counterpart for mammography.
+
+```{r}
+plot_breast_mammogram_county_coverage(by_county)
+```
+
+## Abnormal rate
+
+`plot_breast_abnormal_rate()` draws abnormal rate for CBE and mammogram as
+two lines over time -- useful for spotting a test whose abnormal-call rate
+is drifting. Unlike the coverage charts, it needs no target population, so
+it works at any `level`, as long as `data` is aggregated to a single place
+over time.
+
+```{r}
+plot_breast_abnormal_rate(national)
+```
+
+## Good to know
+
+**Single place only.** The three over-time charts expect one row per
+period -- the whole country, or one county, subcounty, ward or facility.
+Pass data covering several counties and the function stops with an error,
+rather than silently stacking their bars on top of each other:
+
+```{r error=TRUE}
+mixed_up <- dplyr::mutate(national, county = c("Bomet", "Kisumu", "Nakuru", "Bomet", "Kisumu"))
+plot_breast_cbe_trend(mixed_up)
+```
+
+**Title says the scope.** When the data resolves to a single place or a
+single year, the chart says so in its title automatically -- e.g.
+`"... -- Hamisi (2025)"` for a single subcounty's monthly data.
+
+**Coverage needs a population.** `cbe_coverage`/`mammogram_coverage` are
+only available at `level = "country"` or `"county"`, since the population
+data they're built on has no subcounty breakdown. Abnormal rate has no
+such limit.
+
+**No chart for ultrasound.** Breast ultrasound is fetched by
+`get_breast_ultrasound()`, but -- per the national screening guidelines --
+it is not recommended for routine screening and has no population-level
+target, so `get_breast_screening_data()`/`summarise_breast_screening()`
+don't include it, and there is no `plot_breast_ultrasound_*()`.
+
+**Re-aggregating still works.** Fetch once at facility level, then reshape
+with `summarise_breast_screening(data, .by = c(county, year))` --
+targets/coverage are derived on the fly for the counties actually
+present, so you don't need to refetch KHIS to get a coverage view:
+
+```{r eval=FALSE}
+facility_data <- get_breast_screening_data("2025-01-01", "2025-12-31", level = "facility")
+summarise_breast_screening(facility_data, .by = c(county, year))
+```

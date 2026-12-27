@@ -13,7 +13,7 @@ coverage](https://codecov.io/gh/damurka/cancerscreening/branch/main/graph/badge.
 ## Overview
 
 cancerscreening provides an R interface to [Kenya Health Information
-System (KHIS)](https://hiskenya.org) via the [DHIS 2
+System (KHIS)](https://hiskenya.dha.go.ke) via the [DHIS 2
 API](https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-master/introduction.html).
 The goal of `cancerscreening` is to provide a easy way to download
 cancer screening data from the KHIS using the [khisr
@@ -21,18 +21,11 @@ package](https://khisr.damurka.com).
 
 ## Installation
 
-You can install the released version of cancerscreening from
-[CRAN](https://cran.r-project.org/) with:
+cancerscreening isn't on CRAN at the moment. Install it from GitHub:
 
 ``` r
-install.packages("cancerscreening")
-```
-
-And the development version of from [Github](https://github.com) with:
-
-``` r
-# install.packages("pak")
-pak::pak('damurka/cancerscreening')
+install.packages("pak")
+pak::pak("damurka/cancerscreening")
 ```
 
 ## Usage
@@ -47,7 +40,7 @@ library("cancerscreening")
 
 cancerscreening will, by default, help you interact with KHIS as an
 authenticated user. Before calling any function that makes an API call
-you need credentials to [KHIS](https://hiskenya.org). You will be
+you need credentials to [KHIS](https://hiskenya.dha.go.ke). You will be
 expected to set this credential to download the data. See the article
 [set you
 credentials](https://cancerscreening.damurka.com/articles/set-your-credentials.html)
@@ -55,10 +48,11 @@ for more
 
 ``` r
 # Set the credentials using username and password
-khis_cred(username = 'KHIS username', password = 'KHIS password')
+# khis_login() defaults server to the KHIS server, so you don't need to pass it
+khis_login(username = 'KHIS username', password = 'KHIS password')
 
 # Set credentials using configuration path
-khis_cred(config_path = 'path/to/secret.json')
+khis_login(config_path = 'path/to/secret.json')
 ```
 
 After setting the credential you can invoke any function to download
@@ -230,6 +224,34 @@ histology
 #> # ℹ 5 more variables: month <ord>, year <dbl>, quarter <fct>,
 #> #   fiscal_year <fct>, source <chr>
 ```
+
+### Looking up metadata
+
+cancerscreening re-exports a handful of general-purpose khisr functions for
+looking up KHIS metadata, so you don’t need to separately `library(khisr)`
+to find the ids used by `organisations` or other arguments:
+
+``` r
+# Find Embu county's organisation unit id
+embu <- get_organisation_units(metadata_filter('name', 'eq', 'Embu County'))
+embu
+
+# Find the CBE data element ids
+cbe_elements <- get_data_elements(metadata_filter('name', 'like', 'CBE'))
+cbe_elements
+
+# Look up the MOH 745 screening tool dataset
+screening_dataset <- get_data_sets(metadata_filter('name', 'like', 'MOH 745'))
+screening_dataset
+
+# Look up category option combos, e.g. for a specific age category
+age_cocs <- get_category_option_combos(metadata_filter('name', 'like', '25'))
+age_cocs
+```
+
+`get_metadata()` is the general-purpose function these all wrap, and works
+the same way for any other KHIS metadata endpoint, e.g.
+`get_metadata('categories', metadata_filter('name', 'like', 'Age'))`.
 
 ## Where to learn more
 

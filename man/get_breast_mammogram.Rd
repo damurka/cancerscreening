@@ -35,9 +35,9 @@ A tibble containing data for mammograms conducted with the following columns:
 \item fiscal_year- The financial year of the report(July-June Cycle).
 \item year       - The calendar year of the report.
 \item month      - The month name of the report.
-\item category   - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
-\item category2  - Additional category if available.
-\item element    - The data element.
+\item age_group  - The age group category of the report (25-34, 35-39, 40-55, 56-74, or 75+).
+\item element    - The BIRADS score (BIRADS 0-3, BIRADS 4, BIRADS 5, BIRADS 6).
+\item category   - Whether the result is Normal (BIRADS 0-3) or Abnormal.
 \item value      - The number reported.
 }
 }

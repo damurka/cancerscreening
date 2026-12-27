@@ -1,0 +1,31 @@
+/* cancerscreening: the ribbon's lavender, for all cancers.
+   Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
+:root {
+  --accent: #6a42b8; --bg: #fff; --text: #221833; --band: var(--bg);
+  --cervical: #1c7a6f; --breast: #c2255c; --colorectal: #1d6fa5;
+  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 750; --brand-size: 18px;
+  --hero-bg: linear-gradient(120deg, #2c1a4f, #54309a); --hero-text: #fff; --hero-link: #fff;
+  --hero-button: #fff; --hero-button-text: #3b2173; --hero-size: clamp(38px, 4.4vw, 56px);
+}
+:root[data-theme="dark"] {
+  --accent: #b79bf2; --bg: #15111d; --cervical: #5cc9bb; --breast: #f783ac; --colorectal: #74bdeb;
+  --hero-bg: linear-gradient(120deg, #1c1230, #3a2270);
+}
+.brand img { height: 34px; }
+
+/* a line in the three colours under the banner */
+.hero-top { position: relative; }
+.hero-top::after {
+  content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 6px;
+  background: linear-gradient(90deg, var(--cervical) 0 33.4%, var(--breast) 0 66.7%, var(--colorectal) 0);
+}
+
+/* the picture sits on the banner, without a frame */
+.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+/* the three figures, each in its cancer's colour */
+.full-page .facts strong { display: block; font-size: 34px; font-weight: 750; line-height: 1.15; }
+.full-page .fact { border-top-width: 5px; }
+.full-page .fact:nth-child(1) { border-color: var(--cervical); } .full-page .fact:nth-child(1) strong { color: var(--cervical); }
+.full-page .fact:nth-child(2) { border-color: var(--breast); } .full-page .fact:nth-child(2) strong { color: var(--breast); }
+.full-page .fact:nth-child(3) { border-color: var(--colorectal); } .full-page .fact:nth-child(3) strong { color: var(--colorectal); }

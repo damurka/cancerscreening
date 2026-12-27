@@ -20,7 +20,7 @@ jobs:
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      KHIS_KEY: ${{ secrets.KHIS_KEY }}
+      KHIS_TOKEN: ${{ secrets.KHIS_TOKEN }}
 
     steps:
       - uses: actions/checkout@v3

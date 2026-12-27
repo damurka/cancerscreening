@@ -1,57 +1,161 @@
 ---
-title: "Screening Coverage"
+title: Work out coverage
+description: Turn screening counts into coverage by county, year or quarter, and understand every number in the summary.
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-  error = TRUE
+library(cancerscreening)
+library(dplyr)
+# Made-up numbers in the shape that get_cervical_screening_data() returns
+places <- c(Kisumu = 1.3, Nakuru = 1.6, Nyeri = 0.6)
+base <- tidyr::expand_grid(
+  country = "Kenya", county = names(places),
+  period = seq(as.Date("2024-01-01"), by = "month", length.out = 12),
+  age_group = "25-49"
+) |>
+  mutate(
+    year = 2024L,
+    number = as.integer(format(period, "%m")),
+    quarter = paste0("Q", ((number - 7) %% 12) %/% 3 + 1),
+    fiscal_year = ifelse(number < 7, "2023/2024", "2024/2025"),
+    growth = 0.8 + number * 0.03
+  )
+make <- function(parts) {
+  bind_rows(lapply(names(parts), function(name) {
+    mutate(base, element = name, value = round(parts[[name]] * places[county] * growth))
+  }))
+}
+cervical <- list(
+  target = filter(get_cervical_target_population(2024, "county"), county %in% names(places)),
+  screened = make(c(VIA = 1500, HPV = 120, "Pap Smear" = 60)),
+  positive = make(c(VIA = 40, HPV = 20, "Pap Smear" = 2)),
+  treated = make(c(Thermoablation = 15, Cryotherapy = 2, LEEP = 4, Other = 1))
+)
+attr(cervical, "level") <- "county"
+```
+
+Coverage is the people you screened, as a share of the people you should have:
+
+$$
+\text{coverage} = \frac{\text{people screened}}{\text{people who should be screened}}
+$$
+
+:::steps
+### Get the data once
+
+```r
+cervical <- get_cervical_screening_data(
+  "2024-01-01", "2024-12-31",
+  level = "county"
 )
 ```
 
-Screening overage refers to the extent of participation of eligible (i.e., target age) women in the screening program in a given time period and is calculated by dividing the number of eligible women screened during a given time by the total number of eligible women. High coverage of the target population is one of the most important components of a successful cancer prevention program (Pretorius et al. 1991, Sasieni 1991, WHO 1992).
+### Sum it up
 
-### Cervical Cancer Screening Coverage
+```{r}
+by_county <- summarise_cervical_screening(cervical)
 
-The number of women screened can be obtained from `get_cervical_screened` and the eligible women can be obtained from the `get_cervical_target_population`.
+select(by_county, county, target, total_screened, coverage)
+```
 
-```{r eval=FALSE}
-# Target population by county
-target_population <- get_cervical_target_population(2023, level = 'county')
+A coverage of 0.5 means half of the women who should be screened that year were.
+:::
 
-# Population screened during the same period
-screened <- get_cervical_screened('2023-01-01', level = 'county')
+:::note Example data
+The numbers on this page are made up, for three counties. Don't quote them.
+:::
 
-# aggregate the screened 
-screened <- screened %>%
+## Ask in other ways
+
+`.by` says how to split it. You don't get the data again:
+
+:::tabs
+@tab By quarter
+```{r}
+summarise_cervical_screening(cervical, .by = c(county, quarter)) |>
+  select(county, quarter, months, total_screened, coverage) |>
+  head(4)
+```
+
+`Q1` is July to September, the start of Kenya's financial year.
+@tab By financial year
+```{r}
+summarise_cervical_screening(cervical, .by = c(county, fiscal_year)) |>
+  select(county, fiscal_year, months, total_screened, coverage) |>
+  head(4)
+```
+@tab One county
+```{r}
+summarise_cervical_screening(cervical, .filter = county == "Nyeri", .by = c(county, year)) |>
+  select(county, year, total_screened, coverage)
+```
+:::
+
+:::tip Part of a year is fine
+Look at `months`. For three months of data, the target is three twelfths of the year's. So a quarter's coverage and a year's can be compared.
+:::
+
+:::warning Name the county in .by
+`.by = year` alone gives one number for all of Kenya. If you only got some counties, they're compared with the whole country's target, and coverage looks far too low.
+:::
+
+## What else is in the summary?
+
+| Column | What it tells you |
+|---|---|
+| `via_prop`, `hpv_prop`, `pap_prop` | Which test was used, as a share of all tests |
+| `via_positivity`, `hpv_positivity`, `pap_positivity` | How many tests of each kind were positive |
+| `total_treated` | Women treated |
+| `treatment_rate` | Women treated, for each one with a positive VIA |
+| `thermoablation_prop`, `cryotherapy_prop`, `leep_prop` | How they were treated |
+
+Positive results are usually 5 to 10% for VIA, 5 to 25% for HPV, and 1 to 5% for Pap smears. Far outside that, check how tests are being read or reported.
+
+## Breast and colorectal
+
+They work the same way.
+
+:::tabs
+@tab Breast
+```r
+breast <- get_breast_screening_data("2024-01-01", "2024-12-31", level = "county")
+summarise_breast_screening(breast)
+```
+
+Examinations and mammograms are for different ages, so each has its own target and its own coverage.
+@tab Colorectal
+```r
+colorectal <- get_colorectal_screening_data("2024-01-01", "2024-12-31", level = "county")
+summarise_colorectal_screening(colorectal)
+```
+
+Coverage is for stool tests. A colonoscopy comes after a positive one, so it's shown as a share of those.
+:::
+
+## Do it by hand
+
+When you need a different age group or target:
+
+```r
+library(dplyr)
+
+target <- get_cervical_target_population(2024, level = "county")
+
+screened <- get_cervical_screened("2024-01-01", "2024-12-31", level = "county") |>
+  filter(age_group == "25-49") |>
   summarise(screened = sum(value, na.rm = TRUE), .by = county)
 
-# merge with the target and calculate the coverage
-
-screened %>%
-  right_join(target_population, by = 'county') %>%
+target |>
+  left_join(screened, by = "county") |>
   mutate(coverage = screened / target)
 ```
 
-### CBE Coverage
+KHIS and the census don't always write a county the same way. After joining, look for counties with no number. The summary functions match them for you.
 
-The number of women screened can be obtained from `get_breast_cbe` and the eligible women can be obtained from the `get_breast_cbe_target_population`.
+## Draw it
 
-```{r eval=FALSE}
-# Target population by county
-target_population <- get_breast_cbe_target_population(2023, level = 'county')
-
-# Population screened during the same period
-screened <- get_breast_cbe('2023-01-01', level = 'county')
-
-# aggregate the screened 
-screened <- screened %>%
-  summarise(screened = sum(value, na.rm = TRUE), .by = county)
-
-# merge with the target and calculate the coverage
-
-screened %>%
-  right_join(target_population, by = 'county') %>%
-  mutate(coverage = screened / target)
+```{r, fig.width = 8, fig.height = 4, fig.alt = "Bars of coverage for three example counties, sorted from low to high"}
+plot_cervical_county_coverage(by_county)
 ```
+
+[Every cervical chart](cervical-charts.Rmd) · [Breast](breast-charts.Rmd) · [Colorectal](colorectal-charts.Rmd)

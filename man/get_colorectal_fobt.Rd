@@ -35,9 +35,8 @@ A tibble containing data for colorectal screening with the following columns:
 \item fiscal_year- The financial year of the report(July-June Cycle).
 \item year       - The calendar year of the report.
 \item month      - The month name of the report.
-\item category   - The age group category of the report (45-54, 55-64, or 65-75).
-\item category2  - Additional category if available.
-\item element    - The data element.
+\item age_group  - The age group category of the report (45-54, 55-64, or 65-75).
+\item element    - The FOBT result (Positive, Negative).
 \item value      - The number reported.
 }
 }

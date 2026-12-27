@@ -16,9 +16,8 @@
 #' * fiscal_year- The financial year of the report(July-June Cycle).
 #' * year       - The calendar year of the report.
 #' * month      - The month name of the report.
-#' * category   - The age group category of the report (45-54, 55-64, or 65-75).
-#' * category2  - Additional category if available.
-#' * element    - The data element.
+#' * age_group  - The age group category of the report (45-54, 55-64, or 65-75).
+#' * element    - The FOBT result (Positive, Negative).
 #' * value      - The number reported.
 #'
 #' @export
