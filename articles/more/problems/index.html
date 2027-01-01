@@ -12,75 +12,14 @@
   <meta property="og:url" content="https://cancerscreening.damurka.com/articles/more/problems/">
   <meta property="og:site_name" content="cancerscreening">
   <link rel="alternate" type="text/markdown" href="/articles/more/problems.md">
+  <link rel="describedby" type="text/plain" href="/llms.txt">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Fix a problem","description":"Answers for when you can't sign in, coverage is missing or over 100%, a chart stops with an error, or the numbers don't match.","url":"https://cancerscreening.damurka.com/articles/more/problems/","inLanguage":"en","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","@id":"https://cancerscreening.damurka.com/#website","name":"cancerscreening","url":"https://cancerscreening.damurka.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cancerscreening.damurka.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://cancerscreening.damurka.com/articles/"},{"@type":"ListItem","position":3,"name":"More","item":"https://cancerscreening.damurka.com/articles/more/"},{"@type":"ListItem","position":4,"name":"Fix a problem","item":"https://cancerscreening.damurka.com/articles/more/problems/"}]}]}</script>
   <link rel="icon" href="/man/figures/logo.png">
-  <script>window.__DOCLY__ = {"title":"cancerscreening","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/cancerscreening","primary":false,"icon":"github"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/cancerscreening/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [MIT](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"1.1.1.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby","kotlin","swift","rust","powershell"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"articles/more/problems","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}};</script>
-  <script>
-    // Apply the theme (and a collapsed guides sidebar) before first paint so server-rendered pages don't flash.
-    (function () {
-      var c = window.__DOCLY__ || {}, d = document.documentElement, t = null;
-      try { t = localStorage.getItem("docly:theme"); if (localStorage.getItem("docly:sidebar") === "collapsed") d.classList.add("side-collapsed"); } catch (e) {}
-      t = t || c.theme;
-      if (!t || t === "system") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      d.setAttribute("data-theme", t);
-      if (c.themePreset && c.themePreset !== "default") d.setAttribute("data-preset", c.themePreset);
-    })();
-  </script>
-  <link rel="stylesheet" href="/_assets/styles.css?v=14A8D54D5E03EF90">
-  <style id="site-css">/* cancerscreening: the ribbon's lavender, for all cancers.
-   Cervical is teal, breast is pink and colorectal is blue, as in the package's charts. */
-:root {
-  --accent: #6a42b8; --bg: #fff; --text: #221833; --band: var(--bg);
-  --cervical: #1c7a6f; --breast: #c2255c; --colorectal: #1d6fa5;
-  --h1-size: 40px; --home-h2-size: 32px; --heading-weight: 750; --brand-size: 18px;
-  --hero-bg: linear-gradient(120deg, #2c1a4f, #54309a); --hero-text: #fff; --hero-link: #fff;
-  --hero-button: #fff; --hero-button-text: #3b2173; --hero-size: clamp(38px, 4.4vw, 56px);
-}
-:root[data-theme="dark"] {
-  --accent: #b79bf2; --bg: #15111d; --cervical: #5cc9bb; --breast: #f783ac; --colorectal: #74bdeb;
-  --hero-bg: linear-gradient(120deg, #1c1230, #3a2270);
-}
-.brand img { height: 34px; }
-
-/* a line in the three colours under the banner */
-.hero-top { position: relative; }
-.hero-top::after {
-  content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 6px;
-  background: linear-gradient(90deg, var(--cervical) 0 33.4%, var(--breast) 0 66.7%, var(--colorectal) 0);
-}
-
-/* the picture sits on the banner, without a frame */
-.hero-top .hero-art img { border: 0; border-radius: 0; box-shadow: none; background: none; }
-
-/* the three figures, each in its cancer's colour */
-.full-page .facts strong { display: block; font-size: 34px; font-weight: 750; line-height: 1.15; }
-.full-page .fact { border-top-width: 5px; }
-.full-page .fact:nth-child(1) { border-color: var(--cervical); } .full-page .fact:nth-child(1) strong { color: var(--cervical); }
-.full-page .fact:nth-child(2) { border-color: var(--breast); } .full-page .fact:nth-child(2) strong { color: var(--breast); }
-.full-page .fact:nth-child(3) { border-color: var(--colorectal); } .full-page .fact:nth-child(3) strong { color: var(--colorectal); }
-</style>
-  <script>
-    // The site's colours. Those it set only for the light theme get a dark version, in a style before the site's own
-    // CSS, so any dark colour set there wins.
-    (function () {
-      var accent = (window.__DOCLY__ || {}).accentColor, site = document.getElementById("site-css"), d = document.documentElement, css = getComputedStyle(d);
-      if (!accent && !site.textContent) return;
-      var own = site.parentNode.insertBefore(document.createElement("style"), site), theme = d.getAttribute("data-theme");
-      own.textContent = ":root {} :root[data-theme=dark] {}";
-      var light = own.sheet.cssRules[0].style, dark = own.sheet.cssRules[1].style;
-      function read() { return ["--accent", "--bg", "--text"].map(function (name) { return css.getPropertyValue(name).trim(); }); }
-      d.setAttribute("data-theme", "light");
-      site.sheet.disabled = true; var before = read(); site.sheet.disabled = false;
-      if (accent) light.setProperty("--accent", accent);
-      var now = read();
-      d.setAttribute("data-theme", theme);
-      var can = window.CSS && CSS.supports("color", "oklch(from red l c h)");
-      if (now[0] !== before[0]) dark.setProperty("--accent", can ? "oklch(from " + now[0] + " max(l, .74) min(c, .16) h)" : now[0]);
-      if (can && (now[1] !== before[1] || now[2] !== before[2])) {
-        dark.setProperty("--bg", "oklch(from " + now[2] + " .18 min(c, .035) h)");
-        dark.setProperty("--text", "oklch(from " + now[2] + " .93 min(c, .012) h)");
-      }
-    })();
-  </script>
+  <script id="docly-config" type="application/json">{"title":"cancerscreening","accentColor":null,"theme":"system","themePreset":"default","headerLinks":[{"text":"GitHub","url":"https://github.com/damurka/cancerscreening","primary":false,"icon":"github"}],"helpLinks":[{"text":"Report a problem","url":"https://github.com/damurka/cancerscreening/issues"}],"footerText":"By [David Kariuki](about/authors.md) · [MIT](about/license.md) license · [Cite this package](about/citation.md) · [Code of conduct](about/code-of-conduct.md)","signInUrl":null,"signUpUrl":null,"locales":null,"versionLabel":"1.1.1.9000","logoUrl":"/man/figures/logo.png","faviconUrl":null,"languages":["curl","csharp","javascript","python","go","java","php","ruby","kotlin","swift","rust","powershell"],"enableTryIt":true,"tryItPosition":"right","askAi":null,"openInAi":false,"feedback":null,"guidesRoute":"","prefixDefaultLocale":false,"allowHtml":false,"tocPlacement":"aside","pageLinks":true,"responseObjects":"link","responses":"list","mermaidUrl":null,"editUrl":null,"apiReferenceUrl":null,"llmsInstructions":null,"contentSignal":null,"personalize":null,"oauth":{"clientId":null,"scopes":[],"usePkce":true,"additionalQueryParameters":{}},"serverUrl":null,"splitPages":null,"docsRoot":"","currentDocument":"docs","documents":[{"name":"docs","specUrl":"/specs/docs.json"}],"locale":null,"page":{"kind":"guide","route":"articles/more/problems","target":null,"searchUrl":"/search.json","searchHint":"Search the docs…"}}</script>
+  <script src="/_assets/start.js?v=1D6935D8F76B5C56"></script>
+  <link id="docly-css" rel="stylesheet" href="/_assets/styles.css?v=E49C70C964076419">
+  <link id="site-css" rel="stylesheet" href="/_assets/site.css?v=2a16dda7">
+  <script src="/_assets/colours.js?v=C9548CE3518A60CB"></script>
   
 </head>
 <body>
@@ -176,8 +115,8 @@ data &lt;- readRDS(<span class="tok-str">&quot;cervical-2024.rds&quot;</span>)</
           <div class="toc-title">On this page</div><ul class="toc-list"><li class="l2"><a href="#signing-in" data-toc="signing-in">Signing in</a></li><li class="l2"><a href="#coverage" data-toc="coverage">Coverage</a></li><li class="l2"><a href="#charts" data-toc="charts">Charts</a></li><li class="l2"><a href="#speed" data-toc="speed">Speed</a></li><li class="l2"><a href="#too-many-messages" data-toc="too-many-messages">Too many messages</a></li><li class="l2"><a href="#still-stuck" data-toc="still-stuck">Still stuck?</a></li></ul>
         </div></aside>
       </div></main></div>
-  <script src="/_assets/core-text.js?v=0371BB18F88D2B5F"></script>
-  <script src="/_assets/core.js?v=63DFB335CA511386"></script>
-  <script src="/_assets/app.js?v=E3B6DE8693F95910"></script>
+  <script src="/_assets/core-text.js?v=891B9F4EB1F420BB"></script>
+  <script src="/_assets/core.js?v=5AF5A2967223BB0E"></script>
+  <script src="/_assets/app.js?v=FBDF5B5180BDA76B"></script>
 </body>
 </html>

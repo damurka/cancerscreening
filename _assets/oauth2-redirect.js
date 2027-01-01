@@ -1,0 +1,1 @@
+"use strict";(()=>{{let t={type:"docly-oauth",search:location.search,hash:location.hash};try{let o=new BroadcastChannel("docly-oauth");o.postMessage(t),o.close()}catch{}try{window.opener?.postMessage(t,location.origin)}catch{}history.replaceState(null,"",location.pathname),window.close(),document.getElementById("msg").textContent="Signed in. You can close this window."}})();

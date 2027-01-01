@@ -21,10 +21,8 @@ A ggplot object
 
 ## Examples
 
-``` r
+```r
 cervical_data <- get_cervical_screening_data('2019-01-01', '2025-12-31', timeout = 300)
 cervical_summary <- summarise_cervical_screening(cervical_data, .by = year)
 plot_cervical_method_mix(cervical_summary)
 ```
-
-![plot of chunk unnamed-chunk-2](https://cancerscreening.damurka.com/man/examples/plot_cervical_method_mix-unnamed-chunk-2-1.png)
